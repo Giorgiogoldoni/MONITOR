@@ -2,7 +2,8 @@ name: RAPTOR ETF Monitor — Weekly Fetch
 
 on:
   schedule:
-    - cron: '20 6 * * 1-5'\n    - cron: '20 16 * * 1-5'
+    - cron: '20 6 * * 1-5'
+    - cron: '20 16 * * 1-5'
   workflow_dispatch:
   push:
     paths:
@@ -36,7 +37,8 @@ jobs:
           mkdir -p data/holdings/GMOM data/holdings/RPAR data/holdings/DBMF
           mkdir -p data/holdings/AOA  data/holdings/AOR  data/holdings/MAGR
           mkdir -p data/holdings/F701 data/holdings/F703
-          mkdir -p data/holdings/GAL  data/holdings/AOK  data/holdings/DWAW data/holdings/DWUS data/holdings/ACTEQ\n          mkdir -p data/holdings/GXDW data/holdings/THRO data/holdings/XLSR data/holdings/PDP data/holdings/DWAS
+          mkdir -p data/holdings/GAL  data/holdings/AOK  data/holdings/DWAW data/holdings/DWUS data/holdings/ACTEQ
+          mkdir -p data/holdings/GXDW data/holdings/THRO data/holdings/XLSR data/holdings/PDP data/holdings/DWAS
           mkdir -p data/cftc data/manual
 
       - name: Fetch CFTC historical data (solo se meno di 50 file)
