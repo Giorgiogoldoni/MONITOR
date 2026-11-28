@@ -249,7 +249,13 @@
           <button class="interval-btn" onclick="setDelta('3m',this)">3M</button>
         </div>
       </div>
-      <div class="monitor-toolbar">
+      <section id="recent-movements" style="border:1px solid var(--border);border-radius:8px;padding:14px;margin:0 0 18px;background:#fbfbfb">
+  <div class="section-title" style="margin-bottom:10px"><span>📊 MOVIMENTI RECENTI — confronto snapshot</span><span id="movement-status" style="font-size:10px">ANALISI…</span></div>
+  <div id="movement-metrics" class="monitor-metrics" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px"></div>
+  <div id="movement-summary" style="font-size:12px;color:var(--muted);margin:8px 0">Confronto automatico tra le ultime due rilevazioni disponibili per ogni ETF.</div>
+  <div id="movement-details"></div>
+</section>
+<div class="monitor-toolbar">
   <div class="monitor-metrics" id="monitor-metrics"></div>
   <input id="holdings-search" class="holdings-search" type="search" placeholder="Cerca ETF, ticker, nome o ISIN…" oninput="renderHoldings()">
 </div>
@@ -1102,7 +1108,48 @@ function setHistInterval(intv,btn) {
   btn?.classList.add('active'); renderHistory();
 }
 async function renderMultiassetResearch(){const wrap=$('multiasset-grid');if(!wrap)return;try{const res=await fetch(BASE_URL+'/data/research/multiasset_candidates.json');if(!res.ok)throw new Error('HTTP '+res.status);const reg=await res.json();let cards=[];for(const provider of Object.values(reg.providers||{})){for(const p of (provider.candidates||[])){const mix=p.allocation||p.benchmark_mix||{};const mixText=Object.entries(mix).map(([k,v])=>k.replaceAll('_',' ')+' '+v+'%').join(' · ');cards.push('<article class="etf-card"><div class="etf-card-header"><div><div class="etf-ticker">'+p.ticker+'</div><div class="etf-meta">'+p.isin+'</div></div><span class="etf-badge ucits">RESEARCH</span></div><div class="etf-card-body"><strong>'+p.name+'</strong><p style="margin:10px 0;color:var(--muted)">'+mixText+'</p><p>TER: '+p.ter+'% · Stato: '+(p.status||'research')+'</p>'+(p.holdings_page?'<p style="margin-top:10px"><a href="'+p.holdings_page+'" target="_blank" rel="noopener">Fonte ufficiale ↗</a></p>':'')+'</div></article>');}}wrap.innerHTML=cards.join('');}catch(e){wrap.innerHTML='<div class="empty">Registro candidati non disponibile: '+e.message+'</div>';}}
-function renderAll() { renderHoldings(); renderStrategic(); }
+// Recent holdings movements: compare last two snapshots for each ETF.
+async function renderRecentMovements(){
+ const status=$('movement-status'), metrics=$('movement-metrics'), summary=$('movement-summary'), details=$('movement-details');
+ if(!INDEX?.etfs){status.textContent='MANIFEST NON DISPONIBILE';return;}
+ const rows=[]; let newN=0, exitedN=0, upN=0, downN=0, incomplete=0;
+ for(const ticker of Object.keys(INDEX.etfs)){
+  const dates=(INDEX.etfs[ticker]||[]).slice().sort();
+  if(dates.length<2){incomplete++;continue;}
+  const [prevDate,currDate]=dates.slice(-2);
+  try{
+   const [prev,curr]=await Promise.all([fetchJSON(DATA_URL+'/holdings/'+ticker+'/'+prevDate+'.json'),fetchJSON(DATA_URL+'/holdings/'+ticker+'/'+currDate+'.json')]);
+   if(!prev?.holdings||!curr?.holdings){incomplete++;continue;}
+   const partial=d=>/partial|top 10 only/i.test(d.source||'') || (d.holdings||[]).reduce((s,h)=>s+(Number(h.weight)||0),0)<95;
+   const key=h=>(h.ticker||h.name||'').trim().toLowerCase();
+   const a=new Map(prev.holdings.map(h=>[key(h),h])), b=new Map(curr.holdings.map(h=>[key(h),h]));
+   const changes=[];
+   for(const [k,h] of b){
+    const old=a.get(k), nw=Number(h.weight)||0, ow=old?(Number(old.weight)||0):0, delta=nw-ow;
+    if(!old){changes.push({type:'new',h,ow:0,nw,delta});newN++;}
+    else if(Math.abs(delta)>=0.05){changes.push({type:delta>0?'up':'down',h,ow,nw,delta});delta>0?upN++:downN++;}
+   }
+   for(const [k,h] of a) if(!b.has(k)){changes.push({type:'exit',h,ow:Number(h.weight)||0,nw:0,delta:-(Number(h.weight)||0)});exitedN++;}
+   rows.push({ticker,prevDate,currDate,changes,partial:partial(prev)||partial(curr),prevSource:prev.source||'',currSource:curr.source||'',totPrev:prev.holdings.reduce((s,h)=>s+(Number(h.weight)||0),0),totCurr:curr.holdings.reduce((s,h)=>s+(Number(h.weight)||0),0)});
+  }catch(e){incomplete++;}
+ }
+ const metric=(label,value)=>'<div class="metric"><b>'+value+'</b><span>'+label+'</span></div>';
+ metrics.innerHTML=metric('Nuovi',newN)+metric('Uscite',exitedN)+metric('Peso aumentato',upN)+metric('Peso ridotto',downN);
+ status.textContent='CONFRONTO '+rows.length+' ETF'+(incomplete?' · '+incomplete+' incompleti':'');
+ const changed=rows.filter(r=>r.changes.length);
+ summary.textContent=changed.length?changed.length+' ETF con variazioni rilevate. Δ espresso in punti percentuali; variazioni di peso non equivalgono necessariamente a compravendite. Dataset parziali segnalati.':'Nessuna variazione rilevata nei dataset confrontabili. '+(incomplete?incomplete+' ETF senza due snapshot completi.':'');
+ if(!rows.length){details.innerHTML='<div class="empty">Dati di confronto non disponibili.</div>';return;}
+ details.innerHTML=rows.map(r=>{
+  const list=r.changes.length?r.changes.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).map(c=>{
+   const label=c.type==='new'?'NUOVO':c.type==='exit'?'USCITO':c.type==='up'?'AUMENTO':'RIDUZIONE';
+   const cls=c.delta>0?'change-up':c.delta<0?'change-down':'';
+   const title=c.h.ticker?c.h.ticker+' — '+c.h.name:c.h.name;
+   return '<tr><td>'+label+'</td><td>'+title+'</td><td>'+c.ow.toFixed(2)+'%</td><td>'+c.nw.toFixed(2)+'%</td><td class="'+cls+'">'+(c.delta>0?'+':'')+c.delta.toFixed(2)+' pp</td></tr>';
+  }).join(''):'<tr><td colspan="5" style="color:var(--muted)">Nessuna variazione rilevata</td></tr>';
+  return '<details style="border-top:1px solid var(--border);padding:9px 0"><summary style="cursor:pointer;font-weight:700;font-family:var(--font-mono)">'+r.ticker+' · '+r.prevDate+' → '+r.currDate+' · '+r.changes.length+' cambiamenti'+(r.partial?' ⚠ PARZIALE':'')+'</summary><div style="overflow:auto;margin-top:8px"><table class="changes-table"><thead><tr><th>Tipo</th><th>Holding</th><th>Prima</th><th>Ora</th><th>Δ</th></tr></thead><tbody>'+list+'</tbody></table><div style="font-size:10px;color:var(--muted);margin-top:5px">Copertura pesi: '+r.totPrev.toFixed(2)+'% → '+r.totCurr.toFixed(2)+'%. '+(r.partial?'ATTENZIONE: snapshot parziale, ingressi/uscite non sono conclusivi.':'')+'</div></div></details>';
+ }).join('');
+}
+function renderAll() { renderHoldings(); renderStrategic(); renderRecentMovements(); }
 
 // ══════════════════════════════════════════════════════
 //  UPLOAD PANEL
