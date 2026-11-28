@@ -118,7 +118,8 @@ def parse_investing_csv(text):
 
 
 
-\nINVESCO_CSV = "https://www.invesco.com/us/financial-products/etfs/holdings/main/holdings/0?audienceType=Investor&action=download&ticker={ticker}"
+
+INVESCO_CSV = "https://www.invesco.com/us/financial-products/etfs/holdings/main/holdings/0?audienceType=Investor&action=download&ticker={ticker}"
 XLSR_CSV = "https://tickerinside.com/api/v1/fund/xlsr.csv"
 
 def parse_generic_csv(text, source):
