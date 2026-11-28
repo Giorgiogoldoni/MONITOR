@@ -425,7 +425,8 @@
 // ══════════════════════════════════════════════════════
 //  CONFIG
 // ══════════════════════════════════════════════════════
-const BASE_URL = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '');
+const PAGE_BASE = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+const BASE_URL = window.location.origin + PAGE_BASE;
 const DATA_URL = BASE_URL + '/data';
 
 // ══════════════════════════════════════════════════════
@@ -453,6 +454,7 @@ const ETF_INFO = {
   AOK:  { name:'iShares Core Conservative Alloc.',   market:'USA',   freq:'Weekly'  },
   DWAW: { name:'AdvisorShares Dorsey Wright FSM All Cap',market:'USA',freq:'Weekly' },
   DWUS: { name:'AdvisorShares Dorsey Wright FSM US Core',market:'USA',freq:'Weekly' },
+  ACTEQ: { name:'Fineco Act Equity — Multi-asset', market:'UCITS', freq:'Weekly' },
 };
 
 const COT_LABELS = {
@@ -549,7 +551,7 @@ async function loadCftc(dates) {
 async function refreshData() {
   setStatus('loading');
   const index = await loadIndex();
-  if (!index) { setStatus('error'); return; }
+  if (!index) { setStatus('error'); const grid=$('etf-grid'); if(grid) grid.innerHTML='<div class="empty">Errore caricamento data/index.json. Verifica il percorso GitHub Pages e riprova con REFRESH.</div>'; const metrics=$('monitor-metrics'); if(metrics) metrics.innerHTML='<div class="empty">Manifest dati non raggiungibile</div>'; return; }
   // Carica al massimo 3 ETF per volta; ogni ETF usa batch di 4 snapshot.
   for (let i = 0; i < ETFS.length; i += 3) {
     await Promise.all(ETFS.slice(i, i + 3).map(etf => loadEtf(etf, index.etfs[etf] || [])));
