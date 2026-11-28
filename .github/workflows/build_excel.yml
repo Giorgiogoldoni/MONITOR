@@ -1,0 +1,33 @@
+name: Build Excel holdings history
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/holdings/**"
+      - "data/index.json"
+      - "scripts/build_holdings_excel.py"
+  schedule:
+    - cron: "20 6 * * 1-5"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python scripts/build_holdings_excel.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MONITOR-ETF-Holdings-Excel
+          path: exports/MONITOR_ETF_Holdings.xlsx
+          retention-days: 90
+      - name: Commit refreshed workbook
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exports/MONITOR_ETF_Holdings.xlsx
+          if git diff --cached --quiet; then echo "No workbook changes"; else git commit -m "build: refresh ETF holdings Excel"; git push; fi
