@@ -170,7 +170,8 @@ def fetch_rotation_auto(ticker):
         if d and d["holdings"]:return d
     except Exception as e:print(f"{ticker} issuer feed error: {e}")
     return None
-\n# ── Lettura CSV manuali ────────────────────────────────────────────────────────
+
+# ── Lettura CSV manuali ────────────────────────────────────────────────────────
 
 def fetch_manual(ticker):
     """
