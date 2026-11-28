@@ -1,0 +1,32 @@
+{
+  "date": "2026-08-31",
+  "source": "TickerInside CSV (as-of 2026-08-31); source_layer=sec_nport",
+  "holdings": [
+    {
+      "ticker": "BUG",
+      "name": "BUG",
+      "weight": 21.1943
+    },
+    {
+      "ticker": "LIT",
+      "name": "LIT",
+      "weight": 20.3578
+    },
+    {
+      "ticker": "AIQ",
+      "name": "AIQ",
+      "weight": 20.147
+    },
+    {
+      "ticker": "HYDR",
+      "name": "HYDR",
+      "weight": 19.5812
+    },
+    {
+      "ticker": "SNSR",
+      "name": "SNSR",
+      "weight": 18.7043
+    }
+  ],
+  "strategic_changes": []
+}
