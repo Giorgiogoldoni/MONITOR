@@ -203,6 +203,35 @@ def fetch_gxdw():
     print("GXDW: official dated CSV not discovered; fallback manual CSV")
     return None
 
+TICKERINSIDE_CSV = "https://tickerinside.com/api/v1/fund/{ticker}.csv"
+
+def fetch_tickerinside(ticker):
+    """Fallback feed with date/source metadata."""
+    try:
+        r=get(TICKERINSIDE_CSV.format(ticker=ticker.lower()));r.raise_for_status()
+        rows=list(csv.DictReader(io.StringIO(r.text.lstrip("\\ufeff"))))
+        holdings=[]; dates=[]; layers=[]
+        for row in rows:
+            tk=(row.get("ticker") or row.get("symbol") or "").strip()
+            raw=row.get("weight_pct") or row.get("weight") or "0"
+            try:w=float(str(raw).replace("%","").replace(",",""))
+            except:continue
+            if tk and w>0:
+                holdings.append({"ticker":tk,"name":row.get("name") or row.get("security") or tk,"weight":round(w,6)})
+            date=row.get("holdings_as_of") or row.get("date")
+            if date:dates.append(date)
+            layer=row.get("source_layer")
+            if layer:layers.append(layer)
+        if not holdings:return None
+        snap=max(dates) if dates else TODAY
+        source=f"TickerInside CSV (as-of {snap})"
+        if layers:source+=f"; source_layer={sorted(set(layers))[0]}"
+        print(f"{ticker}: {len(holdings)} holdings via TickerInside; as-of {snap}")
+        return {"date":snap,"source":source,"holdings":holdings}
+    except Exception as e:
+        print(f"{ticker} TickerInside fallback unavailable: {e}")
+        return None
+
 def fetch_rotation_auto(ticker):
     if ticker=="GXDW":
         d=fetch_gxdw()
