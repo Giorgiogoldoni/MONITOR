@@ -22,6 +22,7 @@ import sys
 import datetime
 import csv
 import io
+import re
 import subprocess
 from pathlib import Path
 
@@ -116,7 +117,60 @@ def parse_investing_csv(text):
     return holdings
 
 
-\n# ── Official automatic feeds for rotation radar ───────────────────────────────\nROTATION_AUTO = {"THRO": "https://www.ishares.com/us/products/325384/ishares-u-s-thematic-rotation-active-etf/latest-holdings.csv"}\n\ndef parse_issuer_csv(ticker, text):\n    rows=list(csv.reader(text.lstrip("\\ufeff").splitlines()))\n    if ticker=="THRO":\n        date=None; hi=None\n        for i,row in enumerate(rows):\n            if row and row[0].strip().lower()=="fund holdings as of":\n                try: date=datetime.datetime.strptime(row[1].strip(),"%b %d, %Y").date().isoformat()\n                except: pass\n            if row and row[0].strip().lower()=="ticker" and any("weight" in c.lower() for c in row):hi=i;break\n        if hi is None:return None\n        h=[x.strip().lower() for x in rows[hi]]; ti=h.index("ticker");ni=h.index("name");wi=next(i for i,x in enumerate(h) if "weight" in x)\n        holds=[]\n        for row in rows[hi+1:]:\n            if len(row)<=max(ti,ni,wi):continue\n            try:w=float(row[wi].replace(",","").replace("%",""))\n            except:continue\n            if row[ti].strip() and w>0:holds.append({"ticker":row[ti].strip(),"name":row[ni].strip(),"weight":w})\n        return {"date":date or TODAY,"source":"issuer/BlackRock-iShares official CSV","holdings":holds}\n    if ticker=="GXDW":\n        hi=next((i for i,row in enumerate(rows) if any("ticker" in c.lower() for c in row) and any("%" in c or "weight" in c.lower() for c in row)),None)\n        if hi is None:return None\n        h=[x.strip().lower() for x in rows[hi]];ti=next(i for i,x in enumerate(h) if "ticker" in x);ni=next((i for i,x in enumerate(h) if "name" in x),min(ti+1,len(h)-1));wi=next(i for i,x in enumerate(h) if "%" in x or "weight" in x)\n        holds=[]\n        for row in rows[hi+1:]:\n            if len(row)<=max(ti,ni,wi):continue\n            try:w=float(row[wi].replace("%","").replace(",",""))\n            except:continue\n            if row[ti].strip() and w>0:holds.append({"ticker":row[ti].strip(),"name":row[ni].strip(),"weight":w})\n        return {"date":TODAY,"source":"issuer/Global X official CSV","holdings":holds}\n    return None\n\ndef fetch_gxdw():\n    r=get("https://www.globalxetfs.com/funds/gxdw");r.raise_for_status()\n    found=re.findall(r"GXDW_full-holdings_(\\d{8})\\.csv",r.text)\n    for ds in sorted(set(found),reverse=True)[:3]:\n        try:\n            u=f"https://assets.globalxetfs.com/funds/holdings/GXDW_full-holdings_{ds}.csv";resp=get(u);resp.raise_for_status();d=parse_issuer_csv("GXDW",resp.text)\n            if d and d["holdings"]:d["date"]=datetime.datetime.strptime(ds,"%Y%m%d").date().isoformat();return d\n        except Exception as e:print(f"GXDW feed {ds}: {e}")\n    print("GXDW: official dated CSV not discovered; fallback manual CSV")\n    return None\n\ndef fetch_rotation_auto(ticker):\n    if ticker=="GXDW":return fetch_gxdw()\n    try:\n        r=get(ROTATION_AUTO[ticker]);r.raise_for_status();d=parse_issuer_csv(ticker,r.text)\n        if d and d["holdings"]:return d\n    except Exception as e:print(f"{ticker} issuer feed error: {e}")\n    return None\n\n# ── Lettura CSV manuali ────────────────────────────────────────────────────────
+
+# ── Official automatic feeds for rotation radar ───────────────────────────────
+ROTATION_AUTO = {"THRO": "https://www.ishares.com/us/products/325384/ishares-u-s-thematic-rotation-active-etf/latest-holdings.csv"}
+
+def parse_issuer_csv(ticker, text):
+    rows=list(csv.reader(text.lstrip("\\ufeff").splitlines()))
+    if ticker=="THRO":
+        date=None; hi=None
+        for i,row in enumerate(rows):
+            if row and row[0].strip().lower()=="fund holdings as of":
+                try: date=datetime.datetime.strptime(row[1].strip(),"%b %d, %Y").date().isoformat()
+                except: pass
+            if row and row[0].strip().lower()=="ticker" and any("weight" in c.lower() for c in row):hi=i;break
+        if hi is None:return None
+        h=[x.strip().lower() for x in rows[hi]]; ti=h.index("ticker");ni=h.index("name");wi=next(i for i,x in enumerate(h) if "weight" in x)
+        holds=[]
+        for row in rows[hi+1:]:
+            if len(row)<=max(ti,ni,wi):continue
+            try:w=float(row[wi].replace(",","").replace("%",""))
+            except:continue
+            if row[ti].strip() and w>0:holds.append({"ticker":row[ti].strip(),"name":row[ni].strip(),"weight":w})
+        return {"date":date or TODAY,"source":"issuer/BlackRock-iShares official CSV","holdings":holds}
+    if ticker=="GXDW":
+        hi=next((i for i,row in enumerate(rows) if any("ticker" in c.lower() for c in row) and any("%" in c or "weight" in c.lower() for c in row)),None)
+        if hi is None:return None
+        h=[x.strip().lower() for x in rows[hi]];ti=next(i for i,x in enumerate(h) if "ticker" in x);ni=next((i for i,x in enumerate(h) if "name" in x),min(ti+1,len(h)-1));wi=next(i for i,x in enumerate(h) if "%" in x or "weight" in x)
+        holds=[]
+        for row in rows[hi+1:]:
+            if len(row)<=max(ti,ni,wi):continue
+            try:w=float(row[wi].replace("%","").replace(",",""))
+            except:continue
+            if row[ti].strip() and w>0:holds.append({"ticker":row[ti].strip(),"name":row[ni].strip(),"weight":w})
+        return {"date":TODAY,"source":"issuer/Global X official CSV","holdings":holds}
+    return None
+
+def fetch_gxdw():
+    r=get("https://www.globalxetfs.com/funds/gxdw");r.raise_for_status()
+    found=re.findall(r"GXDW_full-holdings_(\\d{8})\\.csv",r.text)
+    for ds in sorted(set(found),reverse=True)[:3]:
+        try:
+            u=f"https://assets.globalxetfs.com/funds/holdings/GXDW_full-holdings_{ds}.csv";resp=get(u);resp.raise_for_status();d=parse_issuer_csv("GXDW",resp.text)
+            if d and d["holdings"]:d["date"]=datetime.datetime.strptime(ds,"%Y%m%d").date().isoformat();return d
+        except Exception as e:print(f"GXDW feed {ds}: {e}")
+    print("GXDW: official dated CSV not discovered; fallback manual CSV")
+    return None
+
+def fetch_rotation_auto(ticker):
+    if ticker=="GXDW":return fetch_gxdw()
+    try:
+        r=get(ROTATION_AUTO[ticker]);r.raise_for_status();d=parse_issuer_csv(ticker,r.text)
+        if d and d["holdings"]:return d
+    except Exception as e:print(f"{ticker} issuer feed error: {e}")
+    return None
+\n# ── Lettura CSV manuali ────────────────────────────────────────────────────────
 
 def fetch_manual(ticker):
     """
@@ -331,6 +385,19 @@ def main():
     print("  ── ETF HOLDINGS (CSV manuali) ──\n")
     for ticker in ETFS:
         (ETF_DIR / ticker).mkdir(parents=True, exist_ok=True)
+        # Priorita feed ufficiali automatici per GXDW/THRO; fallback CSV manuale.
+        if ticker in ("GXDW", "THRO"):
+            auto = fetch_rotation_auto(ticker)
+            if auto and auto.get("holdings"):
+                snap_date = auto["date"]
+                out_path = ETF_DIR / ticker / (snap_date + ".json")
+                if not out_path.exists():
+                    auto["strategic_changes"] = compute_strategic_delta(auto, load_prev(ticker))
+                    save_json(out_path, auto)
+                    ok_count += 1
+                else:
+                    skip_count += 1
+                continue
         csv_path = MANUAL / f"{ticker}.csv"
 
         if not csv_path.exists():
