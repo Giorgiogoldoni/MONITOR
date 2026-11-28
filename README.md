@@ -92,3 +92,8 @@ Categoria principale: **Leveraged Funds** (= CTA + Hedge Fund sistematici).
 ## Movimenti importanti\n\nDashboard per filtrare rotazioni significative, ingressi e possibili uscite tra gli ultimi snapshot: [`movimenti.html`](movimenti.html). Soglie configurabili da 0,50 a 2 punti percentuali; snapshot parziali segnalati.\n\n## Excel storico holdings
 
 Workbook con un foglio per ETF, pesi storici per snapshot, variazioni in punti percentuali, nuove/assenti e riepilogo. Generato automaticamente dal workflow. File: [`exports/MONITOR_ETF_Holdings.xlsx`](exports/MONITOR_ETF_Holdings.xlsx). L'esecuzione produce anche un artifact scaricabile (conservato 90 giorni).
+
+
+## Rotation Radar
+
+Dashboard dedicata ai cinque ETF di rotazione: [apri Rotation Radar](rotation.html). Evidenzia nuovi ingressi, uscite da verificare, variazioni di peso e convergenza tra fondi.
