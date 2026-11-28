@@ -118,7 +118,7 @@ def parse_investing_csv(text):
 
 
 
-# ── Official automatic feeds for rotation radar ───────────────────────────────
+\nINVESCO_CSV = "https://www.invesco.com/us/financial-products/etfs/holdings/main/holdings/0?audienceType=Investor&action=download&ticker={ticker}"\nXLSR_CSV = "https://tickerinside.com/api/v1/fund/xlsr.csv"\n\ndef parse_generic_csv(text, source):\n    rows=list(csv.reader(text.lstrip("\\ufeff").splitlines()))\n    hi=next((i for i,row in enumerate(rows) if any("ticker" in c.lower() or "symbol" in c.lower() for c in row) and any("weight" in c.lower() or "%" in c for c in row)),None)\n    if hi is None:return None\n    hdr=[c.strip().lower() for c in rows[hi]]\n    ti=next(i for i,c in enumerate(hdr) if "ticker" in c or "symbol" in c)\n    ni=next((i for i,c in enumerate(hdr) if "name" in c or "description" in c),ti)\n    wi=next(i for i,c in enumerate(hdr) if "weight" in c or "%" in c)\n    holds=[]\n    for row in rows[hi+1:]:\n        if len(row)<=max(ti,ni,wi):continue\n        raw=row[wi].strip().replace("%","").replace(",","")\n        try:w=float(raw)\n        except:continue\n        tk=row[ti].strip();name=row[ni].strip()\n        if tk and w>0:holds.append({"ticker":tk,"name":name,"weight":w})\n    return {"date":TODAY,"source":source,"holdings":holds}\n\ndef fetch_invesco(ticker):\n    try:\n        r=get(INVESCO_CSV.format(ticker=ticker));r.raise_for_status();d=parse_generic_csv(r.text,"issuer/Invesco official CSV")\n        if d and d["holdings"]:return d\n    except Exception as e:print(f"{ticker} Invesco CSV unavailable: {e}")\n    return None\n\ndef fetch_xlsr():\n    try:\n        r=get(XLSR_CSV);r.raise_for_status();d=parse_generic_csv(r.text,"TickerInside CSV (secondary source; issuer holdings cross-check)")\n        if d and d["holdings"]:return d\n    except Exception as e:print(f"XLSR CSV source unavailable: {e}")\n    return None\n\n# ── Official automatic feeds for rotation radar ───────────────────────────────
 ROTATION_AUTO = {"THRO": "https://www.ishares.com/us/products/325384/ishares-u-s-thematic-rotation-active-etf/latest-holdings.csv"}
 
 def parse_issuer_csv(ticker, text):
@@ -169,6 +169,8 @@ def fetch_gxdw():
 
 def fetch_rotation_auto(ticker):
     if ticker=="GXDW":return fetch_gxdw()
+    if ticker in ("PDP","DWAS"):return fetch_invesco(ticker)
+    if ticker=="XLSR":return fetch_xlsr()
     try:
         r=get(ROTATION_AUTO[ticker]);r.raise_for_status();d=parse_issuer_csv(ticker,r.text)
         if d and d["holdings"]:return d
@@ -391,7 +393,7 @@ def main():
     for ticker in ETFS:
         (ETF_DIR / ticker).mkdir(parents=True, exist_ok=True)
         # Priorita feed ufficiali automatici per GXDW/THRO; fallback CSV manuale.
-        if ticker in ("GXDW", "THRO"):
+        if ticker in ("GXDW", "THRO", "PDP", "DWAS", "XLSR"):
             auto = fetch_rotation_auto(ticker)
             if auto and auto.get("holdings"):
                 snap_date = auto["date"]
