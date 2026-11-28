@@ -35,7 +35,7 @@ def rrg(ticker,bench):
  if ticker not in prices or bench not in prices:return []
  a=dict(weekly(prices[ticker]));b=dict(weekly(prices[bench]));days=sorted(set(a)&set(b))
  if len(days)<35:return []
- rel=[a[d][1]/b[d][1] for d in days];base=ema(rel,13);rs=[100*x/y for x,y in zip(rel,base)]
+ rel=[a[d]/b[d] for d in days];base=ema(rel,13);rs=[100*x/y for x,y in zip(rel,base)]
  smooth=ema(rs,3);mb=ema(smooth,13);mom=[100*x/y for x,y in zip(smooth,mb)]
  return [{"date":days[i],"x":round(smooth[i],3),"y":round(mom[i],3)} for i in range(26,len(days))]
 out={"generated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"holdings_asof":snap.get("date"),"source":snap.get("source"),"benchmarks":{}}
