@@ -122,7 +122,7 @@ def parse_investing_csv(text):
 ROTATION_AUTO = {"THRO": "https://www.ishares.com/us/products/325384/ishares-u-s-thematic-rotation-active-etf/latest-holdings.csv"}
 
 def parse_issuer_csv(ticker, text):
-    rows=list(csv.reader(text.lstrip("\\ufeff").splitlines()))
+    rows=list(csv.reader(text.lstrip("\ufeff").splitlines()))
     if ticker=="THRO":
         date=None; hi=None
         for i,row in enumerate(rows):
@@ -154,7 +154,7 @@ def parse_issuer_csv(ticker, text):
 
 def fetch_gxdw():
     r=get("https://www.globalxetfs.com/funds/gxdw");r.raise_for_status()
-    found=re.findall(r"GXDW_full-holdings_(\\d{8})\\.csv",r.text)
+    found=re.findall(r"GXDW_full-holdings_(\d{8})\.csv",r.text)
     for ds in sorted(set(found),reverse=True)[:3]:
         try:
             u=f"https://assets.globalxetfs.com/funds/holdings/GXDW_full-holdings_{ds}.csv";resp=get(u);resp.raise_for_status();d=parse_issuer_csv("GXDW",resp.text)
