@@ -2,7 +2,7 @@ name: RAPTOR ETF Monitor — Weekly Fetch
 
 on:
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: '20 6 * * 1-5'\n    - cron: '20 16 * * 1-5'
   workflow_dispatch:
   push:
     paths:
