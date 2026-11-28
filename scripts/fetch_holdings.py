@@ -209,7 +209,7 @@ def fetch_tickerinside(ticker):
     """Fallback feed with date/source metadata."""
     try:
         r=get(TICKERINSIDE_CSV.format(ticker=ticker.lower()));r.raise_for_status()
-        rows=list(csv.DictReader(io.StringIO(r.text.lstrip("\\ufeff"))))
+        rows=list(csv.DictReader(io.StringIO(r.text.lstrip("\ufeff"))))
         holdings=[]; dates=[]; layers=[]
         for row in rows:
             tk=(row.get("ticker") or row.get("symbol") or "").strip()
