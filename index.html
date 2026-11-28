@@ -1135,8 +1135,7 @@ function detectTicker(filename, content) {
 
 function parseCSVHoldings(text) {
   text = text.replace(/^\uFEFF/,'');
-  const lines = text.trim().split('
-');
+  const lines = text.trim().split(/\r?\n/);
   if (lines.length < 2) return [];
   const header = lines[0].split(',').map(h => h.replace(/"/g,'').trim().toLowerCase());
   const nameIdx   = header.findIndex(h => h==='nome'||h==='name');
