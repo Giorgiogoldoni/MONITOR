@@ -1,6 +1,6 @@
 # RAPTOR ETF MONITOR
 
-Dashboard di monitoraggio holdings per 13 ETF multi-asset + CFTC COT data.
+Dashboard di monitoraggio holdings multi-asset, ETF di rotazione attiva e CFTC COT data.
 
 ## Struttura
 
@@ -66,9 +66,9 @@ git add data/ && git commit -m "data: primo fetch" && git push
 | AOR  | iShares Core Moderate Alloc. | USA | Weekly |
 | MAGR | iShares Growth Portfolio UCITS | UCITS | Weekly |
 | F701 | Amundi Multi-Asset Portfolio | UCITS | Monthly |
-| F703 | Amundi Multi-Asset Portfolio AGG | UCITS | Monthly |
+| F703 | Amundi Multi-Asset Portfolio AGG | UCITS | Monthly |\n| GXDW | Global X Dorsey Wright Thematic Rotation | USA | Monthly |\n| THRO | iShares U.S. Thematic Rotation Active | USA | Active / changing |\n| XLSR | State Street US Sector Rotation | USA | Typically monthly |\n| PDP | Invesco Dorsey Wright Momentum | USA | Quarterly |\n| DWAS | Invesco Dorsey Wright SmallCap Momentum | USA | Quarterly |
 
-## Logica Movimenti Strategici
+**ETF di rotazione aggiunti:** GXDW, THRO, XLSR, PDP e DWAS. Il fetcher legge ancora CSV manuali da `data/manual/TICKER.csv`: il ticker è inserito nel monitor, ma i dati storici iniziano soltanto quando viene caricato il primo CSV holdings.\n\n## Logica Movimenti Strategici
 
 Una variazione di peso è classificata come **strategica** (non solo drift di mercato) quando supera **±1.5 punti percentuali** rispetto allo snapshot precedente.
 
