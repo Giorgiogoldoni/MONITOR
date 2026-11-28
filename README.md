@@ -87,3 +87,8 @@ Categoria principale: **Leveraged Funds** (= CTA + Hedge Fund sistematici).
 
 
 * ACTEQ: inserito nel monitor. L'acquisizione automatica delle holdings Fineco deve essere validata separatamente; fino ad allora è supportato il caricamento CSV manuale. La frequenza di pubblicazione delle holdings deve essere verificata sulla fonte ufficiale.
+
+
+## Excel storico holdings
+
+Workbook con un foglio per ETF, pesi storici per snapshot, variazioni in punti percentuali, nuove/assenti e riepilogo. Generato automaticamente dal workflow. File: [`exports/MONITOR_ETF_Holdings.xlsx`](exports/MONITOR_ETF_Holdings.xlsx). L'esecuzione produce anche un artifact scaricabile (conservato 90 giorni).
