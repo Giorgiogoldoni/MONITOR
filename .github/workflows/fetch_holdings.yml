@@ -10,7 +10,10 @@ on:
       - 'scripts/fetch_cftc_history.py'
       - 'scripts/fetch_holdings.py'
       - 'scripts/build_index.py'
-      - '.github/workflows/fetch_holdings.yml'\n      - 'rotation.html'\n      - 'index.html'\n      - 'README.md'
+      - '.github/workflows/fetch_holdings.yml'
+      - 'rotation.html'
+      - 'index.html'
+      - 'README.md'
 
 jobs:
   fetch:
