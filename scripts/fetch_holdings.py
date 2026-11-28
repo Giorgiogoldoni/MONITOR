@@ -153,7 +153,11 @@ def parse_issuer_csv(ticker, text):
     return None
 
 def fetch_gxdw():
-    r=get("https://www.globalxetfs.com/funds/gxdw");r.raise_for_status()
+    try:
+        r=get("https://www.globalxetfs.com/funds/gxdw");r.raise_for_status()
+    except Exception as e:
+        print(f"GXDW official page unavailable (rate limit or request error): {e}; fallback manual CSV")
+        return None
     found=re.findall(r"GXDW_full-holdings_(\d{8})\.csv",r.text)
     for ds in sorted(set(found),reverse=True)[:3]:
         try:
