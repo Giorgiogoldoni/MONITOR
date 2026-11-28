@@ -204,9 +204,15 @@ def fetch_gxdw():
     return None
 
 def fetch_rotation_auto(ticker):
-    if ticker=="GXDW":return fetch_gxdw()
-    if ticker in ("PDP","DWAS"):return fetch_invesco(ticker)
-    if ticker=="XLSR":return fetch_xlsr()
+    if ticker=="GXDW":
+        d=fetch_gxdw()
+        return d or fetch_tickerinside(ticker)
+    if ticker in ("PDP","DWAS"):
+        d=fetch_invesco(ticker)
+        return d or fetch_tickerinside(ticker)
+    if ticker=="XLSR":
+        d=fetch_xlsr()
+        return d or fetch_tickerinside(ticker)
     try:
         r=get(ROTATION_AUTO[ticker]);r.raise_for_status();d=parse_issuer_csv(ticker,r.text)
         if d and d["holdings"]:return d
