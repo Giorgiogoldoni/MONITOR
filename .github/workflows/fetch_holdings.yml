@@ -10,6 +10,8 @@ on:
       - 'scripts/fetch_cftc_history.py'
       - 'scripts/fetch_holdings.py'
       - 'scripts/build_index.py'
+      - 'scripts/build_gxdw_rrg.py'
+      - 'gxdw-rrg.html'
       - '.github/workflows/fetch_holdings.yml'
       - 'rotation.html'
       - 'index.html'
@@ -60,6 +62,9 @@ jobs:
 
       - name: Build index.json
         run: python scripts/build_index.py
+
+      - name: Build GXDW Relative Rotation Graph
+        run: python scripts/build_gxdw_rrg.py
 
       - name: Commit & push data
         run: |
