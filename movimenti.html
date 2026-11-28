@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONITOR · Movimenti importanti</title>
+<style>
+:root{--bg:#0b1220;--card:#111c2e;--line:#24344b;--text:#e8eef7;--muted:#9db0c8;--green:#32c786;--red:#ff6677;--amber:#f4c15d;--blue:#72aaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 14px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 6px}p{color:var(--muted);margin:5px 0}
+main{max-width:1100px;margin:auto;padding:0 14px 32px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+select,button{background:#17263a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.metric{font-size:24px;font-weight:700}.small{font-size:12px;color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:14px}th{position:sticky;top:0;background:#192940;color:#b9c9dd;font-size:12px;text-transform:uppercase}
+.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}.tag{border-radius:20px;padding:3px 8px;font-size:12px;background:#24354a}.tag.strong{background:#5b3e20;color:#ffd98b}.tag.new{background:#174a39;color:#8ff0bd}.tag.exit{background:#532b39;color:#ffb0bc}
+section{margin:22px 0}.loading{padding:24px;text-align:center;color:var(--muted)}.warning{color:var(--amber);font-size:13px;margin:8px 0}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.metric{font-size:21px}header{padding-top:16px}h1{font-size:22px}}
+</style></head>
+<body><header><h1>Movimenti importanti ETF</h1><p>Confronto tra gli ultimi due snapshot disponibili. Filtra il rumore e mette in evidenza rotazioni, nuovi ingressi e possibili uscite.</p><p class="small">Le variazioni di peso non sono automaticamente acquisti/vendite: possono riflettere il mercato. Assenze in snapshot parziali non sono considerate uscite.</p></header>
+<main><div class="toolbar"><label>Soglia alert <select id="threshold"><option value="0.5">≥ 0,50 pp</option><option value="1" selected>≥ 1,00 pp</option><option value="1.5">≥ 1,50 pp</option><option value="2">≥ 2,00 pp</option></select></label>
+<label>ETF <select id="filter"><option value="all">Tutti</option></select></label><button id="refresh">Aggiorna dati</button></div>
+<div class="cards"><div class="card"><div class="small">Movimenti oltre soglia</div><div class="metric" id="count">—</div></div><div class="card"><div class="small">Aumenti netti</div><div class="metric pos" id="ups">—</div></div><div class="card"><div class="small">Riduzioni nette</div><div class="metric neg" id="downs">—</div></div></div>
+<div id="status" class="loading">Caricamento holdings…</div>
+<section><h2>Alert rilevati</h2><div class="tablewrap"><table><thead><tr><th>ETF</th><th>Holding</th><th>Da</th><th>A</th><th>Δ pp</th><th>Segnale</th></tr></thead><tbody id="alerts"></tbody></table></div></section>
+<section><h2>Snapshot e copertura</h2><div class="tablewrap"><table><thead><tr><th>ETF</th><th>Data precedente</th><th>Ultima data</th><th>Holding latest</th><th>Copertura</th><th>Alert</th></tr></thead><tbody id="coverage"></tbody></table></div><p class="warning">Se il dato è parziale, l'assenza di una holding non viene classificata come uscita.</p></section>
+</main>
+<script>
+const BASE='https://giorgiogoldoni.github.io/MONITOR/data';
+const $=id=>document.getElementById(id);let records=[];
+function key(h){return (h.ticker||'').trim().toUpperCase()||String(h.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function partial(s){return !!s.partial||/partial|top\s*10/i.test(s.source||'')}
+function pct(v){return v==null?'—':Number(v).toFixed(2)+'%'}
+function delta(v){return (v>0?'+':'')+Number(v).toFixed(2)}
+async function load(){
+$('status').textContent='Caricamento manifest e snapshots…';$('alerts').innerHTML='';$('coverage').innerHTML='';
+try{const idx=await fetch(BASE+'/index.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('Manifest HTTP '+r.status);return r.json()});
+records=[];const pairs=Object.entries(idx.etfs||{});
+await Promise.all(pairs.map(async([ticker,dates])=>{const ds=[...dates].sort();if(!ds.length)return;
+const prev=ds.length>1?ds[ds.length-2]:null,last=ds[ds.length-1];
+const fetchSnap=async d=>fetch(BASE+'/holdings/'+ticker+'/'+d+'.json?ts='+Date.now()).then(r=>r.ok?r.json():null);
+const [a,b]=await Promise.all([prev?fetchSnap(prev):null,fetchSnap(last)]);
+if(!b)return;records.push({ticker,prev,last,a,b})}));
+records.sort((a,b)=>a.ticker.localeCompare(b.ticker));
+$('filter').innerHTML='<option value="all">Tutti</option>'+records.map(x=>'<option>'+x.ticker+'</option>').join('');
+render();$('status').textContent='Dati caricati: '+records.length+' ETF.';
+}catch(e){$('status').textContent='Errore caricamento: '+e.message+' — verifica feed e riprova.'}
+}
+function render(){
+const threshold=Number($('threshold').value),selected=$('filter').value;
+let list=[],coverage=[];
+records.filter(r=>selected==='all'||r.ticker===selected).forEach(r=>{
+const incomplete=partial(r.b),mapA=new Map((r.a?.holdings||[]).map(h=>[key(h),h]));
+(r.b.holdings||[]).forEach(h=>{let old=mapA.get(key(h)),before=old?.weight??null,now=h.weight??null,d=before==null||now==null?null:now-before;
+if(d!=null&&Math.abs(d)>=threshold)list.push({ticker:r.ticker,name:h.name||h.ticker,before,now,d,kind:Math.abs(d)>=2?'Importante':'Significativo'});
+else if(old==null&&now!=null)list.push({ticker:r.ticker,name:h.name||h.ticker,before:null,now,d:null,kind:'Nuova posizione'});
+});
+if(!incomplete&&r.a){const nowKeys=new Set((r.b.holdings||[]).map(key));r.a.holdings.forEach(h=>{if(!nowKeys.has(key(h)))list.push({ticker:r.ticker,name:h.name||h.ticker,before:h.weight,now:null,d:null,kind:'Assente (verificare)'});});}
+coverage.push(r);
+});
+list.sort((a,b)=>(Math.abs(b.d||0)-Math.abs(a.d||0))||a.ticker.localeCompare(b.ticker));
+$('count').textContent=list.length;$('ups').textContent=list.filter(x=>x.d>0).length;$('downs').textContent=list.filter(x=>x.d<0).length;
+$('alerts').innerHTML=list.length?list.map(x=>'<tr><td><b>'+x.ticker+'</b></td><td>'+x.name+'</td><td>'+pct(x.before)+'</td><td>'+pct(x.now)+'</td><td class="'+(x.d>0?'pos':x.d<0?'neg':'')+'">'+(x.d==null?'—':delta(x.d))+'</td><td><span class="tag '+(x.kind.includes('Importante')?'strong':x.kind.includes('Nuova')?'new':x.kind.includes('Assente')?'exit':'')+'">'+x.kind+'</span></td></tr>').join(''):'<tr><td colspan="6">Nessun movimento oltre soglia nel confronto recente.</td></tr>';
+$('coverage').innerHTML=coverage.map(r=>'<tr><td><b>'+r.ticker+'</b></td><td>'+ (r.prev||'—')+'</td><td>'+r.last+'</td><td>'+r.b.holdings.length+'</td><td>'+(partial(r.b)?'<span class="tag strong">Parziale</span>':'Completo*')+'</td><td>'+list.filter(x=>x.ticker===r.ticker).length+'</td></tr>').join('');
+}
+$('threshold').onchange=render;$('filter').onchange=render;$('refresh').onclick=load;load();
+</script></body></html>
