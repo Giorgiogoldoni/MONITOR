@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONITOR — Rotation Radar</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17243a;--muted:#60718a;--line:#dbe4ef;--green:#087443;--red:#b42318;--blue:#2458a6;--amber:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#122c50;color:white;padding:22px max(16px,calc((100vw - 1200px)/2));}header h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:#d4e2f5}
+main{max-width:1200px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 2px 6px #10243a0a}.metric{font-size:28px;font-weight:750}.muted{color:var(--muted)}.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:#e8effa;color:#214e91;font-size:12px;font-weight:650}.tag.warn{background:#fff2cc;color:var(--amber)}.tag.good{background:#dcfce7;color:var(--green)}
+h2{font-size:19px;margin:20px 0 10px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f9;position:sticky;top:0}td.num{text-align:right;font-variant-numeric:tabular-nums}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.panel{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}.empty{padding:24px;color:var(--muted);text-align:center}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}select,button{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}button{cursor:pointer}.small{font-size:12px}.alert{border-left:4px solid var(--amber);padding:10px 12px;background:#fff8e6;border-radius:6px;margin:8px 0}
+</style></head><body>
+<header><h1>ROTATION RADAR</h1><p>Movimenti strutturali tra ETF USA: temi, settori e titoli che entrano/escono</p></header>
+<main><div class="grid" id="summary"></div>
+<h2>ETF monitorati</h2><div class="grid" id="etfCards"></div>
+<h2>Movimenti significativi</h2><div class="controls"><label>Filtro ETF <select id="filter"><option value="all">Tutti</option></select></label><label>Soglia peso <select id="threshold"><option value="0.5">0,5 pp</option><option value="1">1 pp</option><option value="1.5" selected>1,5 pp</option><option value="2">2 pp</option></select></label><button id="refresh">Aggiorna</button></div><div class="panel"><table><thead><tr><th>Data</th><th>ETF</th><th>Ticker</th><th>Holding</th><th>Movimento</th><th class="num">Prima</th><th class="num">Dopo</th><th class="num">Δ pp</th><th>Segnale</th></tr></thead><tbody id="moves"></tbody></table><div id="empty" class="empty" hidden>Nessuno snapshot disponibile per gli ETF di rotazione. Carica i CSV holdings in data/manual/ e lancia il workflow.</div></div>
+<h2>Convergenza tra ETF</h2><div class="panel"><table><thead><tr><th>Ticker</th><th>Nome</th><th>ETF presenti</th><th>Peso combinato*</th><th>Segnale</th></tr></thead><tbody id="overlap"></tbody></table><div id="overlapEmpty" class="empty" hidden>Convergenza disponibile quando saranno acquisiti almeno due ETF.</div></div>
+<h2>Metodo e qualità dati</h2><div class="card"><p><b>Entrata/uscita</b>: holding presente/assente tra due snapshot. Un'assenza in holdings parziali non è considerata un'uscita certa.</p><p><b>Variazione peso</b>: delta in punti percentuali; alert quando supera la soglia selezionata.</p><p><b>Convergenza</b>: evidenzia titoli presenti in almeno 2 ETF del gruppo. Il peso combinato è somma semplice dei pesi ETF (non è esposizione investibile, non pondera per AUM).</p><p class="muted small">Fonte dati: snapshot del repository MONITOR. Per ora la raccolta holdings dei cinque ETF di rotazione è alimentata da CSV manuali; la pagina non inventa dati se gli snapshot mancano.</p></div>
+</main><script>
+const BASE='https://giorgiogoldoni.github.io/MONITOR';
+const ROT=['GXDW','THRO','XLSR','PDP','DWAS'];
+const META={GXDW:['Global X Dorsey Wright Thematic Rotation','Rotazione tematica mensile'],THRO:['iShares U.S. Thematic Rotation Active','Temi e azioni gestiti attivamente'],XLSR:['State Street US Sector Rotation','Rotazione settoriale'],PDP:['Invesco Dorsey Wright Momentum','Momentum large/mid cap'],DWAS:['Invesco Dorsey Wright SmallCap Momentum','Momentum small cap']};
+let snapshots={},changes=[],latestDates={};
+const norm=x=>(x||'').trim().toUpperCase();
+const weight=x=>Number(x||0);
+function fmt(x){return (x*100).toFixed(2)+'%'}
+function deltaFmt(x){return (x>=0?'+':'')+(x*100).toFixed(2)+' pp'}
+async function load(){document.getElementById('refresh').disabled=true;try{
+ const index=await (await fetch(BASE+'/data/index.json?x='+Date.now())).json();
+ snapshots={};changes=[];latestDates={};
+ for(const t of ROT){const ds=(index.etfs?.[t]||[]).slice().sort();const loaded=[];
+  for(const d of ds){try{let s=await(await fetch(BASE+'/data/holdings/'+t+'/'+d+'.json')).json();loaded.push(s)}catch{}}
+  snapshots[t]=loaded;latestDates[t]=loaded.at(-1)?.date||ds.at(-1)||'—';
+ }
+ build();}catch(e){document.getElementById('summary').innerHTML='<div class="card">Errore caricamento indice: '+e.message+'</div>'}
+ document.getElementById('refresh').disabled=false}
+function getKey(h){return norm(h.ticker||h.name)}
+function compare(t,arr,threshold){if(arr.length<2)return[];let prev=arr.at(-2),cur=arr.at(-1),pm=new Map((prev.holdings||[]).map(h=>[getKey(h),h])),cm=new Map((cur.holdings||[]).map(h=>[getKey(h),h])),out=[];
+ const partial=prev.partial||cur.partial||/partial|top 10/i.test((prev.source||'')+' '+(cur.source||''));
+ for(const k of new Set([...pm.keys(),...cm.keys()])){let a=pm.get(k),b=cm.get(k),wa=a?weight(a.weight)/100:0,wb=b?weight(b.weight)/100:0,delta=wb-wa;
+ if(!a&&b)out.push({date:cur.date,t,ticker:b.ticker||k,name:b.name||k,wa,wb,delta,type:'NEW',partial});
+ else if(a&&!b)out.push({date:cur.date,t,ticker:a.ticker||k,name:a.name||k,wa,wb,delta,type:partial?'MISSING?':'EXIT',partial});
+ else if(Math.abs(delta)>=threshold)out.push({date:cur.date,t,ticker:b.ticker||k,name:b.name||k,wa,wb,delta,type:'WEIGHT',partial});
+ }return out}
+function build(){let all=[];for(const t of ROT)all=all.concat(compare(t,snapshots[t],Number(document.getElementById('threshold').value)/100));changes=all;
+ const valid=ROT.filter(t=>snapshots[t].length),snaps=ROT.reduce((n,t)=>n+snapshots[t].length,0),lastDates=valid.map(t=>latestDates[t]).sort();
+ document.getElementById('summary').innerHTML=[['ETF con dati',valid.length+'/5'],['Snapshot raccolti',snaps],['Ultimo aggiornamento',lastDates.at(-1)||'—'],['Alert strutturali',all.length]].map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join('');
+ document.getElementById('etfCards').innerHTML=ROT.map(t=>'<div class="card"><b>'+t+'</b><div>'+META[t][0]+'</div><div class="muted small">'+META[t][1]+'</div><p><span class="tag '+(snapshots[t].length?'good':'warn')+'">'+(snapshots[t].length?snapshots[t].length+' snapshot':'DATI NON ANCORA PRESENTI')+'</span></p><div class="small">Ultimo: '+latestDates[t]+'</div></div>').join('');
+ const sel=document.getElementById('filter');if(sel.options.length===1)ROT.forEach(t=>{let o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o)});
+ renderMoves();renderOverlap();}
+function renderMoves(){let f=document.getElementById('filter').value,arr=changes.filter(x=>f==='all'||x.t===f).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));let tbody=document.getElementById('moves');tbody.innerHTML=arr.map(x=>'<tr><td>'+x.date+'</td><td><b>'+x.t+'</b></td><td>'+x.ticker+'</td><td>'+x.name+'</td><td>'+x.type+'</td><td class="num">'+(x.wa?fmt(x.wa):'—')+'</td><td class="num">'+(x.wb?fmt(x.wb):'—')+'</td><td class="num '+(x.delta>=0?'positive':'negative')+'">'+deltaFmt(x.delta)+'</td><td>'+(x.partial?'<span class="tag warn">parziale/verifica</span>':x.type==='NEW'?'<span class="tag good">ingresso</span>':x.type==='EXIT'?'<span class="tag warn">uscita</span>':x.type==='MISSING?'missing?':'<span class="tag">peso</span>')+'</td></tr>').join('');
+document.getElementById('empty').hidden=arr.length>0;}
+function renderOverlap(){let map={};ROT.forEach(t=>{let snap=snapshots[t].at(-1);(snap?.holdings||[]).forEach(h=>{let k=getKey(h);if(!k)return;map[k]??={ticker:h.ticker||k,name:h.name||k,etfs:[],weight:0};map[k].etfs.push(t);map[k].weight+=weight(h.weight)/100})});let arr=Object.values(map).filter(x=>x.etfs.length>=2).sort((a,b)=>b.etfs.length-a.etfs.length||b.weight-a.weight);
+document.getElementById('overlap').innerHTML=arr.map(x=>'<tr><td><b>'+x.ticker+'</b></td><td>'+x.name+'</td><td>'+x.etfs.join(', ')+'</td><td>'+fmt(x.weight)+'</td><td><span class="tag good">CONVERGENZA '+x.etfs.length+'</span></td></tr>').join('');document.getElementById('overlapEmpty').hidden=arr.length>0;}
+document.getElementById('threshold').onchange=build;document.getElementById('filter').onchange=renderMoves;load();
+</script></body></html>
