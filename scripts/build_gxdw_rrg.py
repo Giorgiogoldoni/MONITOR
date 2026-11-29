@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build weekly GXDW constituent RRG data from Yahoo Finance adjusted prices."""
+"""Build a smoother weekly GXDW RRG and a damped 4-week linear predictor."""
 import json, datetime, time
 from pathlib import Path
 import requests
-ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/"data"
+ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/"data"
 idx=json.loads((DATA/"index.json").read_text())
 dates=sorted(idx.get("etfs",{}).get("GXDW",[]))
 if not dates: raise SystemExit("GXDW holdings snapshot missing")
@@ -31,19 +30,32 @@ def ema(a,n):
  alpha=2/(n+1);out=[];p=None
  for x in a:p=x if p is None else alpha*x+(1-alpha)*p;out.append(p)
  return out
+def linear_forecast(vals,steps=4,window=6,damp=.70):
+ v=vals[-window:];m=len(v);xm=(m-1)/2;ym=sum(v)/m
+ den=sum((i-xm)**2 for i in range(m))
+ slope=sum((i-xm)*(y-ym) for i,y in enumerate(v))/den if den else 0
+ return v[-1]+slope*steps*damp
 def rrg(ticker,bench):
  if ticker not in prices or bench not in prices:return []
  a=dict(weekly(prices[ticker]));b=dict(weekly(prices[bench]));days=sorted(set(a)&set(b))
- if len(days)<35:return []
- rel=[a[d]/b[d] for d in days];base=ema(rel,13);rs=[100*x/y for x,y in zip(rel,base)]
- smooth=ema(rs,3);mb=ema(smooth,13);mom=[100*x/y for x,y in zip(smooth,mb)]
- return [{"date":days[i],"x":round(smooth[i],3),"y":round(mom[i],3)} for i in range(26,len(days))]
-out={"generated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"holdings_asof":snap.get("date"),"source":snap.get("source"),"benchmarks":{}}
+ if len(days)<40:return []
+ rel=[a[d][1]/b[d][1] for d in days]
+ relbase=ema(rel,26)
+ rs=[100*x/y for x,y in zip(rel,relbase)]
+ smooth=ema(rs,5)
+ mombase=ema(smooth,26)
+ mom=[100*x/y for x,y in zip(smooth,mombase)]
+ pts=[{"date":days[i],"x":round(smooth[i],3),"y":round(mom[i],3)} for i in range(26,len(days))]
+ if len(pts)<6:return []
+ px=round(linear_forecast([p["x"] for p in pts]),3)
+ py=round(linear_forecast([p["y"] for p in pts]),3)
+ return {"points":pts,"predictor":{"date":"+"+str(4)+"w","x":px,"y":py}}
+out={"generated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"holdings_asof":snap.get("date"),"source":snap.get("source"),"method":"weekly; RS EMA26 normalization; EMA5 smoothing; momentum EMA26; predictor linear regression last 6 weekly points, 4-week horizon, 0.70 slope damping","benchmarks":{}}
 for bench in ["SPY","ACWI"]:
  arr=[]
  for t in tickers:
   p=rrg(t,bench)
-  if p:arr.append({"ticker":t,"points":p})
+  if p:arr.append({"ticker":t,**p})
  out["benchmarks"][bench]={"asof":max((x["points"][-1]["date"] for x in arr),default=None),"holdings":arr}
 (DATA/"rrg").mkdir(parents=True,exist_ok=True)
 (DATA/"rrg"/"gxdw.json").write_text(json.dumps(out,indent=2))
