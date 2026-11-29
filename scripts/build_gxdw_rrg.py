@@ -39,7 +39,7 @@ def rrg(ticker,bench):
  if ticker not in prices or bench not in prices:return None
  a=dict(weekly(prices[ticker]));b=dict(weekly(prices[bench]));days=sorted(set(a)&set(b))
  if len(days)<40:return None
- rel=[a[d][1]/b[d][1] for d in days]
+ rel=[float(a[d])/float(b[d]) for d in days]
  relbase=ema(rel,26)
  rs=[100*x/y for x,y in zip(rel,relbase)]
  smooth=ema(rs,5)
