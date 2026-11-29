@@ -36,9 +36,9 @@ def linear_forecast(vals,steps=4,window=6,damp=.70):
  slope=sum((i-xm)*(y-ym) for i,y in enumerate(v))/den if den else 0
  return v[-1]+slope*steps*damp
 def rrg(ticker,bench):
- if ticker not in prices or bench not in prices:return []
+ if ticker not in prices or bench not in prices:return None
  a=dict(weekly(prices[ticker]));b=dict(weekly(prices[bench]));days=sorted(set(a)&set(b))
- if len(days)<40:return []
+ if len(days)<40:return None
  rel=[a[d][1]/b[d][1] for d in days]
  relbase=ema(rel,26)
  rs=[100*x/y for x,y in zip(rel,relbase)]
@@ -46,7 +46,7 @@ def rrg(ticker,bench):
  mombase=ema(smooth,26)
  mom=[100*x/y for x,y in zip(smooth,mombase)]
  pts=[{"date":days[i],"x":round(smooth[i],3),"y":round(mom[i],3)} for i in range(26,len(days))]
- if len(pts)<6:return []
+ if len(pts)<6:return None
  px=round(linear_forecast([p["x"] for p in pts]),3)
  py=round(linear_forecast([p["y"] for p in pts]),3)
  return {"points":pts,"predictor":{"date":"+"+str(4)+"w","x":px,"y":py}}
