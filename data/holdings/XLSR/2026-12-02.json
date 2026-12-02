@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-02",
+  "source": "TickerInside CSV (secondary source; issuer holdings cross-check)",
+  "holdings": [
+    {
+      "ticker": "XLK",
+      "name": "XLK",
+      "weight": 26.534
+    },
+    {
+      "ticker": "XLV",
+      "name": "XLV",
+      "weight": 19.6936
+    },
+    {
+      "ticker": "XLF",
+      "name": "XLF",
+      "weight": 10.6289
+    },
+    {
+      "ticker": "XLP",
+      "name": "XLP",
+      "weight": 5.4549
+    },
+    {
+      "ticker": "XLY",
+      "name": "XLY",
+      "weight": 4.7507
+    },
+    {
+      "ticker": "XLE",
+      "name": "XLE",
+      "weight": 4.5685
+    },
+    {
+      "ticker": "XLC",
+      "name": "XLC",
+      "weight": 4.468
+    },
+    {
+      "ticker": "AAPL",
+      "name": "AAPL",
+      "weight": 4.3722
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "GOOGL",
+      "weight": 3.2132
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVDA",
+      "weight": 3.0402
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MSFT",
+      "weight": 2.9287
+    },
+    {
+      "ticker": "GOOG",
+      "name": "GOOG",
+      "weight": 2.4632
+    },
+    {
+      "ticker": "META",
+      "name": "META",
+      "weight": 2.1239
+    },
+    {
+      "ticker": "XLI",
+      "name": "XLI",
+      "weight": 2.0471
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMZN",
+      "weight": 1.4088
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "weight": 1.1847
+    },
+    {
+      "ticker": "MU",
+      "name": "MU",
+      "weight": 0.3631
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NFLX",
+      "weight": 0.2499
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TSLA",
+      "weight": 0.173
+    },
+    {
+      "ticker": "WMT",
+      "name": "WMT",
+      "weight": 0.1417
+    },
+    {
+      "ticker": "VZ",
+      "name": "VZ",
+      "weight": 0.0554
+    },
+    {
+      "ticker": "AMD",
+      "name": "AMD",
+      "weight": 0.0083
+    },
+    {
+      "ticker": "T",
+      "name": "T",
+      "weight": 0.003
+    }
+  ],
+  "strategic_changes": []
+}
