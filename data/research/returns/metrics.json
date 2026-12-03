@@ -1,0 +1,198 @@
+{
+  "generated_utc": "2026-12-03T11:58:23.316748+00:00",
+  "source": "Yahoo Finance chart endpoint (unofficial)",
+  "source_warning": "Unofficial Yahoo chart interface; adjusted close is a proxy for dividend/split-adjusted total return. Not official NAV, not currency-normalized, and not guaranteed complete.",
+  "results": {
+    "DBMF_US": {
+      "instrument": {
+        "id": "DBMF_US",
+        "yahoo_symbol": "DBMF",
+        "name": "iMGP DBi Managed Futures ETF (US listed proxy)",
+        "role": "managed_futures_proxy",
+        "share_class_note": "US-listed ETF; not the European UCITS share class in registry",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 91
+      },
+      "metrics": {
+        "observations_monthly": 90,
+        "start_month": "2019-06",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 0.9229350865430415,
+        "cagr_adj_close": 0.09107175569449621,
+        "annualized_volatility": 0.1109785273342405,
+        "max_drawdown_monthly": -0.17298491457280007,
+        "sharpe_rf0_approx": 0.8429188336531112
+      },
+      "correlations": {
+        "VT": {
+          "n": 90,
+          "correlation": -0.17126070348970954
+        },
+        "AOR_US": {
+          "n": 90,
+          "correlation": -0.2400103094594535
+        }
+      }
+    },
+    "RPAR_US": {
+      "instrument": {
+        "id": "RPAR_US",
+        "yahoo_symbol": "RPAR",
+        "name": "RPAR Risk Parity ETF",
+        "role": "risk_parity_comparator",
+        "share_class_note": "US-listed; comparator only",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 84
+      },
+      "metrics": {
+        "observations_monthly": 83,
+        "start_month": "2020-01",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 0.19251426799063065,
+        "cagr_adj_close": 0.025784998879010868,
+        "annualized_volatility": 0.13400424582546103,
+        "max_drawdown_monthly": -0.28580792294257273,
+        "sharpe_rf0_approx": 0.2567770382910186
+      },
+      "correlations": {
+        "VT": {
+          "n": 83,
+          "correlation": 0.8229715091197678
+        },
+        "AOR_US": {
+          "n": 83,
+          "correlation": 0.8821727323133677
+        }
+      }
+    },
+    "AOA_US": {
+      "instrument": {
+        "id": "AOA_US",
+        "yahoo_symbol": "AOA",
+        "name": "iShares Core Aggressive Allocation ETF",
+        "role": "multi_asset_benchmark",
+        "share_class_note": "US-listed",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 120
+      },
+      "metrics": {
+        "observations_monthly": 119,
+        "start_month": "2017-01",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 1.4942501129540577,
+        "cagr_adj_close": 0.09657744354480857,
+        "annualized_volatility": 0.12363135594787487,
+        "max_drawdown_monthly": -0.2301143888970264,
+        "sharpe_rf0_approx": 0.8100433240486489
+      },
+      "correlations": {
+        "VT": {
+          "n": 119,
+          "correlation": 0.9972295078217014
+        },
+        "AOR_US": {
+          "n": 119,
+          "correlation": 0.9930001796573215
+        }
+      }
+    },
+    "AOR_US": {
+      "instrument": {
+        "id": "AOR_US",
+        "yahoo_symbol": "AOR",
+        "name": "iShares Core Growth Allocation ETF",
+        "role": "multi_asset_benchmark",
+        "share_class_note": "US-listed",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 120
+      },
+      "metrics": {
+        "observations_monthly": 119,
+        "start_month": "2017-01",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 1.099914738063139,
+        "cagr_adj_close": 0.0777063891897607,
+        "annualized_volatility": 0.1004581576632179,
+        "max_drawdown_monthly": -0.20750934533931142,
+        "sharpe_rf0_approx": 0.7970665747564173
+      },
+      "correlations": {
+        "VT": {
+          "n": 119,
+          "correlation": 0.9846241699619046
+        }
+      }
+    },
+    "VT": {
+      "instrument": {
+        "id": "VT",
+        "yahoo_symbol": "VT",
+        "name": "Vanguard Total World Stock ETF",
+        "role": "equity_benchmark",
+        "share_class_note": "US-listed global equity benchmark",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 120
+      },
+      "metrics": {
+        "observations_monthly": 119,
+        "start_month": "2017-01",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 1.966488370236748,
+        "cagr_adj_close": 0.1159251894676876,
+        "annualized_volatility": 0.14909655065324876,
+        "max_drawdown_monthly": -0.25509304919495746,
+        "sharpe_rf0_approx": 0.8132954462062775
+      },
+      "correlations": {
+        "AOR_US": {
+          "n": 119,
+          "correlation": 0.9846241699619046
+        }
+      }
+    },
+    "BND": {
+      "instrument": {
+        "id": "BND",
+        "yahoo_symbol": "BND",
+        "name": "Vanguard Total Bond Market ETF",
+        "role": "bond_benchmark",
+        "share_class_note": "US-listed bond benchmark",
+        "currency_return_series": "USD",
+        "source": "Yahoo Finance chart endpoint (unofficial)",
+        "status": "ok",
+        "observations": 120
+      },
+      "metrics": {
+        "observations_monthly": 119,
+        "start_month": "2017-01",
+        "end_month": "2026-12",
+        "cumulative_return_adj_close": 0.1756219837645534,
+        "cagr_adj_close": 0.016454393810213297,
+        "annualized_volatility": 0.05251051848838938,
+        "max_drawdown_monthly": -0.17278309795976654,
+        "sharpe_rf0_approx": 0.33694552632615354
+      },
+      "correlations": {
+        "VT": {
+          "n": 119,
+          "correlation": 0.48835578641119926
+        },
+        "AOR_US": {
+          "n": 119,
+          "correlation": 0.6226632756132849
+        }
+      }
+    }
+  },
+  "errors": {}
+}
