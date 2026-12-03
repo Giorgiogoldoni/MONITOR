@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-03",
+  "source": "TickerInside CSV (secondary source; issuer holdings cross-check)",
+  "holdings": [
+    {
+      "ticker": "XLK",
+      "name": "XLK",
+      "weight": 27.0442
+    },
+    {
+      "ticker": "XLV",
+      "name": "XLV",
+      "weight": 19.0593
+    },
+    {
+      "ticker": "XLF",
+      "name": "XLF",
+      "weight": 10.4219
+    },
+    {
+      "ticker": "XLP",
+      "name": "XLP",
+      "weight": 5.2535
+    },
+    {
+      "ticker": "XLY",
+      "name": "XLY",
+      "weight": 4.7406
+    },
+    {
+      "ticker": "XLE",
+      "name": "XLE",
+      "weight": 4.6084
+    },
+    {
+      "ticker": "XLC",
+      "name": "XLC",
+      "weight": 4.5454
+    },
+    {
+      "ticker": "AAPL",
+      "name": "AAPL",
+      "weight": 4.2228
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "GOOGL",
+      "weight": 3.4566
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVDA",
+      "weight": 3.1159
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MSFT",
+      "weight": 2.7859
+    },
+    {
+      "ticker": "GOOG",
+      "name": "GOOG",
+      "weight": 2.6442
+    },
+    {
+      "ticker": "META",
+      "name": "META",
+      "weight": 2.1576
+    },
+    {
+      "ticker": "XLI",
+      "name": "XLI",
+      "weight": 2.0729
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMZN",
+      "weight": 1.4349
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "weight": 1.2785
+    },
+    {
+      "ticker": "MU",
+      "name": "MU",
+      "weight": 0.4048
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NFLX",
+      "weight": 0.2467
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TSLA",
+      "weight": 0.181
+    },
+    {
+      "ticker": "WMT",
+      "name": "WMT",
+      "weight": 0.1337
+    },
+    {
+      "ticker": "VZ",
+      "name": "VZ",
+      "weight": 0.0538
+    },
+    {
+      "ticker": "AMD",
+      "name": "AMD",
+      "weight": 0.009
+    },
+    {
+      "ticker": "T",
+      "name": "T",
+      "weight": 0.0029
+    }
+  ],
+  "strategic_changes": []
+}
