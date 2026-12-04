@@ -1,0 +1,1017 @@
+{
+  "date": "2026-12-03",
+  "source": "issuer/BlackRock-iShares official CSV",
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "name": "APPLE",
+      "weight": 8.5
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "weight": 5.94
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT",
+      "weight": 5.52
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON.COM INC",
+      "weight": 4.57
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET CLASS A",
+      "weight": 3.27
+    },
+    {
+      "ticker": "WMT",
+      "name": "WALMART",
+      "weight": 2.72
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "weight": 2.57
+    },
+    {
+      "ticker": "AVGO",
+      "name": "BROADCOM INC",
+      "weight": 2.41
+    },
+    {
+      "ticker": "V",
+      "name": "VISA CLASS A",
+      "weight": 2.22
+    },
+    {
+      "ticker": "XOM",
+      "name": "EXXONMOBIL HOLDINGS CORP",
+      "weight": 2.17
+    },
+    {
+      "ticker": "JNJ",
+      "name": "JOHNSON & JOHNSON",
+      "weight": 2.15
+    },
+    {
+      "ticker": "MU",
+      "name": "MICRON TECHNOLOGY",
+      "weight": 1.91
+    },
+    {
+      "ticker": "META",
+      "name": "META PLATFORMS CLASS A",
+      "weight": 1.8
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX",
+      "weight": 1.73
+    },
+    {
+      "ticker": "PG",
+      "name": "PROCTER & GAMBLE",
+      "weight": 1.73
+    },
+    {
+      "ticker": "CAT",
+      "name": "CATERPILLAR INC",
+      "weight": 1.65
+    },
+    {
+      "ticker": "GOOG",
+      "name": "ALPHABET CLASS C",
+      "weight": 1.65
+    },
+    {
+      "ticker": "CSCO",
+      "name": "CISCO SYSTEMS INC",
+      "weight": 1.55
+    },
+    {
+      "ticker": "AMD",
+      "name": "ADVANCED MICRO DEVICES",
+      "weight": 1.54
+    },
+    {
+      "ticker": "NEE",
+      "name": "NEXTERA ENERGY",
+      "weight": 1.5
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TESLA INC",
+      "weight": 1.48
+    },
+    {
+      "ticker": "PFE",
+      "name": "PFIZER",
+      "weight": 1.4
+    },
+    {
+      "ticker": "NOC",
+      "name": "NORTHROP GRUMMAN CORP",
+      "weight": 1.28
+    },
+    {
+      "ticker": "ANT",
+      "name": "ANTHROPIC CLASS A",
+      "weight": 1.13
+    },
+    {
+      "ticker": "LLY",
+      "name": "ELI LILLY",
+      "weight": 1.12
+    },
+    {
+      "ticker": "LMT",
+      "name": "LOCKHEED MARTIN",
+      "weight": 1.12
+    },
+    {
+      "ticker": "AMAT",
+      "name": "APPLIED MATERIAL",
+      "weight": 1.1
+    },
+    {
+      "ticker": "CVX",
+      "name": "CHEVRON",
+      "weight": 1.01
+    },
+    {
+      "ticker": "DE",
+      "name": "DEERE",
+      "weight": 0.97
+    },
+    {
+      "ticker": "HD",
+      "name": "HOME DEPOT",
+      "weight": 0.94
+    },
+    {
+      "ticker": "BRK B",
+      "name": "BERKSHIRE HATHAWAY INC CLASS B",
+      "weight": 0.91
+    },
+    {
+      "ticker": "CHKP",
+      "name": "CHECK POINT SOFTWARE TECHNOLOGIES",
+      "weight": 0.88
+    },
+    {
+      "ticker": "PANW",
+      "name": "PALO ALTO NETWORKS",
+      "weight": 0.84
+    },
+    {
+      "ticker": "MMM",
+      "name": "3M",
+      "weight": 0.8
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA-COLA",
+      "weight": 0.77
+    },
+    {
+      "ticker": "PLTR",
+      "name": "PALANTIR TECHNOLOGIES CLASS A",
+      "weight": 0.76
+    },
+    {
+      "ticker": "BAC",
+      "name": "BANK OF AMERICA",
+      "weight": 0.75
+    },
+    {
+      "ticker": "INTC",
+      "name": "INTEL CORPORATION",
+      "weight": 0.71
+    },
+    {
+      "ticker": "GS",
+      "name": "GOLDMAN SACHS GROUP",
+      "weight": 0.7
+    },
+    {
+      "ticker": "IBM",
+      "name": "INTERNATIONAL BUSINESS MACHINES CO",
+      "weight": 0.69
+    },
+    {
+      "ticker": "UNH",
+      "name": "UNITEDHEALTH GROUP",
+      "weight": 0.64
+    },
+    {
+      "ticker": "MS",
+      "name": "MORGAN STANLEY",
+      "weight": 0.64
+    },
+    {
+      "ticker": "ADBE",
+      "name": "ADOBE INC",
+      "weight": 0.63
+    },
+    {
+      "ticker": "QCOM",
+      "name": "QUALCOMM",
+      "weight": 0.62
+    },
+    {
+      "ticker": "CME",
+      "name": "CME GROUP CLASS A",
+      "weight": 0.6
+    },
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORP",
+      "weight": 0.55
+    },
+    {
+      "ticker": "CRM",
+      "name": "SALESFORCE",
+      "weight": 0.54
+    },
+    {
+      "ticker": "TMO",
+      "name": "THERMO FISHER SCIENTIFIC",
+      "weight": 0.51
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LAM RESEARCH",
+      "weight": 0.47
+    },
+    {
+      "ticker": "TJX",
+      "name": "TJX",
+      "weight": 0.46
+    },
+    {
+      "ticker": "C",
+      "name": "CITIGROUP",
+      "weight": 0.45
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CROWDSTRIKE HOLDINGS CLASS A",
+      "weight": 0.39
+    },
+    {
+      "ticker": "VZ",
+      "name": "VERIZON COMMUNICATIONS INC",
+      "weight": 0.37
+    },
+    {
+      "ticker": "KLAC",
+      "name": "KLA",
+      "weight": 0.34
+    },
+    {
+      "ticker": "PWR",
+      "name": "QUANTA SERVICES INC",
+      "weight": 0.34
+    },
+    {
+      "ticker": "KR",
+      "name": "KROGER",
+      "weight": 0.33
+    },
+    {
+      "ticker": "TXN",
+      "name": "TEXAS INSTRUMENT",
+      "weight": 0.33
+    },
+    {
+      "ticker": "UNP",
+      "name": "UNION PACIFIC",
+      "weight": 0.32
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5",
+      "weight": 0.31
+    },
+    {
+      "ticker": "EXPD",
+      "name": "EXPEDITORS INTERNATIONAL OF WASHIN",
+      "weight": 0.3
+    },
+    {
+      "ticker": "MCO",
+      "name": "MOODYS CORP",
+      "weight": 0.3
+    },
+    {
+      "ticker": "TRV",
+      "name": "TRAVELERS COMPANIES",
+      "weight": 0.28
+    },
+    {
+      "ticker": "GEV",
+      "name": "GE VERNOVA",
+      "weight": 0.27
+    },
+    {
+      "ticker": "GILD",
+      "name": "GILEAD SCIENCES",
+      "weight": 0.27
+    },
+    {
+      "ticker": "CAH",
+      "name": "CARDINAL HEALTH",
+      "weight": 0.26
+    },
+    {
+      "ticker": "GE",
+      "name": "GE AEROSPACE",
+      "weight": 0.25
+    },
+    {
+      "ticker": "MRK",
+      "name": "MERCK & CO",
+      "weight": 0.24
+    },
+    {
+      "ticker": "MLI",
+      "name": "MUELLER INDUSTRIES",
+      "weight": 0.24
+    },
+    {
+      "ticker": "HAL",
+      "name": "HALLIBURTON",
+      "weight": 0.24
+    },
+    {
+      "ticker": "SSNC",
+      "name": "SS AND C TECHNOLOGIES HOLDINGS",
+      "weight": 0.24
+    },
+    {
+      "ticker": "MCK",
+      "name": "MCKESSON CORP",
+      "weight": 0.23
+    },
+    {
+      "ticker": "EME",
+      "name": "EMCOR GROUP",
+      "weight": 0.23
+    },
+    {
+      "ticker": "DLTR",
+      "name": "DOLLAR TREE INC",
+      "weight": 0.23
+    },
+    {
+      "ticker": "BIIB",
+      "name": "BIOGEN",
+      "weight": 0.23
+    },
+    {
+      "ticker": "VLO",
+      "name": "VALERO ENERGY CORP",
+      "weight": 0.22
+    },
+    {
+      "ticker": "ALL",
+      "name": "ALLSTATE CORP",
+      "weight": 0.22
+    },
+    {
+      "ticker": "SNDK",
+      "name": "SANDISK",
+      "weight": 0.22
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FORTINET",
+      "weight": 0.22
+    },
+    {
+      "ticker": "HCA",
+      "name": "HCA HEALTHCARE",
+      "weight": 0.22
+    },
+    {
+      "ticker": "JBL",
+      "name": "JABIL",
+      "weight": 0.21
+    },
+    {
+      "ticker": "TGT",
+      "name": "TARGET CORP",
+      "weight": 0.21
+    },
+    {
+      "ticker": "BA",
+      "name": "BOEING",
+      "weight": 0.2
+    },
+    {
+      "ticker": "HON",
+      "name": "HONEYWELL INTERNATIONAL INC",
+      "weight": 0.2
+    },
+    {
+      "ticker": "APH",
+      "name": "AMPHENOL CORP CLASS A",
+      "weight": 0.2
+    },
+    {
+      "ticker": "DG",
+      "name": "DOLLAR GENERAL CORP",
+      "weight": 0.19
+    },
+    {
+      "ticker": "IQV",
+      "name": "IQVIA HOLDINGS INC",
+      "weight": 0.19
+    },
+    {
+      "ticker": "FDX",
+      "name": "FEDEX CORP",
+      "weight": 0.19
+    },
+    {
+      "ticker": "ECHO",
+      "name": "ECHOSTAR CLASS A",
+      "weight": 0.18
+    },
+    {
+      "ticker": "DELL",
+      "name": "DELL TECHNOLOGIES INC CLASS C",
+      "weight": 0.18
+    },
+    {
+      "ticker": "BSX",
+      "name": "BOSTON SCIENTIFIC",
+      "weight": 0.18
+    },
+    {
+      "ticker": "J",
+      "name": "JACOBS SOLUTIONS INC",
+      "weight": 0.17
+    },
+    {
+      "ticker": "LNG",
+      "name": "CHENIERE ENERGY",
+      "weight": 0.16
+    },
+    {
+      "ticker": "XTSLA",
+      "name": "BLK CSH FND TREASURY SL AGENCY",
+      "weight": 0.16
+    },
+    {
+      "ticker": "WDC",
+      "name": "WESTERN DIGITAL CORP",
+      "weight": 0.16
+    },
+    {
+      "ticker": "MRVL",
+      "name": "MARVELL TECHNOLOGY",
+      "weight": 0.16
+    },
+    {
+      "ticker": "NKE",
+      "name": "NIKE CLASS B",
+      "weight": 0.15
+    },
+    {
+      "ticker": "STX",
+      "name": "SEAGATE TECHNOLOGY HOLDINGS PLC",
+      "weight": 0.15
+    },
+    {
+      "ticker": "ACGL",
+      "name": "ARCH CAPITAL GROUP",
+      "weight": 0.15
+    },
+    {
+      "ticker": "ANET",
+      "name": "ARISTA NETWORKS",
+      "weight": 0.15
+    },
+    {
+      "ticker": "LITE",
+      "name": "LUMENTUM HOLDINGS",
+      "weight": 0.15
+    },
+    {
+      "ticker": "SCHW",
+      "name": "CHARLES SCHWAB",
+      "weight": 0.14
+    },
+    {
+      "ticker": "PH",
+      "name": "PARKER-HANNIFIN",
+      "weight": 0.13
+    },
+    {
+      "ticker": "MPC",
+      "name": "MARATHON PETROLEUM",
+      "weight": 0.13
+    },
+    {
+      "ticker": "ELV",
+      "name": "ELEVANCE HEALTH",
+      "weight": 0.13
+    },
+    {
+      "ticker": "NOW",
+      "name": "SERVICENOW",
+      "weight": 0.13
+    },
+    {
+      "ticker": "MCD",
+      "name": "MCDONALDS CORP",
+      "weight": 0.12
+    },
+    {
+      "ticker": "TER",
+      "name": "TERADYNE",
+      "weight": 0.12
+    },
+    {
+      "ticker": "MSI",
+      "name": "MOTOROLA SOLUTIONS",
+      "weight": 0.12
+    },
+    {
+      "ticker": "AA",
+      "name": "ALCOA CORP",
+      "weight": 0.12
+    },
+    {
+      "ticker": "USD",
+      "name": "USD CASH",
+      "weight": 0.12
+    },
+    {
+      "ticker": "DHR",
+      "name": "DANAHER",
+      "weight": 0.11
+    },
+    {
+      "ticker": "SLB",
+      "name": "SLB",
+      "weight": 0.11
+    },
+    {
+      "ticker": "IBKR",
+      "name": "INTERACTIVE BROKERS GROUP INC CLAS",
+      "weight": 0.11
+    },
+    {
+      "ticker": "AON",
+      "name": "AON PLC CLASS A",
+      "weight": 0.11
+    },
+    {
+      "ticker": "SNX",
+      "name": "TD SYNNEX",
+      "weight": 0.11
+    },
+    {
+      "ticker": "CIEN",
+      "name": "CIENA",
+      "weight": 0.11
+    },
+    {
+      "ticker": "WDAY",
+      "name": "WORKDAY CLASS A",
+      "weight": 0.1
+    },
+    {
+      "ticker": "AKAM",
+      "name": "AKAMAI TECHNOLOGIES",
+      "weight": 0.1
+    },
+    {
+      "ticker": "REGN",
+      "name": "REGENERON PHARMACEUTICALS",
+      "weight": 0.1
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SPACE EXPLORATION TECHNOLOGIES COR",
+      "weight": 0.1
+    },
+    {
+      "ticker": "DINO",
+      "name": "HF SINCLAIR",
+      "weight": 0.1
+    },
+    {
+      "ticker": "THC",
+      "name": "TENET HEALTHCARE CORP",
+      "weight": 0.09
+    },
+    {
+      "ticker": "VRT",
+      "name": "VERTIV HOLDINGS CLASS A",
+      "weight": 0.09
+    },
+    {
+      "ticker": "Q",
+      "name": "QNITY ELECTRONICS",
+      "weight": 0.09
+    },
+    {
+      "ticker": "CMG",
+      "name": "CHIPOTLE MEXICAN GRILL",
+      "weight": 0.09
+    },
+    {
+      "ticker": "LYB",
+      "name": "LYONDELLBASELL INDUSTRIES CLASS A",
+      "weight": 0.08
+    },
+    {
+      "ticker": "CRUS",
+      "name": "CIRRUS LOGIC",
+      "weight": 0.08
+    },
+    {
+      "ticker": "ACM",
+      "name": "AECOM",
+      "weight": 0.08
+    },
+    {
+      "ticker": "HONA",
+      "name": "HONEYWELL AEROSPACE INC",
+      "weight": 0.08
+    },
+    {
+      "ticker": "SWKS",
+      "name": "SKYWORKS SOLUTIONS",
+      "weight": 0.08
+    },
+    {
+      "ticker": "DPZ",
+      "name": "DOMINOS PIZZA",
+      "weight": 0.08
+    },
+    {
+      "ticker": "ETN",
+      "name": "EATON PLC",
+      "weight": 0.08
+    },
+    {
+      "ticker": "UBER",
+      "name": "UBER TECHNOLOGIES",
+      "weight": 0.08
+    },
+    {
+      "ticker": "ILMN",
+      "name": "ILLUMINA",
+      "weight": 0.08
+    },
+    {
+      "ticker": "CLH",
+      "name": "CLEAN HARBORS INC",
+      "weight": 0.07
+    },
+    {
+      "ticker": "ADM",
+      "name": "ARCHER DANIELS MIDLAND",
+      "weight": 0.07
+    },
+    {
+      "ticker": "RNR",
+      "name": "RENAISSANCERE HOLDING",
+      "weight": 0.07
+    },
+    {
+      "ticker": "FISV",
+      "name": "FISERV",
+      "weight": 0.07
+    },
+    {
+      "ticker": "MSCI",
+      "name": "MSCI",
+      "weight": 0.07
+    },
+    {
+      "ticker": "INIO",
+      "name": "INNIO N V NV",
+      "weight": 0.06
+    },
+    {
+      "ticker": "ABBV",
+      "name": "ABBVIE",
+      "weight": 0.06
+    },
+    {
+      "ticker": "AMGN",
+      "name": "AMGEN INC",
+      "weight": 0.06
+    },
+    {
+      "ticker": "ISRG",
+      "name": "INTUITIVE SURGICAL",
+      "weight": 0.06
+    },
+    {
+      "ticker": "SOLV",
+      "name": "SOLVENTUM",
+      "weight": 0.06
+    },
+    {
+      "ticker": "BG",
+      "name": "BUNGE GLOBAL SA",
+      "weight": 0.06
+    },
+    {
+      "ticker": "SLAB",
+      "name": "SILICON LABORATORIES",
+      "weight": 0.06
+    },
+    {
+      "ticker": "NEM",
+      "name": "NEWMONT",
+      "weight": 0.06
+    },
+    {
+      "ticker": "AME",
+      "name": "AMETEK",
+      "weight": 0.06
+    },
+    {
+      "ticker": "SPGI",
+      "name": "S&P GLOBAL",
+      "weight": 0.05
+    },
+    {
+      "ticker": "CHRW",
+      "name": "CH ROBINSON WORLDWIDE",
+      "weight": 0.05
+    },
+    {
+      "ticker": "TDW",
+      "name": "TIDEWATER",
+      "weight": 0.05
+    },
+    {
+      "ticker": "ACN",
+      "name": "ACCENTURE PLC CLASS A",
+      "weight": 0.05
+    },
+    {
+      "ticker": "SITM",
+      "name": "SITIME",
+      "weight": 0.05
+    },
+    {
+      "ticker": "LLYVK",
+      "name": "LIBERTY LIVE HOLDINGS INC SERIES C",
+      "weight": 0.05
+    },
+    {
+      "ticker": "DXCM",
+      "name": "DEXCOM INC",
+      "weight": 0.05
+    },
+    {
+      "ticker": "CARR",
+      "name": "CARRIER GLOBAL",
+      "weight": 0.05
+    },
+    {
+      "ticker": "WAT",
+      "name": "WATERS CORP",
+      "weight": 0.05
+    },
+    {
+      "ticker": "TMUS",
+      "name": "T MOBILE US INC",
+      "weight": 0.05
+    },
+    {
+      "ticker": "RRX",
+      "name": "REGAL REXNORD",
+      "weight": 0.04
+    },
+    {
+      "ticker": "FCX",
+      "name": "FREEPORT MCMORAN INC",
+      "weight": 0.04
+    },
+    {
+      "ticker": "BLDR",
+      "name": "BUILDERS FIRSTSOURCE",
+      "weight": 0.04
+    },
+    {
+      "ticker": "ORLY",
+      "name": "OREILLY AUTOMOTIVE INC",
+      "weight": 0.04
+    },
+    {
+      "ticker": "ORCL",
+      "name": "ORACLE",
+      "weight": 0.04
+    },
+    {
+      "ticker": "MELI",
+      "name": "MERCADOLIBRE",
+      "weight": 0.04
+    },
+    {
+      "ticker": "DOW",
+      "name": "DOW",
+      "weight": 0.04
+    },
+    {
+      "ticker": "JCI",
+      "name": "JOHNSON CONTROLS INTERNATIONAL PLC",
+      "weight": 0.04
+    },
+    {
+      "ticker": "SMCI",
+      "name": "SUPER MICRO COMPUTER INC",
+      "weight": 0.04
+    },
+    {
+      "ticker": "COR",
+      "name": "CENCORA",
+      "weight": 0.04
+    },
+    {
+      "ticker": "MTD",
+      "name": "METTLER TOLEDO",
+      "weight": 0.04
+    },
+    {
+      "ticker": "BKNG",
+      "name": "BOOKING HOLDINGS",
+      "weight": 0.04
+    },
+    {
+      "ticker": "FDS",
+      "name": "FACTSET RESEARCH SYSTEMS",
+      "weight": 0.03
+    },
+    {
+      "ticker": "PR",
+      "name": "PERMIAN RESOURCES CLASS A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "CHTR",
+      "name": "CHARTER COMMUNICATIONS CLASS A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "HPE",
+      "name": "HEWLETT PACKARD ENTERPRISE",
+      "weight": 0.03
+    },
+    {
+      "ticker": "NSC",
+      "name": "NORFOLK SOUTHERN CORP",
+      "weight": 0.03
+    },
+    {
+      "ticker": "INTU",
+      "name": "INTUIT",
+      "weight": 0.03
+    },
+    {
+      "ticker": "FSLR",
+      "name": "FIRST SOLAR",
+      "weight": 0.03
+    },
+    {
+      "ticker": "ETSY",
+      "name": "ETSY",
+      "weight": 0.03
+    },
+    {
+      "ticker": "GEHC",
+      "name": "GE HEALTHCARE TECHNOLOGIES",
+      "weight": 0.03
+    },
+    {
+      "ticker": "TEL",
+      "name": "TE CONNECTIVITY PLC",
+      "weight": 0.03
+    },
+    {
+      "ticker": "LLYVA",
+      "name": "LIBERTY LIVE HOLDINGS INC SERIES A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "KEYS",
+      "name": "KEYSIGHT TECHNOLOGIES",
+      "weight": 0.03
+    },
+    {
+      "ticker": "VEEV",
+      "name": "VEEVA SYSTEMS CLASS A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "VRSK",
+      "name": "VERISK ANALYTICS",
+      "weight": 0.03
+    },
+    {
+      "ticker": "EW",
+      "name": "EDWARDS LIFESCIENCES",
+      "weight": 0.03
+    },
+    {
+      "ticker": "CBOE",
+      "name": "CBOE GLOBAL MARKETS",
+      "weight": 0.03
+    },
+    {
+      "ticker": "TTD",
+      "name": "TRADE DESK CLASS A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "ABNB",
+      "name": "AIRBNB CLASS A",
+      "weight": 0.03
+    },
+    {
+      "ticker": "ICE",
+      "name": "INTERCONTINENTAL EXCHANGE INC",
+      "weight": 0.03
+    },
+    {
+      "ticker": "MTZ",
+      "name": "MASTEC",
+      "weight": 0.02
+    },
+    {
+      "ticker": "FOXA",
+      "name": "FOX CLASS A",
+      "weight": 0.02
+    },
+    {
+      "ticker": "TDY",
+      "name": "TELEDYNE TECHNOLOGIES",
+      "weight": 0.02
+    },
+    {
+      "ticker": "ROST",
+      "name": "ROSS STORES",
+      "weight": 0.02
+    },
+    {
+      "ticker": "TEAM",
+      "name": "ATLASSIAN CORP CLASS A",
+      "weight": 0.02
+    },
+    {
+      "ticker": "FIX",
+      "name": "COMFORT SYSTEMS USA",
+      "weight": 0.02
+    },
+    {
+      "ticker": "NVT",
+      "name": "NVENT ELECTRIC PLC",
+      "weight": 0.02
+    },
+    {
+      "ticker": "GWW",
+      "name": "WW GRAINGER INC",
+      "weight": 0.02
+    },
+    {
+      "ticker": "SGAFT",
+      "name": "CASH COLLATERAL USD SGAFT",
+      "weight": 0.02
+    },
+    {
+      "ticker": "HUBB",
+      "name": "HUBBELL INC",
+      "weight": 0.01
+    },
+    {
+      "ticker": "FLEX",
+      "name": "FLEX LTD",
+      "weight": 0.01
+    },
+    {
+      "ticker": "STRL",
+      "name": "STERLING INFRASTRUCTURE",
+      "weight": 0.01
+    },
+    {
+      "ticker": "QNT",
+      "name": "QUANTINUUM INC CLASS A",
+      "weight": 0.01
+    }
+  ],
+  "strategic_changes": []
+}
