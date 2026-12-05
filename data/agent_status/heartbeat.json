@@ -1,18 +1,25 @@
 {
-  "checked_at_utc": "2026-12-04T17:44:00.006307+00:00",
+  "checked_at_utc": "2026-12-05T00:40:33.207761+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 160 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 83 minuti.",
   "last_work_run": {
-    "id": 47360586714,
+    "id": 47445548185,
     "name": "RAPTOR ETF Monitor — Weekly Fetch",
-    "run_number": 95,
+    "run_number": 96,
     "status": "completed",
     "conclusion": "success",
-    "updated_at": "2026-12-04T15:03:51Z",
-    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47360586714"
+    "updated_at": "2026-12-04T23:17:58Z",
+    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47445548185"
   },
   "recent_runs": [
+    {
+      "name": "RAPTOR ETF Monitor — Weekly Fetch",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-04T23:17:58Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47445548185"
+    },
     {
       "name": "RAPTOR ETF Monitor — Weekly Fetch",
       "status": "completed",
@@ -40,13 +47,6 @@
       "conclusion": "success",
       "updated_at": "2026-12-03T18:15:25Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47171636649"
-    },
-    {
-      "name": "Multi-asset returns research",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-03T11:58:28Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47101006688"
     }
   ]
 }
