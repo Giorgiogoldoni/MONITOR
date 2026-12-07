@@ -96,7 +96,7 @@ def chart_return(ticker, start, end):
     d1 = datetime.datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
     d2 = datetime.datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc) + datetime.timedelta(days=2)
     base = TICKER_ALIASES.get(ticker, ticker)
-    candidates = ([base, base[:-3] + ".MI", base[:-3] + ".L", base[:-3] + ".DE", base[:-3] + ".SW"] if base.endswith(".IR") else ([base] if re.search(r"\\.(L|DE|MI|PA|AS|SW|TO|AX)$", base) else [base] + [base + x for x in (".L", ".DE", ".MI", ".PA", ".AS", ".SW")]))
+    candidates = ([base, base[:-3] + ".MI", base[:-3] + ".L", base[:-3] + ".DE", base[:-3] + ".SW"] if base.endswith(".IR") else ([base] if re.search(r"\.(L|DE|MI|PA|AS|SW|TO|AX)$", base) else [base] + [base + x for x in (".L", ".DE", ".MI", ".PA", ".AS", ".SW")]))
     for candidate in candidates:
         url = "https://query1.finance.yahoo.com/v8/finance/chart/" + requests.utils.quote(candidate, safe="")
         try:
