@@ -377,11 +377,11 @@ def fetch_jpm_strategic(ticker):
                 tk = market.group(2).upper()
                 suffix = {"BIT": ".MI", "ETR": ".DE", "LON": ".L", "SWX": ".SW"}[code]
                 price_ticker = tk + suffix
+            elif name.upper() in ("EURO", "CASH", "CASH AND CASH EQUIVALENT") or symbol.upper() == "EURO":
+                tk, price_ticker = "CASH_EUR", None
             elif symbol and symbol.lower() not in ("n/a", "na", "-"):
                 tk = symbol.upper()
                 price_ticker = tk
-            elif name.upper() in ("EURO", "CASH", "CASH AND CASH EQUIVALENT"):
-                tk, price_ticker = "CASH_EUR", None
             else:
                 continue
             holdings.append({"ticker": tk, "name": name, "weight": round(weight, 6), "price_ticker": price_ticker})
