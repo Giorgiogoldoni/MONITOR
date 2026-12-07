@@ -97,3 +97,13 @@ Workbook con un foglio per ETF, pesi storici per snapshot, variazioni in punti p
 ## Rotation Radar
 
 Dashboard dedicata ai cinque ETF di rotazione: [apri Rotation Radar](rotation.html). Evidenzia nuovi ingressi, uscite da verificare, variazioni di peso e convergenza tra fondi.
+
+
+## Allocation Activity Monitor (ETF-of-ETFs)
+
+La pagina [Movimenti importanti](movimenti.html) ora legge l'analisi generata in `data/analysis/latest.json`.
+Il nuovo script `scripts/analyze_allocations.py` confronta gli ultimi due snapshot dei fondi multi-asset configurati in `data/monitor_universe.json` e stima il peso atteso di ogni posizione in assenza di ribilanciamento, applicando il rendimento di mercato del singolo ETF sottostante. La differenza tra peso osservato e peso atteso è `active_delta_pp`: una proxy del flusso decisionale del gestore, non la prova di un ordine eseguito.
+
+**Regole di qualità:** entrate/uscite sono candidate solo quando entrambi gli snapshot appaiono completi; il drift corretto viene mostrato solo con copertura prezzi almeno dell'80% e almeno il 70% del peso precedente valorizzato. Se i prezzi non sono disponibili, il report mantiene il delta grezzo e lo marca come non corretto. Fonte prezzi: Yahoo Finance chart adjusted close.
+
+Il workflow schedulato esegue l'analisi dopo l'acquisizione holdings. La lista dei fondi analizzati è configurabile in `data/monitor_universe.json`.
