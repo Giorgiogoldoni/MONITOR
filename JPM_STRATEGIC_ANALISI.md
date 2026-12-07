@@ -49,10 +49,18 @@ I dati sono archiviati come snapshot distinti in `data/holdings/{TICKER}/YYYY-MM
 
 **Soglie di lettura:** il cruscotto Movimenti importanti consente di filtrare da 0,50 punti percentuali; la soglia è un filtro di attenzione, non una conferma di trade. Per considerare un movimento robusto richiedere coerenza tra più rilevazioni e copertura prezzi sufficiente.
 
+## Primo esito quantitativo (snapshot 31 ottobre 2026)
+
+- **JMAM:** confronto 31/08 → 31/10; copertura prezzi 99,7%; drift adjustment disponibile. Le variazioni grezze più visibili sono JGIE (+0,36 punti) e JEEM (-0,40 punti), ma i residui corretti sono rispettivamente circa -0,12 e -0,05 punti: compatibili soprattutto con il drift dei prezzi, non con una rotazione materiale.
+- **JMAC:** confronto 31/08 → 31/10; copertura prezzi 99,6%; drift adjustment disponibile. Non emerge una variazione materiale alla soglia di 0,50 punti.
+- **JMAG:** un solo snapshot (31/10); nessun segnale fino alla seconda rilevazione.
+
+Questa prima lettura non conferma movimenti attivi significativi tra agosto e ottobre per JMAM e JMAC. È un esito del monitor, non una previsione né una raccomandazione.
+
 ## Limiti attuali
 
-- Le holdings sono ottenute da StockAnalysis/Finnhub, fonte secondaria che dichiara di derivare i dati holdings dagli emittenti. Non è un feed ufficiale JPM.
-- Le date disponibili sono disomogenee (31/10 per JMAG; 31/08 per JMAM e JMAC). Il confronto operativo resta per singolo fondo.
+- Le holdings sono ottenute da StockAnalysis/Finnhub, fonte secondaria che dichiara di derivare i dati holdings dagli emittenti. Non è un feed ufficiale JPM. L'ultimo snapshot disponibile al momento della verifica è del 31/10/2026, quindi non va presentato come portafoglio corrente al 7 dicembre.
+- Le baseline iniziali erano disomogenee; il fetch automatico ha ora acquisito per tutti e tre i fondi uno snapshot del 31 ottobre 2026. JMAM e JMAC dispongono anche della baseline del 31 agosto; JMAG ha un solo snapshot e resta in attesa della seconda data. Il confronto operativo resta per singolo fondo.
 - Il feed automatico salva soltanto una tabella con data e holdings riconoscibili; se data, intestazioni o numero di posizioni non superano i controlli, rifiuta lo snapshot.
 - I ticker di quotazione dei componenti sono normalizzati quando il mercato è dichiarato; i simboli privi di prezzo restano esclusi dal calcolo drift, senza sostituire i dati mancanti con zero.
 - Non sono ancora prodotti segnali operativi finché ogni fondo non dispone di almeno due snapshot omogenei e la copertura prezzi è sufficiente.
