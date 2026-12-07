@@ -24,6 +24,7 @@ import csv
 import io
 import re
 import subprocess
+from html.parser import HTMLParser
 from pathlib import Path
 
 import requests
@@ -41,7 +42,7 @@ for d in [ETF_DIR, CFTC_DIR, MANUAL]:
 TODAY   = datetime.date.today().isoformat()
 WEEKDAY = datetime.date.today().weekday()
 
-ETFS = ["GMOM", "RPAR", "DBMF", "AOA", "AOR", "MAGR", "F701", "F703", "GAL", "AOK", "DWAW", "DWUS", "ACTEQ", "GXDW", "THRO", "XLSR", "PDP", "DWAS", "IWMO"]
+ETFS = ["GMOM", "RPAR", "DBMF", "AOA", "AOR", "MAGR", "F701", "F703", "GAL", "AOK", "DWAW", "DWUS", "ACTEQ", "JMAG", "JMAM", "JMAC", "GXDW", "THRO", "XLSR", "PDP", "DWAS", "IWMO"]
 
 # ── HTTP ───────────────────────────────────────────────────────────────────────
 
@@ -294,6 +295,110 @@ def fetch_tickerinside(ticker):
         print(f"{ticker} TickerInside fallback unavailable: {e}")
         return None
 
+
+# ── JPMorgan Strategic Allocation UCITS ETF-of-ETFs ──────────────────────────
+JPM_STRATEGIC_PAGES = {
+    "JMAG": "https://stockanalysis.com/quote/bit/JMAG/holdings/",
+    "JMAM": "https://stockanalysis.com/quote/bit/JMAM/holdings/",
+    "JMAC": "https://stockanalysis.com/quote/bit/JMAC/holdings/",
+}
+
+class _HoldingsTableParser(HTMLParser):
+    """Minimal stdlib parser for the holdings table; no brittle regex over markup."""
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.row = None
+        self.cell = None
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append(self.row)
+            self.row = None
+            self.cell = None
+
+def fetch_jpm_strategic(ticker):
+    """Secondary holdings feed (StockAnalysis/Finnhub), date-stamped and completeness checked.
+    It records the ETF-of-ETFs positions, not look-through equity/bond securities.
+    """
+    url = JPM_STRATEGIC_PAGES[ticker]
+    try:
+        r = SESSION.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; RAPTOR-ETF-Monitor/1.0)", "Accept": "text/html"})
+        r.raise_for_status()
+        html = r.text
+        m = re.search(r"As of\\s+([A-Za-z]{3,9}\\s+\\d{1,2},\\s+\\d{4})", html, re.I)
+        if not m:
+            print(f"{ticker}: StockAnalysis holdings date not found; refusing undated data")
+            return None
+        asof = datetime.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
+        parser = _HoldingsTableParser()
+        parser.feed(html)
+        header = None
+        for row in parser.rows:
+            low = [x.lower() for x in row]
+            if any("symbol" in x for x in low) and any("weight" in x for x in low) and any("name" in x for x in low):
+                header = low
+                break
+        if header is None:
+            print(f"{ticker}: holdings table not found")
+            return None
+        si = next(i for i,x in enumerate(header) if "symbol" in x)
+        ni = next(i for i,x in enumerate(header) if "name" in x)
+        wi = next(i for i,x in enumerate(header) if "weight" in x)
+        holdings = []
+        for row in parser.rows:
+            if row == header or len(row) <= max(si,ni,wi):
+                continue
+            symbol, name, raw_weight = row[si].strip(), row[ni].strip(), row[wi].strip()
+            if not name or name.lower() in ("name", "symbol"):
+                continue
+            if "accounting adjustment" in name.lower():
+                continue
+            wm = re.search(r"-?\\d+(?:,\\d{3})*(?:\\.\\d+)?", raw_weight)
+            if not wm:
+                continue
+            weight = float(wm.group(0).replace(",", ""))
+            if weight <= 0:
+                continue
+            market = re.match(r"(BIT|ETR|LON|SWX):\\s*([A-Z0-9.]+)", symbol, re.I)
+            if market:
+                code = market.group(1).upper()
+                tk = market.group(2).upper()
+                suffix = {"BIT": ".MI", "ETR": ".DE", "LON": ".L", "SWX": ".SW"}[code]
+                price_ticker = tk + suffix
+            elif symbol and symbol.lower() not in ("n/a", "na", "-"):
+                tk = symbol.upper()
+                price_ticker = tk
+            elif name.upper() in ("EURO", "CASH", "CASH AND CASH EQUIVALENT"):
+                tk, price_ticker = "CASH_EUR", None
+            else:
+                continue
+            holdings.append({"ticker": tk, "name": name, "weight": round(weight, 6), "price_ticker": price_ticker})
+        if len(holdings) < 5:
+            print(f"{ticker}: only {len(holdings)} holdings parsed; refusing incomplete table")
+            return None
+        total = sum(x["weight"] for x in holdings)
+        partial = total < 95.0
+        print(f"{ticker}: {len(holdings)} ETF/fund holdings; as-of {asof}; sum {total:.2f}%; partial={partial}")
+        return {"date": asof, "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+                "source_url": url, "partial": partial, "holdings": holdings,
+                "holdings_count": len(holdings), "weight_sum_pct": round(total, 4)}
+    except Exception as e:
+        print(f"{ticker}: StockAnalysis holdings unavailable: {e}")
+        return None
+
+
 def fetch_rotation_auto(ticker):
     if ticker == "IWMO":
         return fetch_iwmo()
@@ -528,7 +633,22 @@ def main():
     print("  ── ETF HOLDINGS (CSV manuali) ──\n")
     for ticker in ETFS:
         (ETF_DIR / ticker).mkdir(parents=True, exist_ok=True)
-        # Priorita feed ufficiali automatici per GXDW/THRO; fallback CSV manuale.
+        # JPM Strategic Allocation: feed holdings ETF-of-ETFs (secondary, date-stamped).
+        if ticker in JPM_STRATEGIC_PAGES:
+            auto = fetch_jpm_strategic(ticker)
+            if auto and auto.get("holdings"):
+                snap_date = auto["date"]
+                out_path = ETF_DIR / ticker / (snap_date + ".json")
+                if not out_path.exists():
+                    auto["strategic_changes"] = compute_strategic_delta(auto, load_prev(ticker))
+                    save_json(out_path, auto)
+                    ok_count += 1
+                else:
+                    skip_count += 1
+            else:
+                skip_count += 1
+            continue
+        # Priorita feed automatici per i fondi con feed dedicato; fallback CSV manuale.
         if ticker in ("GXDW", "THRO", "PDP", "DWAS", "XLSR", "IWMO"):
             auto = fetch_rotation_auto(ticker)
             if auto and auto.get("holdings"):
