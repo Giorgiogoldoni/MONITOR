@@ -107,3 +107,6 @@ Il nuovo script `scripts/analyze_allocations.py` confronta gli ultimi due snapsh
 **Regole di qualità:** entrate/uscite sono candidate solo quando entrambi gli snapshot appaiono completi; il drift corretto viene mostrato solo con copertura prezzi almeno dell'80% e almeno il 70% del peso precedente valorizzato. Se i prezzi non sono disponibili, il report mantiene il delta grezzo e lo marca come non corretto. Fonte prezzi: Yahoo Finance chart adjusted close.
 
 Il workflow schedulato esegue l'analisi dopo l'acquisizione holdings. La lista dei fondi analizzati è configurabile in `data/monitor_universe.json`.
+
+
+**Aggiornamento tecnico:** il calcolo del drift usa copertura ponderata per peso (non solo numero di simboli) e prova i suffissi di quotazione più comuni per gli ETF UCITS. Le posizioni prive di prezzo affidabile restano escluse dalla correzione, senza generare segnali artificiali.
