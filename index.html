@@ -233,6 +233,7 @@
     <button class="tab" onclick="showTab('upload',this)">↑ CARICA CSV</button>
     <button class="tab" onclick="showTab('multiasset',this)">MULTI-ASSET RESEARCH</button>
     <a class="tab" href="./movimenti.html" style="text-decoration:none">ALLOCATION ALERTS ↗</a>
+    <a class="tab" href="./jpm.html" style="text-decoration:none">JPM STRATEGIC ↗</a>
     <a class="tab" href="./holdings.html" style="text-decoration:none">HOLDINGS BOARD ↗</a>
     <a class="tab" href="./lookthrough.html" style="text-decoration:none">LOOK-THROUGH ↗</a>
     <a class="tab" href="./rotation.html" style="text-decoration:none">ROTATION RADAR ↗</a>
@@ -291,7 +292,7 @@
           <option>GMOM</option><option>RPAR</option><option>DBMF</option>
           <option>AOA</option><option>AOR</option><option>MAGR</option>
           <option>F701</option><option>F703</option>
-          <option>GAL</option><option>AOK</option><option>DWAW</option><option>DWUS</option>
+          <option>GAL</option><option>AOK</option><option>DWAW</option><option>DWUS</option><option>JMAG</option><option>JMAM</option><option>JMAC</option>
         </select>
         <select id="hist-holding" onchange="renderHistory()">
           <option value="">— Tutti i holding —</option>
@@ -448,7 +449,7 @@ let DELTA_MODE  = '1d';
 let STRAT_INTV  = '1w';
 let HIST_INTV   = '1m';
 
-const ETFS = ['GMOM','RPAR','DBMF','AOA','AOR','MAGR','F701','F703','GAL','AOK','DWAW','DWUS','ACTEQ'];
+const ETFS = ['GMOM','RPAR','DBMF','AOA','AOR','MAGR','F701','F703','GAL','AOK','DWAW','DWUS','ACTEQ','JMAG','JMAM','JMAC'];
 
 const ETF_INFO = {
   GMOM: { name:'Cambria Global Momentum',          market:'USA',   freq:'Weekly'  },
@@ -464,6 +465,9 @@ const ETF_INFO = {
   DWAW: { name:'AdvisorShares Dorsey Wright FSM All Cap',market:'USA',freq:'Weekly' },
   DWUS: { name:'AdvisorShares Dorsey Wright FSM US Core',market:'USA',freq:'Weekly' },
   ACTEQ: { name:'Fineco Act Equity — Multi-asset', market:'UCITS', freq:'Weekly' },
+  JMAG: { name:'JPM Strategic Allocation Growth 80/20', market:'UCITS', freq:'Monthly' },
+  JMAM: { name:'JPM Strategic Allocation Moderate 60/40', market:'UCITS', freq:'Monthly' },
+  JMAC: { name:'JPM Strategic Allocation Conservative 20/70/10', market:'UCITS', freq:'Monthly' },
 };
 
 const COT_LABELS = {
