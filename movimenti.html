@@ -1,65 +1,45 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MONITOR · Movimenti importanti</title>
+<title>MONITOR · Movimenti strategici</title>
 <style>
-:root{--bg:#0b1220;--card:#111c2e;--line:#24344b;--text:#e8eef7;--muted:#9db0c8;--green:#32c786;--red:#ff6677;--amber:#f4c15d;--blue:#72aaff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:20px 16px 14px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 6px}p{color:var(--muted);margin:5px 0}
-main{max-width:1100px;margin:auto;padding:0 14px 32px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-select,button{background:#17263a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.metric{font-size:24px;font-weight:700}.small{font-size:12px;color:var(--muted)}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:14px}th{position:sticky;top:0;background:#192940;color:#b9c9dd;font-size:12px;text-transform:uppercase}
-.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}.tag{border-radius:20px;padding:3px 8px;font-size:12px;background:#24354a}.tag.strong{background:#5b3e20;color:#ffd98b}.tag.new{background:#174a39;color:#8ff0bd}.tag.exit{background:#532b39;color:#ffb0bc}
-section{margin:22px 0}.loading{padding:24px;text-align:center;color:var(--muted)}.warning{color:var(--amber);font-size:13px;margin:8px 0}
-@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.metric{font-size:21px}header{padding-top:16px}h1{font-size:22px}}
-</style></head>
-<body><header><h1>Movimenti importanti ETF</h1><p>Confronto tra gli ultimi due snapshot disponibili. Filtra il rumore e mette in evidenza rotazioni, nuovi ingressi e possibili uscite.</p><p class="small">Le variazioni di peso non sono automaticamente acquisti/vendite: possono riflettere il mercato. Assenze in snapshot parziali non sono considerate uscite.</p></header>
-<main><div class="toolbar"><label>Soglia alert <select id="threshold"><option value="0.5">≥ 0,50 pp</option><option value="1" selected>≥ 1,00 pp</option><option value="1.5">≥ 1,50 pp</option><option value="2">≥ 2,00 pp</option></select></label>
-<label>ETF <select id="filter"><option value="all">Tutti</option></select></label><button id="refresh">Aggiorna dati</button></div>
-<div class="cards"><div class="card"><div class="small">Movimenti oltre soglia</div><div class="metric" id="count">—</div></div><div class="card"><div class="small">Aumenti netti</div><div class="metric pos" id="ups">—</div></div><div class="card"><div class="small">Riduzioni nette</div><div class="metric neg" id="downs">—</div></div></div>
-<div id="status" class="loading">Caricamento holdings…</div>
-<section><h2>Alert rilevati</h2><div class="tablewrap"><table><thead><tr><th>ETF</th><th>Holding</th><th>Da</th><th>A</th><th>Δ pp</th><th>Segnale</th></tr></thead><tbody id="alerts"></tbody></table></div></section>
-<section><h2>Snapshot e copertura</h2><div class="tablewrap"><table><thead><tr><th>ETF</th><th>Data precedente</th><th>Ultima data</th><th>Holding latest</th><th>Copertura</th><th>Alert</th></tr></thead><tbody id="coverage"></tbody></table></div><p class="warning">Se il dato è parziale, l'assenza di una holding non viene classificata come uscita.</p></section>
-</main>
-<script>
-const BASE='https://giorgiogoldoni.github.io/MONITOR/data';
-const $=id=>document.getElementById(id);let records=[];
-function key(h){return (h.ticker||'').trim().toUpperCase()||String(h.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-function partial(s){return !!s.partial||/partial|top\s*10/i.test(s.source||'')}
-function pct(v){return v==null?'—':Number(v).toFixed(2)+'%'}
-function delta(v){return (v>0?'+':'')+Number(v).toFixed(2)}
-async function load(){
-$('status').textContent='Caricamento manifest e snapshots…';$('alerts').innerHTML='';$('coverage').innerHTML='';
-try{const idx=await fetch(BASE+'/index.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('Manifest HTTP '+r.status);return r.json()});
-records=[];const pairs=Object.entries(idx.etfs||{});
-await Promise.all(pairs.map(async([ticker,dates])=>{const ds=[...dates].sort();if(!ds.length)return;
-const prev=ds.length>1?ds[ds.length-2]:null,last=ds[ds.length-1];
-const fetchSnap=async d=>fetch(BASE+'/holdings/'+ticker+'/'+d+'.json?ts='+Date.now()).then(r=>r.ok?r.json():null);
-const [a,b]=await Promise.all([prev?fetchSnap(prev):null,fetchSnap(last)]);
-if(!b)return;records.push({ticker,prev,last,a,b})}));
-records.sort((a,b)=>a.ticker.localeCompare(b.ticker));
-$('filter').innerHTML='<option value="all">Tutti</option>'+records.map(x=>'<option>'+x.ticker+'</option>').join('');
-render();$('status').textContent='Dati caricati: '+records.length+' ETF.';
-}catch(e){$('status').textContent='Errore caricamento: '+e.message+' — verifica feed e riprova.'}
-}
-function render(){
-const threshold=Number($('threshold').value),selected=$('filter').value;
-let list=[],coverage=[];
-records.filter(r=>selected==='all'||r.ticker===selected).forEach(r=>{
-const incomplete=partial(r.b),mapA=new Map((r.a?.holdings||[]).map(h=>[key(h),h]));
-(r.b.holdings||[]).forEach(h=>{let old=mapA.get(key(h)),before=old?.weight??null,now=h.weight??null,d=before==null||now==null?null:now-before;
-if(d!=null&&Math.abs(d)>=threshold)list.push({ticker:r.ticker,name:h.name||h.ticker,before,now,d,kind:Math.abs(d)>=2?'Importante':'Significativo'});
-else if(old==null&&now!=null)list.push({ticker:r.ticker,name:h.name||h.ticker,before:null,now,d:null,kind:'Nuova posizione'});
-});
-if(!incomplete&&r.a){const nowKeys=new Set((r.b.holdings||[]).map(key));r.a.holdings.forEach(h=>{if(!nowKeys.has(key(h)))list.push({ticker:r.ticker,name:h.name||h.ticker,before:h.weight,now:null,d:null,kind:'Assente (verificare)'});});}
-coverage.push(r);
-});
-list.sort((a,b)=>(Math.abs(b.d||0)-Math.abs(a.d||0))||a.ticker.localeCompare(b.ticker));
-$('count').textContent=list.length;$('ups').textContent=list.filter(x=>x.d>0).length;$('downs').textContent=list.filter(x=>x.d<0).length;
-$('alerts').innerHTML=list.length?list.map(x=>'<tr><td><b>'+x.ticker+'</b></td><td>'+x.name+'</td><td>'+pct(x.before)+'</td><td>'+pct(x.now)+'</td><td class="'+(x.d>0?'pos':x.d<0?'neg':'')+'">'+(x.d==null?'—':delta(x.d))+'</td><td><span class="tag '+(x.kind.includes('Importante')?'strong':x.kind.includes('Nuova')?'new':x.kind.includes('Assente')?'exit':'')+'">'+x.kind+'</span></td></tr>').join(''):'<tr><td colspan="6">Nessun movimento oltre soglia nel confronto recente.</td></tr>';
-$('coverage').innerHTML=coverage.map(r=>'<tr><td><b>'+r.ticker+'</b></td><td>'+ (r.prev||'—')+'</td><td>'+r.last+'</td><td>'+r.b.holdings.length+'</td><td>'+(partial(r.b)?'<span class="tag strong">Parziale</span>':'Completo*')+'</td><td>'+list.filter(x=>x.ticker===r.ticker).length+'</td></tr>').join('');
-}
+:root{--bg:#fff;--card:#f8fafc;--line:#e2e8f0;--ink:#172033;--muted:#64748b;--green:#087443;--red:#b42318;--amber:#9a6700;--blue:#2458a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;max-width:1180px;margin:auto}h1{font-size:24px;margin:0 0 5px}p{color:var(--muted);margin:5px 0}.small{font-size:12px}
+main{max-width:1180px;margin:auto;padding:0 14px 32px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 16px;align-items:center}
+select,button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}
+button{cursor:pointer}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px}.metric{font-size:23px;font-weight:750}.muted{color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:880px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px}th{position:sticky;top:0;background:#f1f5f9;color:#475569;font-size:11px;text-transform:uppercase}
+.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--green);font-weight:700}.neg{color:var(--red);font-weight:700}
+.tag{border-radius:15px;padding:3px 8px;font-size:11px;background:#e8effa;color:#214e91;white-space:nowrap}.tag.good{background:#dcfce7;color:var(--green)}.tag.warn{background:#fff2cc;color:var(--amber)}.tag.bad{background:#fee2e2;color:var(--red)}
+section{margin:20px 0}h2{font-size:18px;margin:0 0 8px}.status{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);margin:10px 0}.empty{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.metric{font-size:20px}}
+</style></head><body>
+<header><h1>Movimenti strategici · ETF multi-asset</h1>
+<p>Rileva variazioni di allocazione nei fondi che investono in altri ETF, distinguendo il ribilanciamento stimato dal semplice effetto dei prezzi.</p>
+<p class="small">Il delta corretto per il drift è una stima quantitativa, non la prova di un ordine di acquisto o vendita. In assenza di prezzi sufficienti viene mostrato solo il delta grezzo.</p></header>
+<main>
+<div class="toolbar"><label>Soglia movimento <select id="threshold"><option value="0.35">0,35 pp</option><option value="0.5" selected>0,50 pp</option><option value="0.75">0,75 pp</option><option value="1">1,00 pp</option></select></label>
+<label>Fondo <select id="filter"><option value="all">Tutti</option></select></label><button id="refresh">Aggiorna</button></div>
+<div class="cards"><div class="card"><div class="muted">Fondi analizzati</div><div class="metric" id="funds">—</div></div><div class="card"><div class="muted">Fondi con drift corretto</div><div class="metric" id="adjusted">—</div></div><div class="card"><div class="muted">Movimenti oltre soglia</div><div class="metric" id="alerts">—</div></div><div class="card"><div class="muted">Ultimo aggiornamento analisi</div><div class="metric" style="font-size:15px" id="updated">—</div></div></div>
+<div id="status" class="status">Caricamento analisi…</div>
+<section><h2>Variazioni significative</h2><div class="tablewrap"><table><thead><tr><th>Fondo</th><th>Holding ETF</th><th>Snapshot</th><th class="num">Prima</th><th class="num">Ora</th><th class="num">Δ grezzo</th><th class="num">Δ corretto drift</th><th>Classificazione</th></tr></thead><tbody id="moves"></tbody></table></div></section>
+<section><h2>Copertura e affidabilità</h2><div class="tablewrap"><table><thead><tr><th>Fondo</th><th>Data precedente</th><th>Data attuale</th><th>Posizioni</th><th>Somma pesi</th><th>Prezzi disponibili</th><th>Metodo</th></tr></thead><tbody id="coverage"></tbody></table></div></section>
+<section><h2>Fondi senza storico sufficiente</h2><div id="skipped" class="status">—</div></section>
+</main><script>
+const BASE='./data/analysis/latest.json';let data=null;
+const $=id=>document.getElementById(id);
+function n(v){return v==null?'—':(v>0?'+':'')+Number(v).toFixed(2)+' pp'}
+function pct(v){return v==null?'—':Number(v).toFixed(1)+'%'}
+function tag(x){if(x==='new_position')return '<span class="tag good">Nuovo ingresso</span>';if(x==='exit_candidate')return '<span class="tag bad">Uscita candidata</span>';if(x==='adjusted')return '<span class="tag good">Corretto per drift</span>';return '<span class="tag warn">Solo variazione grezza</span>'}
+async function load(){ $('status').textContent='Caricamento dati…';try{const r=await fetch(BASE+'?ts='+Date.now());if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();render();$('status').textContent='Fonte prezzi: '+data.price_source+'. Metodo: variazione di peso al netto del drift stimato dei prezzi.';}catch(e){$('status').textContent='Analisi non disponibile: '+e.message+'. Attendi il workflow o verifica il file data/analysis/latest.json.'}}
+function render(){const threshold=Number($('threshold').value),f=$('filter').value,funds=data.funds||[];if($('filter').options.length===1)funds.forEach(x=>{let o=document.createElement('option');o.value=x.ticker;o.textContent=x.ticker;$('filter').appendChild(o)});
+const rows=[];funds.filter(x=>f==='all'||x.ticker===f).forEach(x=>(x.changes||[]).forEach(c=>{const v=c.active_delta_pp;const score=v==null?c.raw_delta_pp:v;if(Math.abs(score)>=threshold)rows.push({...c,fund:x.ticker,dates:x.previous_date+' → '+x.current_date,score})}));
+rows.sort((a,b)=>Math.abs(b.score)-Math.abs(a.score));
+$('funds').textContent=funds.length;$('adjusted').textContent=funds.filter(x=>x.drift_adjustment_available).length;$('alerts').textContent=rows.length;$('updated').textContent=(data.generated_at||'').slice(0,16).replace('T',' ');
+$('moves').innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+x.fund+'</b></td><td><b>'+x.ticker+'</b><br><span class="muted">'+(x.name||'')+'</span></td><td>'+x.dates+'</td><td class="num">'+pct(x.previous_weight)+'</td><td class="num">'+pct(x.current_weight)+'</td><td class="num '+(x.raw_delta_pp>=0?'pos':'neg')+'">'+n(x.raw_delta_pp)+'</td><td class="num '+(x.active_delta_pp==null?'':x.active_delta_pp>=0?'pos':'neg')+'">'+n(x.active_delta_pp)+'</td><td>'+tag(x.classification)+'</td></tr>').join(''):'<tr><td colspan="8" class="empty">Nessun movimento oltre soglia con i dati disponibili.</td></tr>';
+$('coverage').innerHTML=funds.map(x=>'<tr><td><b>'+x.ticker+'</b></td><td>'+x.previous_date+'</td><td>'+x.current_date+'</td><td>'+x.previous_holdings+' → '+x.current_holdings+'</td><td>'+pct(x.previous_weight_sum_pct)+' → '+pct(x.current_weight_sum_pct)+'</td><td>'+pct(x.price_coverage_pct)+'</td><td>'+(x.drift_adjustment_available?'<span class="tag good">Drift corretto</span>':'<span class="tag warn">Grezzo / incompleto</span>')+'</td></tr>').join('');
+$('skipped').innerHTML=(data.funds_skipped||[]).length?data.funds_skipped.map(x=>'<div><b>'+x.ticker+'</b>: '+x.reason+'</div>').join(''):'Nessuno';}
 $('threshold').onchange=render;$('filter').onchange=render;$('refresh').onclick=load;load();
 </script></body></html>
