@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:30:18.521129+00:00",
+  "generated_at": "2026-12-07T11:32:11.373516+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -22,10 +22,10 @@
       "current_weight_sum_pct": 100.14,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 71.4,
+      "price_coverage_pct": 53.3,
+      "price_symbol_coverage_pct": 85.7,
       "price_symbols_missing": [
-        "ISHARES CORE S&P 500 ETF",
-        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+        "ISHARES CORE S P 500"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
@@ -42,14 +42,35 @@
       "current_weight_sum_pct": 99.91,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 71.4,
+      "price_coverage_pct": 81.5,
+      "price_symbol_coverage_pct": 85.7,
       "price_symbols_missing": [
-        "ISHARES CORE S&P 500 ETF",
-        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+        "ISHARES CORE S P 500"
       ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": 0.135,
+      "changes": [
+        {
+          "ticker": "IUSB",
+          "name": "iShares Core Universal USD Bond ETF",
+          "previous_weight": 57.15,
+          "current_weight": 57.15,
+          "raw_delta_pp": 0.0,
+          "expected_weight_no_trade": 57.6396,
+          "active_delta_pp": -0.4896,
+          "classification": "adjusted"
+        },
+        {
+          "ticker": "IDEV",
+          "name": "iShares Core MSCI International Developed Markets ETF",
+          "previous_weight": 8.85,
+          "current_weight": 8.85,
+          "raw_delta_pp": 0.0,
+          "expected_weight_no_trade": 8.4951,
+          "active_delta_pp": 0.3549,
+          "classification": "adjusted"
+        }
+      ]
     },
     {
       "ticker": "AOR",
@@ -62,10 +83,10 @@
       "current_weight_sum_pct": 100.21,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 71.4,
+      "price_coverage_pct": 64.2,
+      "price_symbol_coverage_pct": 85.7,
       "price_symbols_missing": [
-        "ISHARES CORE S&P 500 ETF",
-        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+        "ISHARES CORE S P 500"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
@@ -82,17 +103,10 @@
       "current_weight_sum_pct": 94.23,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 10.0,
+      "price_coverage_pct": 79.4,
+      "price_symbol_coverage_pct": 90.0,
       "price_symbols_missing": [
-        "SGAG",
-        "EEDS",
-        "QDVR",
-        "EDM2",
-        "EMNU",
-        "EDMJ",
-        "SEML",
-        "CBUX",
-        "IGLN"
+        "SGAG"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
@@ -109,21 +123,26 @@
       "current_weight_sum_pct": 95.36,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 10.0,
+      "price_coverage_pct": 85.5,
+      "price_symbol_coverage_pct": 80.0,
       "price_symbols_missing": [
-        "LSPU",
-        "MEUD",
-        "AE5A",
-        "CBMPUS",
-        "LYTR",
         "R1JKEX",
-        "ETFGOV",
-        "US13",
-        "C007"
+        "US13"
       ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": -3.823,
+      "changes": [
+        {
+          "ticker": "ETFGOV",
+          "name": "Amundi Index Solutions - Amundi Prime Euro Government Bond UCITS ETF Dist",
+          "previous_weight": 8.86,
+          "current_weight": 8.86,
+          "raw_delta_pp": 0.0,
+          "expected_weight_no_trade": 9.2813,
+          "active_delta_pp": -0.4213,
+          "classification": "adjusted"
+        }
+      ]
     },
     {
       "ticker": "F703",
@@ -136,22 +155,23 @@
       "current_weight_sum_pct": 96.22,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 0.0,
-      "price_symbols_missing": [
-        "MEUD",
-        "AE5A",
-        "CBMPUS",
-        "NADQ",
-        "LSPU",
-        "LYTR",
-        "AEHY",
-        "C005",
-        "E907",
-        "E908"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "price_coverage_pct": 100.0,
+      "price_symbol_coverage_pct": 100.0,
+      "price_symbols_missing": [],
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": -4.414,
+      "changes": [
+        {
+          "ticker": "AEHY",
+          "name": "Amundi Core EUR High Yield Bond UCITS ETF Acc",
+          "previous_weight": 9.02,
+          "current_weight": 9.02,
+          "raw_delta_pp": 0.0,
+          "expected_weight_no_trade": 9.4029,
+          "active_delta_pp": -0.3829,
+          "classification": "adjusted"
+        }
+      ]
     },
     {
       "ticker": "RPAR",
@@ -164,16 +184,17 @@
       "current_weight_sum_pct": 91.22,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 20.0,
+      "price_coverage_pct": 16.4,
+      "price_symbol_coverage_pct": 20.0,
       "price_symbols_missing": [
         "10 YEAR TREASURY NOTE FUTURE DEC 26",
         "ULTRA US TREASURY BOND FUTURE DEC 26",
-        "VANGUARD MSTAR TOTAL STK MKT ETF",
-        "UNITED STATES TREASURY BILLS 0%",
-        "VANGUARD FTSE EMERGING MARKETS ETF",
-        "UNITED STATES TREASURY BONDS 1.38%",
-        "UNITED STATES TREASURY BONDS 0.63%",
-        "UNITED STATES TREASURY BONDS 0.75%"
+        "VANGUARD MSTAR TOTAL STK MKT",
+        "UNITED STATES TREASURY BILLS 0",
+        "VANGUARD FTSE EMERGING MARKETS",
+        "UNITED STATES TREASURY BONDS 1 38",
+        "UNITED STATES TREASURY BONDS 0 63",
+        "UNITED STATES TREASURY BONDS 0 75"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
@@ -190,12 +211,13 @@
       "current_weight_sum_pct": 82.96,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 60.0,
+      "price_coverage_pct": 63.7,
+      "price_symbol_coverage_pct": 60.0,
       "price_symbols_missing": [
-        "CAMBRIA GLOBAL VALUE ETF",
-        "ISHARES GLOBAL ENERGY ETF",
-        "ISHARES GLOBAL TECH ETF",
-        "GRIZZLE GROWTH ETF"
+        "CAMBRIA GLOBAL VALUE",
+        "ISHARES GLOBAL ENERGY",
+        "ISHARES GLOBAL TECH",
+        "GRIZZLE GROWTH"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
@@ -212,23 +234,24 @@
       "current_weight_sum_pct": 99.8,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 10.0,
+      "price_coverage_pct": 7.2,
+      "price_symbol_coverage_pct": 10.0,
       "price_symbols_missing": [
-        "STATE STREET® SPDR® S&P 500® ETF",
-        "STATE STREET® SPDR® PTF DEV WLD EXUS ETF",
-        "STATE STREET® SPDR® PORTFOLIO EM ETF",
-        "STATE STREET® SPDR® PORT AGGT BD ETF",
+        "S P 500",
+        "PORTFOLIO DEVELOPED WORLD EXUS",
+        "PORTFOLIO EM",
+        "PORT AGGT BD",
         "STATE STREETSPDRBBGENHRLYLDCMDSTRNOK1ETF",
-        "STATE STREET SPDR PORTFOLIO L/T TRS ETF",
-        "STATE STREET® SPDR® BLMBG 1-10 YRTIPSETF",
-        "STATE STREET SPDR PORT S&P 600 SM CPETF",
-        "STATE STREET SPDR PORT L/T CORP BD ETF"
+        "PORTFOLIO L T TRS",
+        "BLMBG 1 10 YRTIPSETF",
+        "PORT S P 600 SM CPETF",
+        "PORT L T CORP BD"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": [
         {
-          "ticker": "STATE STREET® SPDR® S&P 500® ETF",
+          "ticker": "S P 500",
           "name": "State Street® SPDR® S&P 500® ETF",
           "previous_weight": 29.15,
           "current_weight": 0.0,
@@ -268,7 +291,7 @@
           "classification": "new_position"
         },
         {
-          "ticker": "STATE STREET® SPDR® PTF DEV WLD EXUS ETF",
+          "ticker": "PORTFOLIO DEVELOPED WORLD EXUS",
           "name": "State Street® SPDR® Ptf Dev Wld exUS ETF",
           "previous_weight": 10.98,
           "current_weight": 0.0,
@@ -278,7 +301,7 @@
           "classification": "exit_candidate"
         },
         {
-          "ticker": "STATE STREET® SPDR® PORTFOLIO EM ETF",
+          "ticker": "PORTFOLIO EM",
           "name": "State Street® SPDR® Portfolio EM ETF",
           "previous_weight": 9.92,
           "current_weight": 0.0,
@@ -298,7 +321,7 @@
           "classification": "new_position"
         },
         {
-          "ticker": "STATE STREET® SPDR® PORT AGGT BD ETF",
+          "ticker": "PORT AGGT BD",
           "name": "State Street® SPDR® Port Aggt Bd ETF",
           "previous_weight": 7.46,
           "current_weight": 0.0,
@@ -358,7 +381,7 @@
           "classification": "new_position"
         },
         {
-          "ticker": "STATE STREET SPDR PORTFOLIO L/T TRS ETF",
+          "ticker": "PORTFOLIO L T TRS",
           "name": "State Street SPDR Portfolio L/T Trs ETF",
           "previous_weight": 4.06,
           "current_weight": 0.0,
@@ -368,7 +391,7 @@
           "classification": "exit_candidate"
         },
         {
-          "ticker": "STATE STREET® SPDR® BLMBG 1-10 YRTIPSETF",
+          "ticker": "BLMBG 1 10 YRTIPSETF",
           "name": "State Street® SPDR® Blmbg 1-10 YrTIPSETF",
           "previous_weight": 3.94,
           "current_weight": 0.0,
@@ -378,7 +401,7 @@
           "classification": "exit_candidate"
         },
         {
-          "ticker": "STATE STREET SPDR PORT S&P 600 SM CPETF",
+          "ticker": "PORT S P 600 SM CPETF",
           "name": "State Street SPDR Port S&P 600 Sm CpETF",
           "previous_weight": 3.2,
           "current_weight": 0.0,
@@ -418,7 +441,7 @@
           "classification": "new_position"
         },
         {
-          "ticker": "STATE STREET SPDR PORT L/T CORP BD ETF",
+          "ticker": "PORT L T CORP BD",
           "name": "State Street SPDR Port L/T Corp Bd ETF",
           "previous_weight": 3.03,
           "current_weight": 0.0,
@@ -481,6 +504,7 @@
       "previous_partial": false,
       "current_partial": false,
       "price_coverage_pct": 100.0,
+      "price_symbol_coverage_pct": 100.0,
       "price_symbols_missing": [],
       "drift_adjustment_available": true,
       "estimated_portfolio_return_pct": 0.091,
@@ -497,9 +521,10 @@
       "current_weight_sum_pct": 99.68,
       "previous_partial": false,
       "current_partial": false,
-      "price_coverage_pct": 66.7,
+      "price_coverage_pct": 74.7,
+      "price_symbol_coverage_pct": 66.7,
       "price_symbols_missing": [
-        "ISHARES MSCI USA QUALITY FACTOR ETF"
+        "ISHARES MSCI USA QUALITY FACTOR"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
