@@ -10,6 +10,8 @@ on:
       - 'scripts/fetch_cftc_history.py'
       - 'scripts/fetch_holdings.py'
       - 'scripts/build_index.py'
+      - 'scripts/analyze_allocations.py'
+      - 'data/monitor_universe.json'
       - 'scripts/build_gxdw_rrg.py'
       - 'gxdw-rrg.html'
       - '.github/workflows/fetch_holdings.yml'
@@ -62,6 +64,9 @@ jobs:
 
       - name: Build index.json
         run: python scripts/build_index.py
+
+      - name: Analyze ETF allocation changes (price-drift adjusted)
+        run: python scripts/analyze_allocations.py
 
       - name: Build GXDW Relative Rotation Graph
         run: python scripts/build_gxdw_rrg.py
