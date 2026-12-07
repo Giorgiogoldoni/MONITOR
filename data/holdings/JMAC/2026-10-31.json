@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-31",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAC/holdings/",
+  "partial": false,
+  "holdings": [
+    {
+      "ticker": "JGEV",
+      "name": "JPMorgan Global Government Bond Active UCITS ETF",
+      "weight": 19.44,
+      "price_ticker": "JGEV.MI"
+    },
+    {
+      "ticker": "JAGE",
+      "name": "JPMorgan Global Aggregate Bond Active UCITS ETF",
+      "weight": 19.25,
+      "price_ticker": "JAGE.MI"
+    },
+    {
+      "ticker": "JEIG",
+      "name": "JPMorgan Global IG Corporate Bond Active UCITS ETF",
+      "weight": 19.13,
+      "price_ticker": "JEIG.DE"
+    },
+    {
+      "ticker": "JGIE",
+      "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 11.07,
+      "price_ticker": "JGIE.DE"
+    },
+    {
+      "ticker": "JR15",
+      "name": "JPMorgan EUR 1-5 yr IG Corporate Bond Active UCITS ETF",
+      "weight": 5.14,
+      "price_ticker": "JR15.MI"
+    },
+    {
+      "ticker": "JPRY.IR",
+      "name": "JPM USD High Yield Bd Act ETF EUR HAcc",
+      "weight": 5.05,
+      "price_ticker": "JPRY.IR"
+    },
+    {
+      "ticker": "JEST",
+      "name": "JPMorgan EUR Ultra-Short Income Active UCITS ETF",
+      "weight": 4.48,
+      "price_ticker": "JEST.MI"
+    },
+    {
+      "ticker": "JEAA",
+      "name": "JPMorgan Active EUR Aggregate Bond UCITS ETF",
+      "weight": 3.93,
+      "price_ticker": "JEAA.SW"
+    },
+    {
+      "ticker": "JEEM",
+      "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS E",
+      "weight": 2.98,
+      "price_ticker": "JEEM.DE"
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+      "weight": 2.48,
+      "price_ticker": "JMBE.DE"
+    },
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 2.09,
+      "price_ticker": "JAVA.L"
+    },
+    {
+      "ticker": "JGRO",
+      "name": "JPMorgan US Growth Equity Active UCITS ETF",
+      "weight": 2.08,
+      "price_ticker": "JGRO.L"
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPM Japan Research Enhanced Index Equity Active UCITS ETF USD",
+      "weight": 1.43,
+      "price_ticker": "JREJ.SW"
+    },
+    {
+      "ticker": "JREE",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active",
+      "weight": 1.12,
+      "price_ticker": "JREE.L"
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "EURO",
+      "weight": 0.36,
+      "price_ticker": null
+    }
+  ],
+  "holdings_count": 15,
+  "weight_sum_pct": 100.03,
+  "strategic_changes": []
+}

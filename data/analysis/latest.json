@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T13:37:08.501738+00:00",
+  "generated_at": "2026-12-07T13:39:26.715792+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
-  "funds_analyzed": 11,
+  "funds_analyzed": 13,
   "funds_skipped": [
     {
       "ticker": "ACTEQ",
@@ -11,14 +11,6 @@
     },
     {
       "ticker": "JMAG",
-      "reason": "less than two dated snapshots"
-    },
-    {
-      "ticker": "JMAM",
-      "reason": "less than two dated snapshots"
-    },
-    {
-      "ticker": "JMAC",
       "reason": "less than two dated snapshots"
     }
   ],
@@ -346,6 +338,108 @@
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": []
+    },
+    {
+      "ticker": "JMAM",
+      "name": "JPMorgan Strategic Allocation Moderate Active — 60/40 equity/bonds",
+      "previous_date": "2026-08-31",
+      "current_date": "2026-10-31",
+      "previous_holdings": 14,
+      "current_holdings": 14,
+      "previous_weight_sum_pct": 100.0,
+      "current_weight_sum_pct": 100.01,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 99.7,
+      "price_symbol_coverage_pct": 92.9,
+      "price_symbols_missing": [
+        "EURO CASH"
+      ],
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": -0.259,
+      "changes": [
+        {
+          "ticker": "CASH_EUR",
+          "name": "Euro cash",
+          "previous_weight": 0.26,
+          "current_weight": 0.0,
+          "raw_delta_pp": -0.26,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -0.26,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "CASH_EUR",
+          "name": "EURO",
+          "previous_weight": 0.0,
+          "current_weight": 0.25,
+          "raw_delta_pp": 0.25,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 0.25,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "JGIE",
+          "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
+          "previous_weight": 18.74,
+          "current_weight": 19.1,
+          "raw_delta_pp": 0.36,
+          "expected_weight_no_trade": 19.2202,
+          "active_delta_pp": -0.1202,
+          "classification": "adjusted"
+        },
+        {
+          "ticker": "JEEM",
+          "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS E",
+          "previous_weight": 7.69,
+          "current_weight": 7.29,
+          "raw_delta_pp": -0.4,
+          "expected_weight_no_trade": 7.3382,
+          "active_delta_pp": -0.0482,
+          "classification": "adjusted"
+        }
+      ]
+    },
+    {
+      "ticker": "JMAC",
+      "name": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash",
+      "previous_date": "2026-08-31",
+      "current_date": "2026-10-31",
+      "previous_holdings": 15,
+      "current_holdings": 15,
+      "previous_weight_sum_pct": 100.02,
+      "current_weight_sum_pct": 100.03,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 99.6,
+      "price_symbol_coverage_pct": 93.3,
+      "price_symbols_missing": [
+        "EURO CASH"
+      ],
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": -0.51,
+      "changes": [
+        {
+          "ticker": "CASH_EUR",
+          "name": "Euro cash",
+          "previous_weight": 0.38,
+          "current_weight": 0.0,
+          "raw_delta_pp": -0.38,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -0.38,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "CASH_EUR",
+          "name": "EURO",
+          "previous_weight": 0.0,
+          "current_weight": 0.36,
+          "raw_delta_pp": 0.36,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 0.36,
+          "classification": "new_position"
+        }
+      ]
     }
   ]
 }
