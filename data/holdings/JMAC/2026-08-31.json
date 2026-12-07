@@ -1,0 +1,85 @@
+{
+  "date": "2026-08-31",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAC/holdings/",
+  "partial": false,
+  "holdings": [
+    {
+      "ticker": "JGEV",
+      "name": "JPMorgan Global Government Bond Active UCITS ETF",
+      "weight": 19.41
+    },
+    {
+      "ticker": "JAGE",
+      "name": "JPMorgan Global Aggregate Bond Active UCITS ETF",
+      "weight": 19.28
+    },
+    {
+      "ticker": "JEIG",
+      "name": "JPMorgan Global IG Corporate Bond Active UCITS ETF",
+      "weight": 19.27
+    },
+    {
+      "ticker": "JGIE",
+      "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 10.79
+    },
+    {
+      "ticker": "JR15",
+      "name": "JPMorgan EUR 1-5 yr IG Corporate Bond Active UCITS ETF",
+      "weight": 5.14
+    },
+    {
+      "ticker": "JPRY.IR",
+      "name": "JPMorgan USD High Yield Bond Active ETF EUR Hedged",
+      "weight": 5.11
+    },
+    {
+      "ticker": "JEST",
+      "name": "JPMorgan EUR Ultra-Short Income Active UCITS ETF",
+      "weight": 4.45
+    },
+    {
+      "ticker": "JEAA",
+      "name": "JPMorgan Active EUR Aggregate Bond UCITS ETF",
+      "weight": 3.95
+    },
+    {
+      "ticker": "JEEM",
+      "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 3.12
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan USD Emerging Markets Sovereign Bond UCITS ETF",
+      "weight": 2.53
+    },
+    {
+      "ticker": "JGRO",
+      "name": "JPMorgan US Growth Equity Active UCITS ETF",
+      "weight": 2.05
+    },
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 1.99
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPMorgan Japan Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 1.42
+    },
+    {
+      "ticker": "JREE",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 1.13
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "Euro cash",
+      "weight": 0.38
+    }
+  ],
+  "holdings_count": 15,
+  "weight_sum_pct": 100.02
+}
