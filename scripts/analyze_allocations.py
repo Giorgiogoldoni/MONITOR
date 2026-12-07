@@ -50,6 +50,8 @@ def load_snapshots(ticker):
 
 def ident(h):
     raw = (h.get("ticker") or h.get("symbol") or "").strip().upper()
+    if raw in ("EURO", "EURO CASH", "CASH", "CASH_EUR"):
+        return "CASH_EUR"
     if raw and len(raw) <= 12 and re.fullmatch(r"[A-Z0-9.^=-]+", raw):
         return raw
     name = (h.get("name") or raw).upper()
@@ -60,6 +62,8 @@ def ident(h):
     for token in (" STATE STREET ", " SPDR ", " ETF "):
         name = name.replace(token, " ")
     name = re.sub(r"\\s+", " ", name).strip()
+    if name in ("EURO", "EURO CASH", "CASH", "CASH AND CASH EQUIVALENT"):
+        return "CASH_EUR"
     # Canonical ETF identities when older feeds used the fund name as ticker.
     name_aliases = {
         "S P 500": "SPY", "PORTFOLIO AGGREGATE BOND": "SPAB",
