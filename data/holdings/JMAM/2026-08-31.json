@@ -1,0 +1,80 @@
+{
+  "date": "2026-08-31",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAM/holdings/",
+  "partial": false,
+  "holdings": [
+    {
+      "ticker": "JAGE",
+      "name": "JPMorgan Global Aggregate Bond Active UCITS ETF",
+      "weight": 19.3
+    },
+    {
+      "ticker": "JGIE",
+      "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 18.74
+    },
+    {
+      "ticker": "JUIE",
+      "name": "JPMorgan US Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 12.49
+    },
+    {
+      "ticker": "JEEM",
+      "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 7.69
+    },
+    {
+      "ticker": "JEIG",
+      "name": "JPMorgan Global IG Corporate Bond Active UCITS ETF",
+      "weight": 7.43
+    },
+    {
+      "ticker": "JGRO",
+      "name": "JPMorgan US Growth Equity Active UCITS ETF",
+      "weight": 6.01
+    },
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 5.95
+    },
+    {
+      "ticker": "JREE",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 5.52
+    },
+    {
+      "ticker": "JPRY.IR",
+      "name": "JPMorgan USD High Yield Bond Active ETF EUR Hedged",
+      "weight": 4.99
+    },
+    {
+      "ticker": "JGEV",
+      "name": "JPMorgan Global Government Bond Active UCITS ETF",
+      "weight": 4.98
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPMorgan Japan Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 3.05
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan USD Emerging Markets Sovereign Bond UCITS ETF",
+      "weight": 2.5
+    },
+    {
+      "ticker": "JREA",
+      "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 1.09
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "Euro cash",
+      "weight": 0.26
+    }
+  ],
+  "holdings_count": 14,
+  "weight_sum_pct": 100
+}
