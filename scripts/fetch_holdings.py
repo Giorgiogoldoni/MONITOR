@@ -337,7 +337,7 @@ def fetch_jpm_strategic(ticker):
         r = SESSION.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0 (compatible; RAPTOR-ETF-Monitor/1.0)", "Accept": "text/html"})
         r.raise_for_status()
         html = r.text
-        m = re.search(r"As of\\s+([A-Za-z]{3,9}\\s+\\d{1,2},\\s+\\d{4})", html, re.I)
+        m = re.search(r"As of\s+([A-Za-z]{3,9}\s+\d{1,2},\s+\d{4})", html, re.I)
         if not m:
             print(f"{ticker}: StockAnalysis holdings date not found; refusing undated data")
             return None
@@ -365,13 +365,13 @@ def fetch_jpm_strategic(ticker):
                 continue
             if "accounting adjustment" in name.lower():
                 continue
-            wm = re.search(r"-?\\d+(?:,\\d{3})*(?:\\.\\d+)?", raw_weight)
+            wm = re.search(r"-?\d+(?:,\d{3})*(?:\.\d+)?", raw_weight)
             if not wm:
                 continue
             weight = float(wm.group(0).replace(",", ""))
             if weight <= 0:
                 continue
-            market = re.match(r"(BIT|ETR|LON|SWX):\\s*([A-Z0-9.]+)", symbol, re.I)
+            market = re.match(r"(BIT|ETR|LON|SWX):\s*([A-Z0-9.]+)", symbol, re.I)
             if market:
                 code = market.group(1).upper()
                 tk = market.group(2).upper()
