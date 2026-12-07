@@ -159,7 +159,7 @@ def fetch_iwmo():
         asof = None
         header_idx = None
         for i, row in enumerate(rows):
-            joined = " ".join(row).strip()
+            joined = ",".join(row).strip()
             m = re.search(r"(?:Fund\\s+)?Holdings\\s+as\\s+of\\s*[, :]?\\s*([A-Za-z]{3}\\s+\\d{1,2},\\s+\\d{4})", joined, re.I)
             if m:
                 try:
