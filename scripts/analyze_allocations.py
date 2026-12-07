@@ -59,7 +59,22 @@ def ident(h):
         name = name.replace(a, b)
     for token in (" STATE STREET ", " SPDR ", " ETF "):
         name = name.replace(token, " ")
-    return re.sub(r"\\s+", " ", name).strip()
+    name = re.sub(r"\\s+", " ", name).strip()
+    # Canonical ETF identities when older feeds used the fund name as ticker.
+    name_aliases = {
+        "S P 500": "SPY", "PORTFOLIO AGGREGATE BOND": "SPAB",
+        "PORTFOLIO DEVELOPED WORLD EX US": "SPDW", "PORTFOLIO EMERGING MARKETS": "SPEM",
+        "BLOOMBERG ENHANCED ROLL YIELD COMMODITY": "CERY", "BLOOMBERG 1 10 YEAR TIPS": "TIPX",
+        "PORTFOLIO LONG TERM TREASURY": "SPTL", "PORTFOLIO LONG TERM CORPORATE": "SPLB",
+        "BLOOMBERG EMERGING MARKETS USD BOND": "EMHC", "BLOOMBERG INTERNATIONAL CORPORATE BOND": "IBND",
+        "S P INTERNATIONAL SMALL CAP": "GWX", "S P MIDCAP 400": "MDY",
+        "FTSE PACIFIC": "VPL", "EMERGING MARKETS LOCAL BOND": "EBND",
+        "ISHARES CORE S P 500": "IVV", "ISHARES CORE MSCI EMERGING MARKETS": "IEMG",
+    }
+    for fragment, symbol in name_aliases.items():
+        if fragment in name:
+            return symbol
+    return name
 
 def is_partial(snap):
     source = str(snap.get("source", "")).lower()
@@ -69,10 +84,10 @@ def is_partial(snap):
         return True
     holdings = snap.get("holdings") or []
     total = sum(float(h.get("weight", 0) or 0) for h in holdings)
-    return total < 80.0
+    return total < 95.0
 
 TICKER_ALIASES = {
-    "ISHARES CORE S&P 500": "IVV",
+    "ISHARES CORE S P 500": "IVV",
     "ISHARES CORE MSCI EMERGING MARKETS": "IEMG",
 }
 
