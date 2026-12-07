@@ -1,5 +1,9 @@
 name: RAPTOR ETF Monitor — Weekly Fetch
 
+concurrency:
+  group: raptor-etf-monitor-main
+  cancel-in-progress: false
+
 on:
   schedule:
     - cron: '20 6 * * 1-5'
@@ -12,6 +16,7 @@ on:
       - 'scripts/build_index.py'
       - 'scripts/analyze_allocations.py'
       - 'data/monitor_universe.json'
+      - 'data/holdings/**'
       - 'scripts/build_gxdw_rrg.py'
       - 'gxdw-rrg.html'
       - '.github/workflows/fetch_holdings.yml'
@@ -77,4 +82,5 @@ jobs:
           git config user.email "raptor-bot@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "data: update $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push
