@@ -1,0 +1,16 @@
+{
+  "parent_etfs": {
+    "AOA": "iShares Core Aggressive Allocation",
+    "AOK": "iShares Core Conservative Allocation",
+    "AOR": "iShares Core Balanced Allocation",
+    "MAGR": "iShares Growth Portfolio UCITS",
+    "F701": "Amundi Multi-Asset Portfolio",
+    "F703": "Amundi Multi-Asset Portfolio Aggressive",
+    "RPAR": "RPAR Risk Parity",
+    "GMOM": "Cambria Global Momentum",
+    "GAL": "SPDR SSgA Global Allocation",
+    "DWAW": "AdvisorShares Dorsey Wright All Cap World",
+    "DWUS": "AdvisorShares Dorsey Wright US",
+    "ACTEQ": "Active/managed equity allocation"
+  }
+}
