@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:23:53.451422+00:00",
+  "generated_at": "2026-12-07T13:37:08.501738+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -7,6 +7,18 @@
   "funds_skipped": [
     {
       "ticker": "ACTEQ",
+      "reason": "less than two dated snapshots"
+    },
+    {
+      "ticker": "JMAG",
+      "reason": "less than two dated snapshots"
+    },
+    {
+      "ticker": "JMAM",
+      "reason": "less than two dated snapshots"
+    },
+    {
+      "ticker": "JMAC",
       "reason": "less than two dated snapshots"
     }
   ],
