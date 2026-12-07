@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:41:27.284337+00:00",
+  "generated_at": "2026-12-07T13:43:27.817861+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -353,31 +353,11 @@
       "price_coverage_pct": 99.7,
       "price_symbol_coverage_pct": 92.9,
       "price_symbols_missing": [
-        "EURO CASH"
+        "CASH_EUR"
       ],
       "drift_adjustment_available": true,
       "estimated_portfolio_return_pct": -0.259,
       "changes": [
-        {
-          "ticker": "CASH_EUR",
-          "name": "Euro cash",
-          "previous_weight": 0.26,
-          "current_weight": 0.0,
-          "raw_delta_pp": -0.26,
-          "expected_weight_no_trade": 0.0,
-          "active_delta_pp": -0.26,
-          "classification": "exit_candidate"
-        },
-        {
-          "ticker": "CASH_EUR",
-          "name": "EURO",
-          "previous_weight": 0.0,
-          "current_weight": 0.25,
-          "raw_delta_pp": 0.25,
-          "expected_weight_no_trade": 0.0,
-          "active_delta_pp": 0.25,
-          "classification": "new_position"
-        },
         {
           "ticker": "JGIE",
           "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
@@ -414,32 +394,11 @@
       "price_coverage_pct": 99.6,
       "price_symbol_coverage_pct": 93.3,
       "price_symbols_missing": [
-        "EURO CASH"
+        "CASH_EUR"
       ],
       "drift_adjustment_available": true,
       "estimated_portfolio_return_pct": -0.51,
-      "changes": [
-        {
-          "ticker": "CASH_EUR",
-          "name": "Euro cash",
-          "previous_weight": 0.38,
-          "current_weight": 0.0,
-          "raw_delta_pp": -0.38,
-          "expected_weight_no_trade": 0.0,
-          "active_delta_pp": -0.38,
-          "classification": "exit_candidate"
-        },
-        {
-          "ticker": "CASH_EUR",
-          "name": "EURO",
-          "previous_weight": 0.0,
-          "current_weight": 0.36,
-          "raw_delta_pp": 0.36,
-          "expected_weight_no_trade": 0.0,
-          "active_delta_pp": 0.36,
-          "classification": "new_position"
-        }
-      ]
+      "changes": []
     }
   ]
 }
