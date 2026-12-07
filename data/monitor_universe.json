@@ -11,6 +11,9 @@
     "GAL": "SPDR SSgA Global Allocation",
     "DWAW": "AdvisorShares Dorsey Wright All Cap World",
     "DWUS": "AdvisorShares Dorsey Wright US",
-    "ACTEQ": "Fineco AM Active Portfolios 100% Equity — active fund of funds"
+    "ACTEQ": "Fineco AM Active Portfolios 100% Equity — active fund of funds",
+    "JMAG": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
+    "JMAM": "JPMorgan Strategic Allocation Moderate Active — 60/40 equity/bonds",
+    "JMAC": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash"
   }
 }
