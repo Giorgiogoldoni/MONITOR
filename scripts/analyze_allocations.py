@@ -49,7 +49,17 @@ def load_snapshots(ticker):
             json.loads(files[-1].read_text(encoding="utf-8")))
 
 def ident(h):
-    return (h.get("ticker") or h.get("symbol") or h.get("isin") or h.get("name") or "").strip().upper()
+    raw = (h.get("ticker") or h.get("symbol") or "").strip().upper()
+    if raw and len(raw) <= 12 and re.fullmatch(r"[A-Z0-9.^=-]+", raw):
+        return raw
+    name = (h.get("name") or raw).upper()
+    name = re.sub(r"[^A-Z0-9]+", " ", name)
+    name = " " + name + " "
+    for a, b in ((" PTF ", " PORTFOLIO "), (" WLD ", " WORLD "), (" DEV ", " DEVELOPED ")):
+        name = name.replace(a, b)
+    for token in (" STATE STREET ", " SPDR ", " ETF "):
+        name = name.replace(token, " ")
+    return re.sub(r"\\s+", " ", name).strip()
 
 def is_partial(snap):
     source = str(snap.get("source", "")).lower()
@@ -61,27 +71,33 @@ def is_partial(snap):
     total = sum(float(h.get("weight", 0) or 0) for h in holdings)
     return total < 80.0
 
+TICKER_ALIASES = {
+    "ISHARES CORE S&P 500": "IVV",
+    "ISHARES CORE MSCI EMERGING MARKETS": "IEMG",
+}
+
 def chart_return(ticker, start, end):
-    """Yahoo chart adjusted-close return from snapshot date to snapshot date."""
-    # Yahoo period2 is exclusive; include one extra day after the end date.
+    """Yahoo adjusted-close return; try common listing suffixes for UCITS ETFs."""
     d1 = datetime.datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
     d2 = datetime.datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc) + datetime.timedelta(days=2)
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{requests.utils.quote(ticker, safe='')}"
-    try:
-        r = SESSION.get(url, params={"period1": int(d1.timestamp()), "period2": int(d2.timestamp()), "interval": "1d", "events": "history"}, timeout=15)
-        r.raise_for_status()
-        result = r.json()["chart"]["result"]
-        if not result:
-            return None
-        q = result[0]["indicators"]
-        vals = q.get("adjclose", [{}])[0].get("adjclose") or q.get("quote", [{}])[0].get("close") or []
-        vals = [float(x) for x in vals if x is not None and float(x) > 0]
-        if len(vals) < 2:
-            return None
-        return vals[-1] / vals[0] - 1.0
-    except Exception:
-        return None
-
+    base = TICKER_ALIASES.get(ticker, ticker)
+    candidates = [base] if re.search(r"\\.(L|DE|MI|PA|AS|SW|TO|AX)$", base) else [base] + [base + x for x in (".L", ".DE", ".MI", ".PA", ".AS", ".SW")]
+    for candidate in candidates:
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/" + requests.utils.quote(candidate, safe="")
+        try:
+            r = SESSION.get(url, params={"period1": int(d1.timestamp()), "period2": int(d2.timestamp()), "interval": "1d", "events": "history"}, timeout=12)
+            r.raise_for_status()
+            result = r.json()["chart"]["result"]
+            if not result:
+                continue
+            q = result[0]["indicators"]
+            vals = q.get("adjclose", [{}])[0].get("adjclose") or q.get("quote", [{}])[0].get("close") or []
+            vals = [float(x) for x in vals if x is not None and float(x) > 0]
+            if len(vals) >= 2:
+                return vals[-1] / vals[0] - 1.0
+        except Exception:
+            continue
+    return None
 def analyze(ticker, name, prev, cur):
     prev_date, cur_date = prev.get("date"), cur.get("date")
     pmap = {ident(h): h for h in prev.get("holdings", []) if ident(h)}
@@ -93,6 +109,7 @@ def analyze(ticker, name, prev, cur):
     returns, missing = {}, []
     weighted_return = 0.0
     prev_weight_sum = 0.0
+    total_prev_weight = sum(float(h.get("weight", 0) or 0) for h in pmap.values() if float(h.get("weight", 0) or 0) > 0)
     for key, h in pmap.items():
         w = float(h.get("weight", 0) or 0)
         if w <= 0:
@@ -104,10 +121,11 @@ def analyze(ticker, name, prev, cur):
             returns[key] = ret
             weighted_return += (w / 100.0) * ret
             prev_weight_sum += w
-        time.sleep(0.04)
+        time.sleep(0.02)
     # Adjust only when the price coverage is sufficiently broad. Never silently
     # substitute raw weight changes for the drift-adjusted signal.
-    coverage = len(returns) / max(1, len([h for h in pmap.values() if float(h.get("weight", 0) or 0) > 0]))
+    symbol_coverage = len(returns) / max(1, len([h for h in pmap.values() if float(h.get("weight", 0) or 0) > 0]))
+    coverage = prev_weight_sum / total_prev_weight if total_prev_weight else 0.0
     can_adjust = coverage >= 0.80 and prev_weight_sum >= 70.0
     total_portfolio_return = weighted_return / (prev_weight_sum / 100.0) if prev_weight_sum else None
     changes = []
@@ -142,7 +160,7 @@ def analyze(ticker, name, prev, cur):
         "previous_holdings": len(pmap), "current_holdings": len(cmap),
         "previous_weight_sum_pct": round(prev_total, 3), "current_weight_sum_pct": round(cur_total, 3),
         "previous_partial": p_partial, "current_partial": c_partial,
-        "price_coverage_pct": round(coverage * 100, 1), "price_symbols_missing": missing,
+        "price_coverage_pct": round(coverage * 100, 1), "price_symbol_coverage_pct": round(symbol_coverage * 100, 1), "price_symbols_missing": missing,
         "drift_adjustment_available": can_adjust,
         "estimated_portfolio_return_pct": round(total_portfolio_return * 100, 3) if total_portfolio_return is not None and can_adjust else None,
         "changes": changes}
