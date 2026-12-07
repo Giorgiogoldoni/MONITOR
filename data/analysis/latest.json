@@ -1,0 +1,509 @@
+{
+  "generated_at": "2026-12-07T11:30:18.521129+00:00",
+  "method": "holdings weight change less estimated market-price drift",
+  "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
+  "price_source": "Yahoo Finance chart adjusted close",
+  "funds_analyzed": 11,
+  "funds_skipped": [
+    {
+      "ticker": "ACTEQ",
+      "reason": "less than two dated snapshots"
+    }
+  ],
+  "funds": [
+    {
+      "ticker": "AOA",
+      "name": "iShares Core Aggressive Allocation",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 7,
+      "current_holdings": 7,
+      "previous_weight_sum_pct": 100.14,
+      "current_weight_sum_pct": 100.14,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 71.4,
+      "price_symbols_missing": [
+        "ISHARES CORE S&P 500 ETF",
+        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "AOK",
+      "name": "iShares Core Conservative Allocation",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 7,
+      "current_holdings": 7,
+      "previous_weight_sum_pct": 99.91,
+      "current_weight_sum_pct": 99.91,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 71.4,
+      "price_symbols_missing": [
+        "ISHARES CORE S&P 500 ETF",
+        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "AOR",
+      "name": "iShares Core Balanced Allocation",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 7,
+      "current_holdings": 7,
+      "previous_weight_sum_pct": 100.21,
+      "current_weight_sum_pct": 100.21,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 71.4,
+      "price_symbols_missing": [
+        "ISHARES CORE S&P 500 ETF",
+        "ISHARES CORE MSCI EMERGING MARKETS ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "MAGR",
+      "name": "iShares Growth Portfolio UCITS",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 10,
+      "current_holdings": 10,
+      "previous_weight_sum_pct": 94.23,
+      "current_weight_sum_pct": 94.23,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 10.0,
+      "price_symbols_missing": [
+        "SGAG",
+        "EEDS",
+        "QDVR",
+        "EDM2",
+        "EMNU",
+        "EDMJ",
+        "SEML",
+        "CBUX",
+        "IGLN"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "F701",
+      "name": "Amundi Multi-Asset Portfolio",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 10,
+      "current_holdings": 10,
+      "previous_weight_sum_pct": 95.36,
+      "current_weight_sum_pct": 95.36,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 10.0,
+      "price_symbols_missing": [
+        "LSPU",
+        "MEUD",
+        "AE5A",
+        "CBMPUS",
+        "LYTR",
+        "R1JKEX",
+        "ETFGOV",
+        "US13",
+        "C007"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "F703",
+      "name": "Amundi Multi-Asset Portfolio Aggressive",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 10,
+      "current_holdings": 10,
+      "previous_weight_sum_pct": 96.22,
+      "current_weight_sum_pct": 96.22,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 0.0,
+      "price_symbols_missing": [
+        "MEUD",
+        "AE5A",
+        "CBMPUS",
+        "NADQ",
+        "LSPU",
+        "LYTR",
+        "AEHY",
+        "C005",
+        "E907",
+        "E908"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "RPAR",
+      "name": "RPAR Risk Parity",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 10,
+      "current_holdings": 10,
+      "previous_weight_sum_pct": 91.22,
+      "current_weight_sum_pct": 91.22,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 20.0,
+      "price_symbols_missing": [
+        "10 YEAR TREASURY NOTE FUTURE DEC 26",
+        "ULTRA US TREASURY BOND FUTURE DEC 26",
+        "VANGUARD MSTAR TOTAL STK MKT ETF",
+        "UNITED STATES TREASURY BILLS 0%",
+        "VANGUARD FTSE EMERGING MARKETS ETF",
+        "UNITED STATES TREASURY BONDS 1.38%",
+        "UNITED STATES TREASURY BONDS 0.63%",
+        "UNITED STATES TREASURY BONDS 0.75%"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "GMOM",
+      "name": "Cambria Global Momentum",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 10,
+      "current_holdings": 10,
+      "previous_weight_sum_pct": 82.96,
+      "current_weight_sum_pct": 82.96,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 60.0,
+      "price_symbols_missing": [
+        "CAMBRIA GLOBAL VALUE ETF",
+        "ISHARES GLOBAL ENERGY ETF",
+        "ISHARES GLOBAL TECH ETF",
+        "GRIZZLE GROWTH ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    },
+    {
+      "ticker": "GAL",
+      "name": "SPDR SSgA Global Allocation",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-20",
+      "previous_holdings": 10,
+      "current_holdings": 14,
+      "previous_weight_sum_pct": 83.35,
+      "current_weight_sum_pct": 99.8,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 10.0,
+      "price_symbols_missing": [
+        "STATE STREET® SPDR® S&P 500® ETF",
+        "STATE STREET® SPDR® PTF DEV WLD EXUS ETF",
+        "STATE STREET® SPDR® PORTFOLIO EM ETF",
+        "STATE STREET® SPDR® PORT AGGT BD ETF",
+        "STATE STREETSPDRBBGENHRLYLDCMDSTRNOK1ETF",
+        "STATE STREET SPDR PORTFOLIO L/T TRS ETF",
+        "STATE STREET® SPDR® BLMBG 1-10 YRTIPSETF",
+        "STATE STREET SPDR PORT S&P 600 SM CPETF",
+        "STATE STREET SPDR PORT L/T CORP BD ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": [
+        {
+          "ticker": "STATE STREET® SPDR® S&P 500® ETF",
+          "name": "State Street® SPDR® S&P 500® ETF",
+          "previous_weight": 29.15,
+          "current_weight": 0.0,
+          "raw_delta_pp": -29.15,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -29.15,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "SPAB",
+          "name": "State Street SPDR Portfolio Aggregate Bond ETF",
+          "previous_weight": 0.0,
+          "current_weight": 23.62,
+          "raw_delta_pp": 23.62,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 23.62,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "SPDW",
+          "name": "State Street SPDR Portfolio Developed World ex-US ETF",
+          "previous_weight": 0.0,
+          "current_weight": 18.5,
+          "raw_delta_pp": 18.5,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 18.5,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "SPY",
+          "name": "State Street SPDR S&P 500 ETF",
+          "previous_weight": 0.0,
+          "current_weight": 18.15,
+          "raw_delta_pp": 18.15,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 18.15,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "STATE STREET® SPDR® PTF DEV WLD EXUS ETF",
+          "name": "State Street® SPDR® Ptf Dev Wld exUS ETF",
+          "previous_weight": 10.98,
+          "current_weight": 0.0,
+          "raw_delta_pp": -10.98,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -10.98,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "STATE STREET® SPDR® PORTFOLIO EM ETF",
+          "name": "State Street® SPDR® Portfolio EM ETF",
+          "previous_weight": 9.92,
+          "current_weight": 0.0,
+          "raw_delta_pp": -9.92,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -9.92,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "SPEM",
+          "name": "State Street SPDR Portfolio Emerging Markets ETF",
+          "previous_weight": 0.0,
+          "current_weight": 8.72,
+          "raw_delta_pp": 8.72,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 8.72,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "STATE STREET® SPDR® PORT AGGT BD ETF",
+          "name": "State Street® SPDR® Port Aggt Bd ETF",
+          "previous_weight": 7.46,
+          "current_weight": 0.0,
+          "raw_delta_pp": -7.46,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -7.46,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "JNK",
+          "name": "State Street® SPDR® Bloomberg High Yield Bond ETF",
+          "previous_weight": 6.02,
+          "current_weight": 0.0,
+          "raw_delta_pp": -6.02,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -6.02,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "STATE STREETSPDRBBGENHRLYLDCMDSTRNOK1ETF",
+          "name": "State StreetSPDRBbgEnhRlYldCmdStrNoK1ETF",
+          "previous_weight": 5.59,
+          "current_weight": 0.0,
+          "raw_delta_pp": -5.59,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -5.59,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "CERY",
+          "name": "State Street SPDR Bloomberg Enhanced Roll Yield Commodity Strategy No K-1 ETF",
+          "previous_weight": 0.0,
+          "current_weight": 4.89,
+          "raw_delta_pp": 4.89,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 4.89,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "TIPX",
+          "name": "State Street SPDR Bloomberg 1-10 Year TIPS ETF",
+          "previous_weight": 0.0,
+          "current_weight": 4.16,
+          "raw_delta_pp": 4.16,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 4.16,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "SPTL",
+          "name": "State Street SPDR Portfolio Long Term Treasury ETF",
+          "previous_weight": 0.0,
+          "current_weight": 4.14,
+          "raw_delta_pp": 4.14,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 4.14,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "STATE STREET SPDR PORTFOLIO L/T TRS ETF",
+          "name": "State Street SPDR Portfolio L/T Trs ETF",
+          "previous_weight": 4.06,
+          "current_weight": 0.0,
+          "raw_delta_pp": -4.06,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -4.06,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "STATE STREET® SPDR® BLMBG 1-10 YRTIPSETF",
+          "name": "State Street® SPDR® Blmbg 1-10 YrTIPSETF",
+          "previous_weight": 3.94,
+          "current_weight": 0.0,
+          "raw_delta_pp": -3.94,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -3.94,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "STATE STREET SPDR PORT S&P 600 SM CPETF",
+          "name": "State Street SPDR Port S&P 600 Sm CpETF",
+          "previous_weight": 3.2,
+          "current_weight": 0.0,
+          "raw_delta_pp": -3.2,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -3.2,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "SPLB",
+          "name": "State Street SPDR Portfolio Long Term Corporate Bond ETF",
+          "previous_weight": 0.0,
+          "current_weight": 3.09,
+          "raw_delta_pp": 3.09,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 3.09,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "EMHC",
+          "name": "State Street SPDR Bloomberg Emerging Markets USD Bond ETF",
+          "previous_weight": 0.0,
+          "current_weight": 3.06,
+          "raw_delta_pp": 3.06,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 3.06,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "IBND",
+          "name": "State Street SPDR Bloomberg International Corporate Bond ETF",
+          "previous_weight": 0.0,
+          "current_weight": 3.05,
+          "raw_delta_pp": 3.05,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 3.05,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "STATE STREET SPDR PORT L/T CORP BD ETF",
+          "name": "State Street SPDR Port L/T Corp Bd ETF",
+          "previous_weight": 3.03,
+          "current_weight": 0.0,
+          "raw_delta_pp": -3.03,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": -3.03,
+          "classification": "exit_candidate"
+        },
+        {
+          "ticker": "GWX",
+          "name": "State Street SPDR S&P International Small Cap ETF",
+          "previous_weight": 0.0,
+          "current_weight": 2.93,
+          "raw_delta_pp": 2.93,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 2.93,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "MDY",
+          "name": "SPDR S&P MidCap 400 ETF Trust",
+          "previous_weight": 0.0,
+          "current_weight": 2.0,
+          "raw_delta_pp": 2.0,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 2.0,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "VPL",
+          "name": "Vanguard FTSE Pacific ETF",
+          "previous_weight": 0.0,
+          "current_weight": 1.96,
+          "raw_delta_pp": 1.96,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 1.96,
+          "classification": "new_position"
+        },
+        {
+          "ticker": "EBND",
+          "name": "State Street SPDR Bloomberg Emerging Markets Local Bond ETF",
+          "previous_weight": 0.0,
+          "current_weight": 1.53,
+          "raw_delta_pp": 1.53,
+          "expected_weight_no_trade": 0.0,
+          "active_delta_pp": 1.53,
+          "classification": "new_position"
+        }
+      ]
+    },
+    {
+      "ticker": "DWAW",
+      "name": "AdvisorShares Dorsey Wright All Cap World",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 1,
+      "current_holdings": 1,
+      "previous_weight_sum_pct": 99.43,
+      "current_weight_sum_pct": 99.43,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 100.0,
+      "price_symbols_missing": [],
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": 0.091,
+      "changes": []
+    },
+    {
+      "ticker": "DWUS",
+      "name": "AdvisorShares Dorsey Wright US",
+      "previous_date": "2026-11-16",
+      "current_date": "2026-11-23",
+      "previous_holdings": 3,
+      "current_holdings": 3,
+      "previous_weight_sum_pct": 99.68,
+      "current_weight_sum_pct": 99.68,
+      "previous_partial": false,
+      "current_partial": false,
+      "price_coverage_pct": 66.7,
+      "price_symbols_missing": [
+        "ISHARES MSCI USA QUALITY FACTOR ETF"
+      ],
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
+    }
+  ]
+}
