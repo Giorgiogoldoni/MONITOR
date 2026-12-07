@@ -41,7 +41,7 @@ for d in [ETF_DIR, CFTC_DIR, MANUAL]:
 TODAY   = datetime.date.today().isoformat()
 WEEKDAY = datetime.date.today().weekday()
 
-ETFS = ["GMOM", "RPAR", "DBMF", "AOA", "AOR", "MAGR", "F701", "F703", "GAL", "AOK", "DWAW", "DWUS", "ACTEQ", "GXDW", "THRO", "XLSR", "PDP", "DWAS"]
+ETFS = ["GMOM", "RPAR", "DBMF", "AOA", "AOR", "MAGR", "F701", "F703", "GAL", "AOK", "DWAW", "DWUS", "ACTEQ", "GXDW", "THRO", "XLSR", "PDP", "DWAS", "IWMO"]
 
 # ── HTTP ───────────────────────────────────────────────────────────────────────
 
@@ -147,6 +147,68 @@ def fetch_invesco(ticker):
     except Exception as e:print(f"{ticker} Invesco CSV unavailable: {e}")
     return None
 
+IWMO_CSV = "https://www.ishares.com/uk/professionals/en/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf/latest-holdings.csv"
+
+def fetch_iwmo():
+    """Scarica il CSV holdings ufficiale iShares/BlackRock di IWMO."""
+    try:
+        r = get(IWMO_CSV)
+        r.raise_for_status()
+        raw = r.text.lstrip("\\ufeff")
+        rows = list(csv.reader(io.StringIO(raw)))
+        asof = None
+        header_idx = None
+        for i, row in enumerate(rows):
+            joined = " ".join(row).strip()
+            m = re.search(r"(?:Fund\\s+)?Holdings\\s+as\\s+of\\s*[, :]?\\s*([A-Za-z]{3}\\s+\\d{1,2},\\s+\\d{4})", joined, re.I)
+            if m:
+                try:
+                    asof = datetime.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
+                except ValueError:
+                    pass
+            cells = [c.strip().lower() for c in row]
+            if any(c in ("ticker", "symbol") for c in cells) and any("weight" in c for c in cells):
+                header_idx = i
+                break
+        if header_idx is None:
+            print("IWMO: official CSV header not recognised")
+            return None
+        header = [c.strip().lower() for c in rows[header_idx]]
+        ti = next(i for i,c in enumerate(header) if c in ("ticker", "symbol"))
+        ni = next((i for i,c in enumerate(header) if c in ("name", "security name", "description")), None)
+        wi = next(i for i,c in enumerate(header) if "weight" in c)
+        si = next((i for i,c in enumerate(header) if c == "sector"), None)
+        holdings = []
+        for row in rows[header_idx+1:]:
+            if len(row) <= max(ti, wi, ni if ni is not None else ti):
+                continue
+            ticker = row[ti].strip()
+            if not ticker:
+                continue
+            try:
+                weight = float(row[wi].strip().replace("%", "").replace(",", ""))
+            except ValueError:
+                continue
+            if weight <= 0:
+                continue
+            item = {"ticker": ticker, "name": row[ni].strip() if ni is not None else ticker, "weight": round(weight, 6)}
+            if si is not None and len(row) > si:
+                item["sector"] = row[si].strip()
+            holdings.append(item)
+        if len(holdings) < 50:
+            print(f"IWMO: official CSV parsed only {len(holdings)} holdings; refusing incomplete snapshot")
+            return None
+        if not asof:
+            print("IWMO: holdings date not found in official CSV; refusing undated snapshot")
+            return None
+        weight_sum = sum(x["weight"] for x in holdings)
+        print(f"IWMO: {len(holdings)} official BlackRock holdings; as-of {asof}; weight sum {weight_sum:.2f}%")
+        return {"date": asof, "source": "issuer/BlackRock-iShares official latest-holdings.csv", "source_url": IWMO_CSV, "holdings": holdings, "holdings_count": len(holdings), "weight_sum_pct": round(weight_sum, 4)}
+    except Exception as e:
+        print(f"IWMO official CSV unavailable: {e}")
+        return None
+
+
 def fetch_xlsr():
     try:
         r=get(XLSR_CSV);r.raise_for_status();d=parse_generic_csv(r.text,"TickerInside CSV (secondary source; issuer holdings cross-check)")
@@ -233,6 +295,9 @@ def fetch_tickerinside(ticker):
         return None
 
 def fetch_rotation_auto(ticker):
+    if ticker == "IWMO":
+        return fetch_iwmo()
+
     if ticker=="GXDW":
         d=fetch_gxdw()
         return d or fetch_tickerinside(ticker)
@@ -464,7 +529,7 @@ def main():
     for ticker in ETFS:
         (ETF_DIR / ticker).mkdir(parents=True, exist_ok=True)
         # Priorita feed ufficiali automatici per GXDW/THRO; fallback CSV manuale.
-        if ticker in ("GXDW", "THRO", "PDP", "DWAS", "XLSR"):
+        if ticker in ("GXDW", "THRO", "PDP", "DWAS", "XLSR", "IWMO"):
             auto = fetch_rotation_auto(ticker)
             if auto and auto.get("holdings"):
                 snap_date = auto["date"]
