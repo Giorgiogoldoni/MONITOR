@@ -210,3 +210,4 @@ if __name__ == "__main__":
     main()
 
 # JPM Strategic Allocation holdings are analysed as separate parent ETF series.
+# Rebuild after enabling conflict-safe generated-data rebases.
