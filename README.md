@@ -117,6 +117,12 @@ Il workflow schedulato esegue l'analisi dopo l'acquisizione holdings. La lista d
 
 **Aggiornamento tecnico:** il calcolo del drift usa copertura ponderata per peso (non solo numero di simboli) e prova i suffissi di quotazione più comuni per gli ETF UCITS. Le posizioni prive di prezzo affidabile restano escluse dalla correzione, senza generare segnali artificiali.
 
+## JPMorgan Strategic Allocation — monitoraggio ETF-of-ETFs
+
+La famiglia JPM Strategic Allocation Active comprende tre portafogli UCITS ad accumulazione quotati anche a Borsa Italiana: JMAG (80% azioni / 20% obbligazioni), JMAM (60/40) e JMAC (20% azioni / 70% obbligazioni / 10% liquidità). Tutti hanno TER 0,35% e sono stati lanciati il 21 gennaio 2026. I pesi indicati sono allocazioni strategiche di riferimento, non vincoli che descrivono ogni snapshot.
+
+La pagina [JPM Strategic](jpm.html) documenta il mandato, le holdings iniziali e le fonti. I tre fondi sono inseriti nell'universo di monitoraggio e nello script di acquisizione: il feed holdings usato è StockAnalysis/Finnhub (secondario), con data di portafoglio obbligatoria e controllo della somma dei pesi. Il confronto drift-adjusted è una proxy dell'attività di allocazione, non prova di un ordine. Fino a quando non si accumulano due snapshot omogenei per fondo, nessun alert viene prodotto.
+
 ## ACTEQ — dossier strategico
 
 ACTEQ (Fineco AM Active Portfolios 100% Equity UCITS ETF, IE000CB2BST9) è un fondo di fondi a gestione attiva. Il supplemento ufficiale prevede rotazioni dell'asset allocation e gestione attiva dei pesi tra fondi sottostanti: è quindi un candidato prioritario per intercettare decisioni del gestore, non un buy-and-hold.
