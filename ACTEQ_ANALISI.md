@@ -60,6 +60,7 @@ I pesi aggregati sono calcolati sommando i pesi pubblicati per i singoli ETF vis
 3. **Emergenti presenti ma non dominanti.** EIMI pesa il 10,79% nello snapshot osservato.
 4. **Satellite tematici piccoli.** Healthcare technology, e-commerce/logistica, clean energy e blockchain sommano circa il 3,03%.
 5. **Non è un portafoglio statico.** Il mandato consente rotazioni e modifiche attive; la fotografia di un singolo giorno non descrive il processo decisionale.
+6. **Normalizzazione ticker necessaria.** Nello snapshot del 24/11 Investing.com compariva LYP7 per Amundi Core S&P 500 Swap; il campione del 30/11 usa SP5C per un ETF con denominazione simile. Prima di classificarlo come sostituzione bisogna confrontare gli ISIN: potrebbe essere un listing/ticker alternativo dello stesso strumento.
 
 ## Qualità dei dati e decisione operativa
 
@@ -79,3 +80,11 @@ I pesi aggregati sono calcolati sommando i pesi pubblicati per i singoli ETF vis
 6. Segnalare le modifiche persistenti e materiali, non il rumore giornaliero.
 
 **Stato:** fondo strategicamente interessante; dati holdings attuali insufficienti per segnali automatici affidabili. Priorità alta di acquisizione dati.
+
+## Fonti
+
+- [Supplemento ufficiale Fineco AM del 3 giugno 2025](https://images.fineco.it/cms/mail/immagini/2025/docs/FINECO-AM-ACTIVE-PORTFOLIOS-100EQUITY-UCITS-ETF.pdf)
+- [Pagina prodotto Fineco AM](https://finecoassetmanagement.com/it/archives/products/fineco-am-active-portfolios-100-equity-ucits-etf)
+- [Scheda Borsa Italiana](https://www.borsaitaliana.it/borsa/etf/scheda/IE000CB2BST9-ETFP.html?lang=it)
+- [Snapshot holdings StockAnalysis/Finnhub](https://stockanalysis.com/quote/bit/ACTEQ/holdings/)
+- [Holdings Investing.com](https://www.investing.com/etfs/acteq-holdings)
