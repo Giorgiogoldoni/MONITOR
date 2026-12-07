@@ -154,13 +154,13 @@ def fetch_iwmo():
     try:
         r = get(IWMO_CSV)
         r.raise_for_status()
-        raw = r.text.lstrip("\\ufeff")
+        raw = r.text.lstrip("\ufeff")
         rows = list(csv.reader(io.StringIO(raw)))
         asof = None
         header_idx = None
         for i, row in enumerate(rows):
             joined = ",".join(row).strip()
-            m = re.search(r"(?:Fund\\s+)?Holdings\\s+as\\s+of\\s*[, :]?\\s*([A-Za-z]{3}\\s+\\d{1,2},\\s+\\d{4})", joined, re.I)
+            m = re.search(r"(?:Fund\s+)?Holdings\s+as\s+of\s*[, :]?\s*([A-Za-z]{3}\s+\d{1,2},\s+\d{4})", joined, re.I)
             if m:
                 try:
                     asof = datetime.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
