@@ -1,18 +1,32 @@
 {
-  "checked_at_utc": "2026-12-08T03:59:28.197009+00:00",
+  "checked_at_utc": "2026-12-08T15:23:10.221547+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 484 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 105 minuti.",
   "last_work_run": {
-    "id": 47904982154,
-    "name": "RAPTOR ETF Monitor — Weekly Fetch",
-    "run_number": 125,
+    "id": 48072208393,
+    "name": "ETFIQ series availability pilot",
+    "run_number": 9,
     "status": "completed",
     "conclusion": "success",
-    "updated_at": "2026-12-07T19:55:00Z",
-    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47904982154"
+    "updated_at": "2026-12-08T13:37:54Z",
+    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/48072208393"
   },
   "recent_runs": [
+    {
+      "name": "ETFIQ series availability pilot",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-08T13:37:54Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/48072208393"
+    },
+    {
+      "name": "RAPTOR ETF Monitor — Weekly Fetch",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-08T05:06:15Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47991508266"
+    },
     {
       "name": "RAPTOR ETF Monitor — Weekly Fetch",
       "status": "completed",
@@ -33,20 +47,6 @@
       "conclusion": "success",
       "updated_at": "2026-12-07T13:44:23Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833660380"
-    },
-    {
-      "name": "RAPTOR ETF Monitor — Weekly Fetch",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-07T13:43:49Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833632087"
-    },
-    {
-      "name": "RAPTOR ETF Monitor — Weekly Fetch",
-      "status": "completed",
-      "conclusion": "failure",
-      "updated_at": "2026-12-07T13:42:52Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833283228"
     }
   ]
 }
