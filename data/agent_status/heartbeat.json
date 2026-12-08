@@ -1,18 +1,32 @@
 {
-  "checked_at_utc": "2026-12-07T14:44:07.286433+00:00",
+  "checked_at_utc": "2026-12-08T03:59:28.197009+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 60 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 484 minuti.",
   "last_work_run": {
-    "id": 47833660380,
+    "id": 47904982154,
     "name": "RAPTOR ETF Monitor — Weekly Fetch",
-    "run_number": 124,
+    "run_number": 125,
     "status": "completed",
     "conclusion": "success",
-    "updated_at": "2026-12-07T13:44:23Z",
-    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833660380"
+    "updated_at": "2026-12-07T19:55:00Z",
+    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47904982154"
   },
   "recent_runs": [
+    {
+      "name": "RAPTOR ETF Monitor — Weekly Fetch",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-07T19:55:00Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47904982154"
+    },
+    {
+      "name": "Build Excel holdings history",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-07T19:33:26Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47901094440"
+    },
     {
       "name": "RAPTOR ETF Monitor — Weekly Fetch",
       "status": "completed",
@@ -33,20 +47,6 @@
       "conclusion": "failure",
       "updated_at": "2026-12-07T13:42:52Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833283228"
-    },
-    {
-      "name": "RAPTOR ETF Monitor — Weekly Fetch",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-07T13:41:57Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833273754"
-    },
-    {
-      "name": "RAPTOR ETF Monitor — Weekly Fetch",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-07T13:40:38Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/47833026442"
     }
   ]
 }
