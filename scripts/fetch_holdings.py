@@ -418,6 +418,103 @@ def fetch_rotation_auto(ticker):
     except Exception as e:print(f"{ticker} issuer feed error: {e}")
     return None
 
+
+# ── GMOM — Cambria official full-holdings download ────────────────────────────
+GMOM_HOLDINGS_PAGE = "https://www.cambriafunds.com/gmom-holdings"
+
+def fetch_gmom_official():
+    """Download and validate Cambria's own full-holdings CSV; fail closed."""
+    try:
+        page = SESSION.get(GMOM_HOLDINGS_PAGE, timeout=45)
+        page.raise_for_status()
+        html = page.text
+        download_url = None
+        for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', html, re.I | re.S):
+            label = re.sub(r"<[^>]+>", " ", m.group(2))
+            if "download" in label.lower() and "holding" in label.lower():
+                from urllib.parse import urljoin
+                download_url = urljoin(GMOM_HOLDINGS_PAGE, m.group(1).replace("&amp;", "&"))
+                break
+        if not download_url:
+            for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>', html, re.I):
+                around = html[max(0, m.start()-300):min(len(html), m.end()+500)]
+                if "download holdings" in re.sub(r"<[^>]+>", " ", around).lower():
+                    from urllib.parse import urljoin
+                    download_url = urljoin(GMOM_HOLDINGS_PAGE, m.group(1).replace("&amp;", "&"))
+                    break
+        if not download_url:
+            print("GMOM: official page reachable, but Download Holdings URL not exposed; refusing secondary-source substitution")
+            return None
+        resp = SESSION.get(download_url, timeout=60)
+        resp.raise_for_status()
+        raw = resp.content.decode("utf-8-sig", errors="replace")
+        rows = list(csv.reader(io.StringIO(raw)))
+        asof = None
+        header_idx = None
+        for i, row in enumerate(rows):
+            joined = " ".join(row)
+            dm = re.search(r"Data\s+as\s+of\s*[:：]?\s*(\d{1,2}/\d{1,2}/\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})", joined, re.I)
+            if dm:
+                token = dm.group(1)
+                for fmt in ("%m/%d/%Y", "%b %d, %Y", "%B %d, %Y"):
+                    try:
+                        asof = datetime.datetime.strptime(token, fmt).date().isoformat()
+                        break
+                    except ValueError:
+                        pass
+            low = [c.strip().lower() for c in row]
+            if any("ticker" in c for c in low) and any("identifier" in c for c in low) and any("percentage" in c or "net assets" in c for c in low):
+                header_idx = i
+                break
+        if header_idx is None:
+            print("GMOM: official CSV header not recognised; refusing snapshot")
+            return None
+        header = [c.strip().lower() for c in rows[header_idx]]
+        ti = next(i for i,c in enumerate(header) if "ticker" in c)
+        ni = next((i for i,c in enumerate(header) if c == "name" or "security name" in c), None)
+        ii = next((i for i,c in enumerate(header) if "identifier" in c or "cusip" in c), None)
+        wi = next((i for i,c in enumerate(header) if "percentage" in c or "net assets" in c), None)
+        if wi is None:
+            print("GMOM: weight column missing in official CSV")
+            return None
+        holdings = []
+        for row in rows[header_idx+1:]:
+            if len(row) <= max(ti, wi, ni if ni is not None else ti):
+                continue
+            ticker = row[ti].strip()
+            name = row[ni].strip() if ni is not None else ticker
+            ident = row[ii].strip() if ii is not None and len(row) > ii else ""
+            try:
+                weight = float(row[wi].strip().replace("%", "").replace(",", ""))
+            except ValueError:
+                continue
+            if not name or weight == 0:
+                continue
+            item = {"ticker": ticker or ("CASH" if "cash" in name.lower() else "UNMAPPED"),
+                    "name": name, "weight": round(weight, 6)}
+            if ident:
+                item["identifier"] = ident
+            holdings.append(item)
+        if not asof:
+            print("GMOM: official CSV has no holdings-as-of date; refusing undated snapshot")
+            return None
+        if len(holdings) < 5:
+            print(f"GMOM: only {len(holdings)} rows parsed from official CSV; refusing incomplete snapshot")
+            return None
+        total = sum(x["weight"] for x in holdings)
+        if not 90.0 <= total <= 110.0:
+            print(f"GMOM: official holdings weight sum {total:.2f}% outside 90-110%; refusing snapshot")
+            return None
+        print(f"GMOM: {len(holdings)} official Cambria rows; as-of {asof}; weight sum {total:.2f}%")
+        return {"date": asof, "source": "issuer/Cambria official GMOM Full Holdings CSV",
+                "source_url": download_url, "holdings": holdings,
+                "holdings_count": len(holdings), "weight_sum_pct": round(total, 4),
+                "partial": total < 95.0}
+    except Exception as e:
+        print(f"GMOM official Cambria download unavailable: {e}")
+        return None
+
+
 # ── Lettura CSV manuali ────────────────────────────────────────────────────────
 
 def fetch_manual(ticker):
@@ -633,6 +730,22 @@ def main():
     print("  ── ETF HOLDINGS (CSV manuali) ──\n")
     for ticker in ETFS:
         (ETF_DIR / ticker).mkdir(parents=True, exist_ok=True)
+        # GMOM: prefer the issuer's full holdings download; fail closed if unavailable.
+        if ticker == "GMOM":
+            auto = fetch_gmom_official()
+            if auto and auto.get("holdings"):
+                snap_date = auto["date"]
+                out_path = ETF_DIR / ticker / (snap_date + ".json")
+                if not out_path.exists():
+                    auto["strategic_changes"] = compute_strategic_delta(auto, load_prev(ticker))
+                    save_json(out_path, auto)
+                    ok_count += 1
+                else:
+                    skip_count += 1
+                continue
+            print("  → GMOM: official full-holdings feed unavailable or failed validation; preserving existing snapshots")
+            skip_count += 1
+            continue
         # JPM Strategic Allocation: feed holdings ETF-of-ETFs (secondary, date-stamped).
         if ticker in JPM_STRATEGIC_PAGES:
             auto = fetch_jpm_strategic(ticker)
