@@ -1,0 +1,26 @@
+name: ETF Holdings Source Audit (read-only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audit/holdings-source-probe
+    paths:
+      - 'scripts/audit_holdings_sources.py'
+      - '.github/workflows/audit_holdings_sources.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audit dependencies
+        run: pip install requests openpyxl
+      - name: Probe official holdings sources (no data writes)
+        run: python scripts/audit_holdings_sources.py
