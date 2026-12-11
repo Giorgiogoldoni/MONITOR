@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "source": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
+  "markets": {
+    "S&P 500": {
+      "market": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
+      "report_date": "2026-12-08",
+      "lev_long": 451892,
+      "lev_short": 75553,
+      "lev_net": 376339,
+      "asset_long": 203867,
+      "asset_short": 138174,
+      "lev_long_com": 451295,
+      "lev_short_com": 753977,
+      "lev_net_com": -302682
+    },
+    "EUR/USD": {
+      "market": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
+      "report_date": "2026-12-08",
+      "lev_long": 188184,
+      "lev_short": 49880,
+      "lev_net": 138304,
+      "asset_long": 249961,
+      "asset_short": 32751,
+      "lev_long_com": 191081,
+      "lev_short_com": 135262,
+      "lev_net_com": 55819
+    },
+    "Nasdaq 100": {
+      "market": "NASDAQ-100 Consolidated - CHICAGO MERCANTILE EXCHANGE",
+      "report_date": "2026-12-08",
+      "lev_long": 47469,
+      "lev_short": 15949,
+      "lev_net": 31520,
+      "asset_long": 32803,
+      "asset_short": 6206,
+      "lev_long_com": 47103,
+      "lev_short_com": 44554,
+      "lev_net_com": 2549
+    },
+    "Treasury 2Y": {
+      "market": "UST 2Y NOTE - CHICAGO BOARD OF TRADE",
+      "report_date": "2026-12-08",
+      "lev_long": 1672668,
+      "lev_short": 104564,
+      "lev_net": 1568104,
+      "asset_long": 626505,
+      "asset_short": 586573,
+      "lev_long_com": 1667762,
+      "lev_short_com": 203245,
+      "lev_net_com": 1464517
+    },
+    "Treasury 10Y": {
+      "market": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+      "report_date": "2026-12-08",
+      "lev_long": 3206986,
+      "lev_short": 170063,
+      "lev_net": 3036923,
+      "asset_long": 748196,
+      "asset_short": 705924,
+      "lev_long_com": 3119180,
+      "lev_short_com": 894644,
+      "lev_net_com": 2224536
+    }
+  }
+}

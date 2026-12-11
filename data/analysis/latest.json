@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T10:23:08.482176+00:00",
+  "generated_at": "2026-12-11T23:44:06.608180+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
