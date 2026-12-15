@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T02:10:19.066294+00:00",
+  "generated_at": "2026-12-15T12:43:47.637331+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -338,43 +338,25 @@
     {
       "ticker": "JMAG",
       "name": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
-      "previous_date": "2026-10-31",
-      "current_date": "2026-12-12",
-      "previous_holdings": 12,
+      "previous_date": "2026-12-12",
+      "current_date": "2026-12-14",
+      "previous_holdings": 7,
       "current_holdings": 7,
-      "previous_weight_sum_pct": 100.01,
+      "previous_weight_sum_pct": 29.23,
       "current_weight_sum_pct": 29.23,
-      "previous_partial": false,
+      "previous_partial": true,
       "current_partial": true,
-      "price_coverage_pct": 99.8,
-      "price_symbol_coverage_pct": 91.7,
+      "price_coverage_pct": 48.8,
+      "price_symbol_coverage_pct": 42.9,
       "price_symbols_missing": [
+        "JREE",
+        "JREA",
+        "JLOC",
         "CASH_EUR"
       ],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -2.732,
-      "changes": [
-        {
-          "ticker": "JREA",
-          "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
-          "previous_weight": 1.6,
-          "current_weight": 5.93,
-          "raw_delta_pp": 4.33,
-          "expected_weight_no_trade": 1.5113,
-          "active_delta_pp": 4.4187,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "JMBE",
-          "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
-          "previous_weight": 0.97,
-          "current_weight": 0.51,
-          "raw_delta_pp": -0.46,
-          "expected_weight_no_trade": 0.9832,
-          "active_delta_pp": -0.4732,
-          "classification": "adjusted"
-        }
-      ]
+      "drift_adjustment_available": false,
+      "estimated_portfolio_return_pct": null,
+      "changes": []
     },
     {
       "ticker": "JMAM",
@@ -435,7 +417,7 @@
         "CASH_EUR"
       ],
       "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -0.277,
+      "estimated_portfolio_return_pct": -0.301,
       "changes": [
         {
           "ticker": "JMBE",
@@ -443,8 +425,8 @@
           "previous_weight": 2.48,
           "current_weight": 1.24,
           "raw_delta_pp": -1.24,
-          "expected_weight_no_trade": 2.4519,
-          "active_delta_pp": -1.2119,
+          "expected_weight_no_trade": 2.4498,
+          "active_delta_pp": -1.2098,
           "classification": "adjusted"
         }
       ]
