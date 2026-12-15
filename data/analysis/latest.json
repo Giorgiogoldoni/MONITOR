@@ -1,16 +1,12 @@
 {
-  "generated_at": "2026-12-12T08:14:50.670826+00:00",
+  "generated_at": "2026-12-15T02:10:19.066294+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
-  "funds_analyzed": 13,
+  "funds_analyzed": 14,
   "funds_skipped": [
     {
       "ticker": "ACTEQ",
-      "reason": "less than two dated snapshots"
-    },
-    {
-      "ticker": "JMAG",
       "reason": "less than two dated snapshots"
     }
   ],
@@ -340,6 +336,47 @@
       "changes": []
     },
     {
+      "ticker": "JMAG",
+      "name": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
+      "previous_date": "2026-10-31",
+      "current_date": "2026-12-12",
+      "previous_holdings": 12,
+      "current_holdings": 7,
+      "previous_weight_sum_pct": 100.01,
+      "current_weight_sum_pct": 29.23,
+      "previous_partial": false,
+      "current_partial": true,
+      "price_coverage_pct": 99.8,
+      "price_symbol_coverage_pct": 91.7,
+      "price_symbols_missing": [
+        "CASH_EUR"
+      ],
+      "drift_adjustment_available": true,
+      "estimated_portfolio_return_pct": -2.732,
+      "changes": [
+        {
+          "ticker": "JREA",
+          "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
+          "previous_weight": 1.6,
+          "current_weight": 5.93,
+          "raw_delta_pp": 4.33,
+          "expected_weight_no_trade": 1.5113,
+          "active_delta_pp": 4.4187,
+          "classification": "adjusted"
+        },
+        {
+          "ticker": "JMBE",
+          "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+          "previous_weight": 0.97,
+          "current_weight": 0.51,
+          "raw_delta_pp": -0.46,
+          "expected_weight_no_trade": 0.9832,
+          "active_delta_pp": -0.4732,
+          "classification": "adjusted"
+        }
+      ]
+    },
+    {
       "ticker": "JMAM",
       "name": "JPMorgan Strategic Allocation Moderate Active — 60/40 equity/bonds",
       "previous_date": "2026-08-31",
@@ -383,22 +420,34 @@
     {
       "ticker": "JMAC",
       "name": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash",
-      "previous_date": "2026-08-31",
-      "current_date": "2026-10-31",
+      "previous_date": "2026-10-31",
+      "current_date": "2026-12-13",
       "previous_holdings": 15,
-      "current_holdings": 15,
-      "previous_weight_sum_pct": 100.02,
-      "current_weight_sum_pct": 100.03,
+      "current_holdings": 8,
+      "previous_weight_sum_pct": 100.03,
+      "current_weight_sum_pct": 17.36,
       "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 99.6,
-      "price_symbol_coverage_pct": 93.3,
+      "current_partial": true,
+      "price_coverage_pct": 95.7,
+      "price_symbol_coverage_pct": 86.7,
       "price_symbols_missing": [
+        "JEAA",
         "CASH_EUR"
       ],
       "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -0.51,
-      "changes": []
+      "estimated_portfolio_return_pct": -0.277,
+      "changes": [
+        {
+          "ticker": "JMBE",
+          "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+          "previous_weight": 2.48,
+          "current_weight": 1.24,
+          "raw_delta_pp": -1.24,
+          "expected_weight_no_trade": 2.4519,
+          "active_delta_pp": -1.2119,
+          "classification": "adjusted"
+        }
+      ]
     }
   ]
 }
