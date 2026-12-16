@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-30",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAM/holdings/",
+  "partial": false,
+  "holdings": [
+    {
+      "ticker": "JAGE",
+      "name": "JPMorgan Global Aggregate Bond Active UCITS ETF",
+      "weight": 19.28,
+      "price_ticker": "JAGE.MI"
+    },
+    {
+      "ticker": "JGIE",
+      "name": "JPMorgan Global Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 19.03,
+      "price_ticker": "JGIE.DE"
+    },
+    {
+      "ticker": "JUIE",
+      "name": "JPMorgan US Research Enhanced Index Equity Active UCITS ETF",
+      "weight": 12.48,
+      "price_ticker": "JUIE.MI"
+    },
+    {
+      "ticker": "JEIG",
+      "name": "JPMorgan Global IG Corporate Bond Active UCITS ETF",
+      "weight": 7.8,
+      "price_ticker": "JEIG.DE"
+    },
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 6.35,
+      "price_ticker": "JAVA.L"
+    },
+    {
+      "ticker": "JGRO",
+      "name": "JPMorgan US Growth Equity Active UCITS ETF",
+      "weight": 5.92,
+      "price_ticker": "JGRO.L"
+    },
+    {
+      "ticker": "JREE",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active",
+      "weight": 5.38,
+      "price_ticker": "JREE.L"
+    },
+    {
+      "ticker": "JGEV",
+      "name": "JPMorgan Global Government Bond Active UCITS ETF",
+      "weight": 5.38,
+      "price_ticker": "JGEV.MI"
+    },
+    {
+      "ticker": "JPRY.IR",
+      "name": "JPM USD High Yield Bd Act ETF EUR HAcc",
+      "weight": 4.98,
+      "price_ticker": "JPRY.IR"
+    },
+    {
+      "ticker": "JREA",
+      "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
+      "weight": 4.46,
+      "price_ticker": "JREA.SW"
+    },
+    {
+      "ticker": "JEEM",
+      "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS E",
+      "weight": 3.24,
+      "price_ticker": "JEEM.DE"
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPM Japan Research Enhanced Index Equity Active UCITS ETF USD",
+      "weight": 2.93,
+      "price_ticker": "JREJ.SW"
+    },
+    {
+      "ticker": "JLOC",
+      "name": "JPMorgan Emerging Markets Local Currency Bond Active UCITS ETF",
+      "weight": 1.27,
+      "price_ticker": "JLOC.L"
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+      "weight": 1.25,
+      "price_ticker": "JMBE.DE"
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "EURO",
+      "weight": 0.27,
+      "price_ticker": null
+    }
+  ],
+  "holdings_count": 15,
+  "weight_sum_pct": 100.02,
+  "strategic_changes": [
+    {
+      "ticker": "JEEM",
+      "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS E",
+      "prev_weight": 7.29,
+      "curr_weight": 3.24,
+      "delta": -4.05,
+      "direction": "▼ RIDUZIONE"
+    },
+    {
+      "ticker": "JREA",
+      "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
+      "prev_weight": 1.05,
+      "curr_weight": 4.46,
+      "delta": 3.41,
+      "direction": "▲ AUMENTO"
+    }
+  ]
+}
