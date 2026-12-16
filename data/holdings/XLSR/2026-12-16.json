@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-16",
+  "source": "TickerInside CSV (secondary source; issuer holdings cross-check)",
+  "holdings": [
+    {
+      "ticker": "XLK",
+      "name": "XLK",
+      "weight": 24.9099
+    },
+    {
+      "ticker": "XLV",
+      "name": "XLV",
+      "weight": 19.1155
+    },
+    {
+      "ticker": "XLF",
+      "name": "XLF",
+      "weight": 14.4744
+    },
+    {
+      "ticker": "XLP",
+      "name": "XLP",
+      "weight": 8.02
+    },
+    {
+      "ticker": "XLE",
+      "name": "XLE",
+      "weight": 5.8773
+    },
+    {
+      "ticker": "AAPL",
+      "name": "AAPL",
+      "weight": 4.0821
+    },
+    {
+      "ticker": "XLY",
+      "name": "XLY",
+      "weight": 4.0154
+    },
+    {
+      "ticker": "XLC",
+      "name": "XLC",
+      "weight": 2.6412
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MSFT",
+      "weight": 2.5931
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVDA",
+      "weight": 2.5037
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "GOOGL",
+      "weight": 2.0135
+    },
+    {
+      "ticker": "GOOG",
+      "name": "GOOG",
+      "weight": 1.4932
+    },
+    {
+      "ticker": "META",
+      "name": "META",
+      "weight": 1.4566
+    },
+    {
+      "ticker": "XLI",
+      "name": "XLI",
+      "weight": 1.3909
+    },
+    {
+      "ticker": "AVGO",
+      "name": "AVGO",
+      "weight": 1.3447
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMZN",
+      "weight": 1.2728
+    },
+    {
+      "ticker": "WMT",
+      "name": "WMT",
+      "weight": 0.5628
+    },
+    {
+      "ticker": "MU",
+      "name": "MU",
+      "weight": 0.4377
+    },
+    {
+      "ticker": "COST",
+      "name": "COST",
+      "weight": 0.4084
+    },
+    {
+      "ticker": "KO",
+      "name": "KO",
+      "weight": 0.2932
+    },
+    {
+      "ticker": "PG",
+      "name": "PG",
+      "weight": 0.2485
+    },
+    {
+      "ticker": "PM",
+      "name": "PM",
+      "weight": 0.1757
+    },
+    {
+      "ticker": "TSLA",
+      "name": "TSLA",
+      "weight": 0.1578
+    },
+    {
+      "ticker": "XOM",
+      "name": "XOM",
+      "weight": 0.1506
+    },
+    {
+      "ticker": "NFLX",
+      "name": "NFLX",
+      "weight": 0.137
+    },
+    {
+      "ticker": "AMD",
+      "name": "AMD",
+      "weight": 0.0446
+    },
+    {
+      "ticker": "VZ",
+      "name": "VZ",
+      "weight": 0.0395
+    },
+    {
+      "ticker": "DIS",
+      "name": "DIS",
+      "weight": 0.0106
+    }
+  ],
+  "strategic_changes": []
+}
