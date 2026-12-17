@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:06:20.327475+00:00",
+  "generated_at": "2026-12-17T13:27:31.868428+00:00",
   "holdings_asof": "2026-08-31",
   "source": "TickerInside CSV (as-of 2026-08-31); source_layer=sec_nport",
   "method": "weekly; RS EMA26 normalization; EMA5 smoothing; momentum EMA26; predictor linear regression last 6 weekly points, 4-week horizon, 0.70 slope damping",
@@ -2132,7 +2132,7 @@
             },
             {
               "date": "2025-10-24",
-              "x": 105.942,
+              "x": 105.941,
               "y": 103.503
             },
             {
@@ -4053,13 +4053,13 @@
             {
               "date": "2026-12-16",
               "x": 105.706,
-              "y": 104.216
+              "y": 104.215
             }
           ],
           "predictor": {
             "date": "+4w",
             "x": 109.592,
-            "y": 108.049
+            "y": 108.047
           }
         }
       ]
