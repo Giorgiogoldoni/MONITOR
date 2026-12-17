@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:27:10.817986+00:00",
+  "generated_at": "2026-12-17T20:35:56.247735+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -338,12 +338,12 @@
     {
       "ticker": "JMAG",
       "name": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
-      "previous_date": "2026-12-14",
-      "current_date": "2026-12-15",
+      "previous_date": "2026-12-15",
+      "current_date": "2026-12-17",
       "previous_holdings": 7,
       "current_holdings": 7,
-      "previous_weight_sum_pct": 29.23,
-      "current_weight_sum_pct": 29.17,
+      "previous_weight_sum_pct": 29.17,
+      "current_weight_sum_pct": 29.02,
       "previous_partial": true,
       "current_partial": true,
       "price_coverage_pct": 99.3,
