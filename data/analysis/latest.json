@@ -1,340 +1,88 @@
 {
-  "generated_at": "2026-12-18T20:34:06.626375+00:00",
+  "generated_at": "2026-12-19T07:17:29.834540+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
-  "funds_analyzed": 14,
+  "funds_analyzed": 2,
   "funds_skipped": [
     {
-      "ticker": "ACTEQ",
-      "reason": "less than two dated snapshots"
-    }
-  ],
-  "funds": [
-    {
       "ticker": "AOA",
-      "name": "iShares Core Aggressive Allocation",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 7,
-      "current_holdings": 7,
-      "previous_weight_sum_pct": 100.14,
-      "current_weight_sum_pct": 100.14,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 100.0,
-      "price_symbol_coverage_pct": 100.0,
-      "price_symbols_missing": [],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -2.466,
-      "changes": [
-        {
-          "ticker": "IUSB",
-          "name": "iShares Core Universal USD Bond ETF",
-          "previous_weight": 15.5,
-          "current_weight": 15.5,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 16.0496,
-          "active_delta_pp": -0.5496,
-          "classification": "adjusted"
-        }
-      ]
+      "age_days": 26
     },
     {
       "ticker": "AOK",
-      "name": "iShares Core Conservative Allocation",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 7,
-      "current_holdings": 7,
-      "previous_weight_sum_pct": 99.91,
-      "current_weight_sum_pct": 99.91,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 100.0,
-      "price_symbol_coverage_pct": 100.0,
-      "price_symbols_missing": [],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -0.419,
-      "changes": [
-        {
-          "ticker": "IUSB",
-          "name": "iShares Core Universal USD Bond ETF",
-          "previous_weight": 57.15,
-          "current_weight": 57.15,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 57.9603,
-          "active_delta_pp": -0.8103,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "SPY",
-          "name": "iShares Core S&P 500 ETF",
-          "previous_weight": 18.48,
-          "current_weight": 18.48,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 18.0269,
-          "active_delta_pp": 0.4531,
-          "classification": "adjusted"
-        }
-      ]
+      "age_days": 26
     },
     {
       "ticker": "AOR",
-      "name": "iShares Core Balanced Allocation",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 7,
-      "current_holdings": 7,
-      "previous_weight_sum_pct": 100.21,
-      "current_weight_sum_pct": 100.21,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 100.0,
-      "price_symbol_coverage_pct": 100.0,
-      "price_symbols_missing": [],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -1.674,
-      "changes": [
-        {
-          "ticker": "IUSB",
-          "name": "iShares Core Universal USD Bond ETF",
-          "previous_weight": 31.69,
-          "current_weight": 31.69,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 32.5494,
-          "active_delta_pp": -0.8594,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "SPY",
-          "name": "iShares Core S&P 500 ETF",
-          "previous_weight": 35.86,
-          "current_weight": 35.86,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 35.427,
-          "active_delta_pp": 0.433,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "IDEV",
-          "name": "iShares Core MSCI International Developed Markets ETF",
-          "previous_weight": 17.18,
-          "current_weight": 17.18,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 16.7945,
-          "active_delta_pp": 0.3855,
-          "classification": "adjusted"
-        }
-      ]
+      "age_days": 26
     },
     {
       "ticker": "MAGR",
-      "name": "iShares Growth Portfolio UCITS",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 10,
-      "current_holdings": 10,
-      "previous_weight_sum_pct": 94.23,
-      "current_weight_sum_pct": 94.23,
-      "previous_partial": true,
-      "current_partial": true,
-      "price_coverage_pct": 79.4,
-      "price_symbol_coverage_pct": 90.0,
-      "price_symbols_missing": [
-        "SGAG"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "age_days": 26
     },
     {
       "ticker": "F701",
-      "name": "Amundi Multi-Asset Portfolio",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 10,
-      "current_holdings": 10,
-      "previous_weight_sum_pct": 95.36,
-      "current_weight_sum_pct": 95.36,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 85.5,
-      "price_symbol_coverage_pct": 80.0,
-      "price_symbols_missing": [
-        "R1JKEX",
-        "US13"
-      ],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -3.823,
-      "changes": [
-        {
-          "ticker": "ETFGOV",
-          "name": "Amundi Index Solutions - Amundi Prime Euro Government Bond UCITS ETF Dist",
-          "previous_weight": 8.86,
-          "current_weight": 8.86,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 9.2813,
-          "active_delta_pp": -0.4213,
-          "classification": "adjusted"
-        }
-      ]
+      "age_days": 26
     },
     {
       "ticker": "F703",
-      "name": "Amundi Multi-Asset Portfolio Aggressive",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 10,
-      "current_holdings": 10,
-      "previous_weight_sum_pct": 96.22,
-      "current_weight_sum_pct": 96.22,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 100.0,
-      "price_symbol_coverage_pct": 100.0,
-      "price_symbols_missing": [],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -4.414,
-      "changes": [
-        {
-          "ticker": "AEHY",
-          "name": "Amundi Core EUR High Yield Bond UCITS ETF Acc",
-          "previous_weight": 9.02,
-          "current_weight": 9.02,
-          "raw_delta_pp": 0.0,
-          "expected_weight_no_trade": 9.4029,
-          "active_delta_pp": -0.3829,
-          "classification": "adjusted"
-        }
-      ]
+      "age_days": 26
     },
     {
       "ticker": "RPAR",
-      "name": "RPAR Risk Parity",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 10,
-      "current_holdings": 10,
-      "previous_weight_sum_pct": 91.22,
-      "current_weight_sum_pct": 91.22,
-      "previous_partial": true,
-      "current_partial": true,
-      "price_coverage_pct": 16.4,
-      "price_symbol_coverage_pct": 20.0,
-      "price_symbols_missing": [
-        "10 YEAR TREASURY NOTE FUTURE DEC 26",
-        "ULTRA US TREASURY BOND FUTURE DEC 26",
-        "VANGUARD MSTAR TOTAL STK MKT",
-        "UNITED STATES TREASURY BILLS 0",
-        "VANGUARD FTSE EMERGING MARKETS",
-        "UNITED STATES TREASURY BONDS 1 38",
-        "UNITED STATES TREASURY BONDS 0 63",
-        "UNITED STATES TREASURY BONDS 0 75"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "age_days": 26
     },
     {
       "ticker": "GMOM",
-      "name": "Cambria Global Momentum",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 10,
-      "current_holdings": 10,
-      "previous_weight_sum_pct": 82.96,
-      "current_weight_sum_pct": 82.96,
-      "previous_partial": true,
-      "current_partial": true,
-      "price_coverage_pct": 63.7,
-      "price_symbol_coverage_pct": 60.0,
-      "price_symbols_missing": [
-        "CAMBRIA GLOBAL VALUE",
-        "ISHARES GLOBAL ENERGY",
-        "ISHARES GLOBAL TECH",
-        "GRIZZLE GROWTH"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "age_days": 26
     },
     {
       "ticker": "GAL",
-      "name": "SPDR SSgA Global Allocation",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-20",
-      "previous_holdings": 10,
-      "current_holdings": 14,
-      "previous_weight_sum_pct": 83.35,
-      "current_weight_sum_pct": 99.8,
-      "previous_partial": true,
-      "current_partial": false,
-      "price_coverage_pct": 42.2,
-      "price_symbol_coverage_pct": 20.0,
-      "price_symbols_missing": [
-        "PORTFOLIO DEVELOPED WORLD EXUS",
-        "PORTFOLIO EM",
-        "PORT AGGT BD",
-        "STATE STREETSPDRBBGENHRLYLDCMDSTRNOK1ETF",
-        "PORTFOLIO L T TRS",
-        "BLMBG 1 10 YRTIPSETF",
-        "PORT S P 600 SM CPETF",
-        "PORT L T CORP BD"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": [
-        {
-          "ticker": "SPY",
-          "name": "State Street SPDR S&P 500 ETF",
-          "previous_weight": 29.15,
-          "current_weight": 18.15,
-          "raw_delta_pp": -11.0,
-          "expected_weight_no_trade": null,
-          "active_delta_pp": null,
-          "classification": "raw_only"
-        }
-      ]
+      "age_days": 29
     },
     {
       "ticker": "DWAW",
-      "name": "AdvisorShares Dorsey Wright All Cap World",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 1,
-      "current_holdings": 1,
-      "previous_weight_sum_pct": 99.43,
-      "current_weight_sum_pct": 99.43,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 100.0,
-      "price_symbol_coverage_pct": 100.0,
-      "price_symbols_missing": [],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": 0.091,
-      "changes": []
+      "age_days": 26
     },
     {
       "ticker": "DWUS",
-      "name": "AdvisorShares Dorsey Wright US",
-      "previous_date": "2026-11-16",
+      "reason": "stale holdings: 26 days old (limit 15)",
       "current_date": "2026-11-23",
-      "previous_holdings": 3,
-      "current_holdings": 3,
-      "previous_weight_sum_pct": 99.68,
-      "current_weight_sum_pct": 99.68,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 74.7,
-      "price_symbol_coverage_pct": 66.7,
-      "price_symbols_missing": [
-        "ISHARES MSCI USA QUALITY FACTOR"
-      ],
-      "drift_adjustment_available": false,
-      "estimated_portfolio_return_pct": null,
-      "changes": []
+      "age_days": 26
     },
+    {
+      "ticker": "ACTEQ",
+      "reason": "less than two dated snapshots"
+    },
+    {
+      "ticker": "JMAM",
+      "reason": "stale holdings: 19 days old (limit 15)",
+      "current_date": "2026-11-30",
+      "age_days": 19
+    }
+  ],
+  "funds": [
     {
       "ticker": "JMAG",
       "name": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
@@ -353,88 +101,9 @@
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
-      "changes": []
-    },
-    {
-      "ticker": "JMAM",
-      "name": "JPMorgan Strategic Allocation Moderate Active — 60/40 equity/bonds",
-      "previous_date": "2026-10-31",
-      "current_date": "2026-11-30",
-      "previous_holdings": 14,
-      "current_holdings": 15,
-      "previous_weight_sum_pct": 100.01,
-      "current_weight_sum_pct": 100.02,
-      "previous_partial": false,
-      "current_partial": false,
-      "price_coverage_pct": 99.8,
-      "price_symbol_coverage_pct": 92.9,
-      "price_symbols_missing": [
-        "CASH_EUR"
-      ],
-      "drift_adjustment_available": true,
-      "estimated_portfolio_return_pct": -0.474,
-      "changes": [
-        {
-          "ticker": "JEEM",
-          "name": "JPMorgan Global Emerging Markets Research Enhanced Index Equity Active UCITS E",
-          "previous_weight": 7.29,
-          "current_weight": 3.24,
-          "raw_delta_pp": -4.05,
-          "expected_weight_no_trade": 7.3166,
-          "active_delta_pp": -4.0766,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "JREA",
-          "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
-          "previous_weight": 1.05,
-          "current_weight": 4.46,
-          "raw_delta_pp": 3.41,
-          "expected_weight_no_trade": 1.0164,
-          "active_delta_pp": 3.4436,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "JLOC",
-          "name": "JPMorgan Emerging Markets Local Currency Bond Active UCITS ETF",
-          "previous_weight": 0.0,
-          "current_weight": 1.27,
-          "raw_delta_pp": 1.27,
-          "expected_weight_no_trade": 0.0,
-          "active_delta_pp": 1.27,
-          "classification": "new_position"
-        },
-        {
-          "ticker": "JMBE",
-          "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
-          "previous_weight": 2.44,
-          "current_weight": 1.25,
-          "raw_delta_pp": -1.19,
-          "expected_weight_no_trade": 2.4184,
-          "active_delta_pp": -1.1684,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "JEIG",
-          "name": "JPMorgan Global IG Corporate Bond Active UCITS ETF",
-          "previous_weight": 7.33,
-          "current_weight": 7.8,
-          "raw_delta_pp": 0.47,
-          "expected_weight_no_trade": 7.3369,
-          "active_delta_pp": 0.4631,
-          "classification": "adjusted"
-        },
-        {
-          "ticker": "JGEV",
-          "name": "JPMorgan Global Government Bond Active UCITS ETF",
-          "previous_weight": 4.95,
-          "current_weight": 5.38,
-          "raw_delta_pp": 0.43,
-          "expected_weight_no_trade": 4.9741,
-          "active_delta_pp": 0.4059,
-          "classification": "adjusted"
-        }
-      ]
+      "changes": [],
+      "holdings_age_days": 2,
+      "freshness_status": "fresh"
     },
     {
       "ticker": "JMAC",
@@ -454,7 +123,9 @@
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
-      "changes": []
+      "changes": [],
+      "holdings_age_days": 2,
+      "freshness_status": "fresh"
     }
   ]
 }

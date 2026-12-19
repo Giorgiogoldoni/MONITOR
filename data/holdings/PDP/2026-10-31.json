@@ -1,0 +1,532 @@
+{
+  "date": "2026-10-31",
+  "source": "TickerInside CSV (as-of 2026-10-31); source_layer=sec_nport",
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "name": "AAPL",
+      "weight": 3.2645
+    },
+    {
+      "ticker": "TRGP",
+      "name": "TRGP",
+      "weight": 3.0349
+    },
+    {
+      "ticker": "APH",
+      "name": "APH",
+      "weight": 2.9981
+    },
+    {
+      "ticker": "LITE",
+      "name": "LITE",
+      "weight": 2.4419
+    },
+    {
+      "ticker": "GWW",
+      "name": "GWW",
+      "weight": 2.3073
+    },
+    {
+      "ticker": "MU",
+      "name": "MU",
+      "weight": 2.1032
+    },
+    {
+      "ticker": "SNDK",
+      "name": "SNDK",
+      "weight": 1.9616
+    },
+    {
+      "ticker": "GH",
+      "name": "GH",
+      "weight": 1.8744
+    },
+    {
+      "ticker": "THC",
+      "name": "THC",
+      "weight": 1.732
+    },
+    {
+      "ticker": "NTRA",
+      "name": "NTRA",
+      "weight": 1.686
+    },
+    {
+      "ticker": "TT",
+      "name": "TT",
+      "weight": 1.6415
+    },
+    {
+      "ticker": "URI",
+      "name": "URI",
+      "weight": 1.6133
+    },
+    {
+      "ticker": "ANET",
+      "name": "ANET",
+      "weight": 1.5059
+    },
+    {
+      "ticker": "HOOD",
+      "name": "HOOD",
+      "weight": 1.4951
+    },
+    {
+      "ticker": "RVMD",
+      "name": "RVMD",
+      "weight": 1.375
+    },
+    {
+      "ticker": "USFD",
+      "name": "USFD",
+      "weight": 1.2387
+    },
+    {
+      "ticker": "CAH",
+      "name": "CAH",
+      "weight": 1.2056
+    },
+    {
+      "ticker": "INSM",
+      "name": "INSM",
+      "weight": 1.1865
+    },
+    {
+      "ticker": "NET",
+      "name": "NET",
+      "weight": 1.1646
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "GOOGL",
+      "weight": 1.1646
+    },
+    {
+      "ticker": "OKTA",
+      "name": "OKTA",
+      "weight": 1.1485
+    },
+    {
+      "ticker": "MOG.A",
+      "name": "MOG.A",
+      "weight": 1.1278
+    },
+    {
+      "ticker": "LRCX",
+      "name": "LRCX",
+      "weight": 1.1203
+    },
+    {
+      "ticker": "DELL",
+      "name": "DELL",
+      "weight": 1.1157
+    },
+    {
+      "ticker": "AHR",
+      "name": "AHR",
+      "weight": 1.1057
+    },
+    {
+      "ticker": "DINO",
+      "name": "DINO",
+      "weight": 1.0899
+    },
+    {
+      "ticker": "FIVE",
+      "name": "FIVE",
+      "weight": 1.0803
+    },
+    {
+      "ticker": "CLH",
+      "name": "CLH",
+      "weight": 1.0795
+    },
+    {
+      "ticker": "ROIV",
+      "name": "ROIV",
+      "weight": 1.0501
+    },
+    {
+      "ticker": "GE",
+      "name": "GE",
+      "weight": 1.0501
+    },
+    {
+      "ticker": "AIT",
+      "name": "AIT",
+      "weight": 1.0403
+    },
+    {
+      "ticker": "VLO",
+      "name": "VLO",
+      "weight": 1.0381
+    },
+    {
+      "ticker": "MPC",
+      "name": "MPC",
+      "weight": 1.0312
+    },
+    {
+      "ticker": "PH",
+      "name": "PH",
+      "weight": 1.027
+    },
+    {
+      "ticker": "IBKR",
+      "name": "IBKR",
+      "weight": 1.0231
+    },
+    {
+      "ticker": "CRWD",
+      "name": "CRWD",
+      "weight": 1.0179
+    },
+    {
+      "ticker": "RBRK",
+      "name": "RBRK",
+      "weight": 0.9654
+    },
+    {
+      "ticker": "MRVL",
+      "name": "MRVL",
+      "weight": 0.9327
+    },
+    {
+      "ticker": "AME",
+      "name": "AME",
+      "weight": 0.9108
+    },
+    {
+      "ticker": "ILMN",
+      "name": "ILMN",
+      "weight": 0.8995
+    },
+    {
+      "ticker": "PRI",
+      "name": "PRI",
+      "weight": 0.8995
+    },
+    {
+      "ticker": "PANW",
+      "name": "PANW",
+      "weight": 0.8883
+    },
+    {
+      "ticker": "NEM",
+      "name": "NEM",
+      "weight": 0.8873
+    },
+    {
+      "ticker": "EXEL",
+      "name": "EXEL",
+      "weight": 0.8758
+    },
+    {
+      "ticker": "SNOW",
+      "name": "SNOW",
+      "weight": 0.8724
+    },
+    {
+      "ticker": "CRL",
+      "name": "CRL",
+      "weight": 0.8647
+    },
+    {
+      "ticker": "WELL",
+      "name": "WELL",
+      "weight": 0.863
+    },
+    {
+      "ticker": "RS",
+      "name": "RS",
+      "weight": 0.8415
+    },
+    {
+      "ticker": "MAR",
+      "name": "MAR",
+      "weight": 0.8374
+    },
+    {
+      "ticker": "AJG",
+      "name": "AJG",
+      "weight": 0.8336
+    },
+    {
+      "ticker": "CNC",
+      "name": "CNC",
+      "weight": 0.8171
+    },
+    {
+      "ticker": "HL",
+      "name": "HL",
+      "weight": 0.8141
+    },
+    {
+      "ticker": "GRMN",
+      "name": "GRMN",
+      "weight": 0.8139
+    },
+    {
+      "ticker": "DASH",
+      "name": "DASH",
+      "weight": 0.8055
+    },
+    {
+      "ticker": "HLT",
+      "name": "HLT",
+      "weight": 0.7999
+    },
+    {
+      "ticker": "HUM",
+      "name": "HUM",
+      "weight": 0.7982
+    },
+    {
+      "ticker": "WAB",
+      "name": "WAB",
+      "weight": 0.785
+    },
+    {
+      "ticker": "CBOE",
+      "name": "CBOE",
+      "weight": 0.7776
+    },
+    {
+      "ticker": "PSX",
+      "name": "PSX",
+      "weight": 0.7557
+    },
+    {
+      "ticker": "HALO",
+      "name": "HALO",
+      "weight": 0.7538
+    },
+    {
+      "ticker": "BNY",
+      "name": "BNY",
+      "weight": 0.735
+    },
+    {
+      "ticker": "BPOP",
+      "name": "BPOP",
+      "weight": 0.7344
+    },
+    {
+      "ticker": "ELAN",
+      "name": "ELAN",
+      "weight": 0.7253
+    },
+    {
+      "ticker": "OVV",
+      "name": "OVV",
+      "weight": 0.7214
+    },
+    {
+      "ticker": "TWLO",
+      "name": "TWLO",
+      "weight": 0.7187
+    },
+    {
+      "ticker": "AMG",
+      "name": "AMG",
+      "weight": 0.7099
+    },
+    {
+      "ticker": "ETN",
+      "name": "ETN",
+      "weight": 0.7031
+    },
+    {
+      "ticker": "NTAP",
+      "name": "NTAP",
+      "weight": 0.6948
+    },
+    {
+      "ticker": "GM",
+      "name": "GM",
+      "weight": 0.6912
+    },
+    {
+      "ticker": "EXPE",
+      "name": "EXPE",
+      "weight": 0.6886
+    },
+    {
+      "ticker": "RVTY",
+      "name": "RVTY",
+      "weight": 0.6885
+    },
+    {
+      "ticker": "OXY",
+      "name": "OXY",
+      "weight": 0.6778
+    },
+    {
+      "ticker": "JCI",
+      "name": "JCI",
+      "weight": 0.6708
+    },
+    {
+      "ticker": "CACI",
+      "name": "CACI",
+      "weight": 0.6624
+    },
+    {
+      "ticker": "JLL",
+      "name": "JLL",
+      "weight": 0.6605
+    },
+    {
+      "ticker": "SPG",
+      "name": "SPG",
+      "weight": 0.6559
+    },
+    {
+      "ticker": "WDAY",
+      "name": "WDAY",
+      "weight": 0.6512
+    },
+    {
+      "ticker": "DT",
+      "name": "DT",
+      "weight": 0.6507
+    },
+    {
+      "ticker": "EWBC",
+      "name": "EWBC",
+      "weight": 0.65
+    },
+    {
+      "ticker": "MRK",
+      "name": "MRK",
+      "weight": 0.6476
+    },
+    {
+      "ticker": "CSCO",
+      "name": "CSCO",
+      "weight": 0.6458
+    },
+    {
+      "ticker": "RTX",
+      "name": "RTX",
+      "weight": 0.6393
+    },
+    {
+      "ticker": "FTNT",
+      "name": "FTNT",
+      "weight": 0.6383
+    },
+    {
+      "ticker": "WCC",
+      "name": "WCC",
+      "weight": 0.6383
+    },
+    {
+      "ticker": "SNX",
+      "name": "SNX",
+      "weight": 0.6372
+    },
+    {
+      "ticker": "STT",
+      "name": "STT",
+      "weight": 0.6322
+    },
+    {
+      "ticker": "JAZZ",
+      "name": "JAZZ",
+      "weight": 0.6233
+    },
+    {
+      "ticker": "CHYM",
+      "name": "CHYM",
+      "weight": 0.6071
+    },
+    {
+      "ticker": "TEM",
+      "name": "TEM",
+      "weight": 0.6057
+    },
+    {
+      "ticker": "SWKS",
+      "name": "SWKS",
+      "weight": 0.6056
+    },
+    {
+      "ticker": "IVZ",
+      "name": "IVZ",
+      "weight": 0.605
+    },
+    {
+      "ticker": "INCY",
+      "name": "INCY",
+      "weight": 0.6001
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVDA",
+      "weight": 0.5777
+    },
+    {
+      "ticker": "DXCM",
+      "name": "DXCM",
+      "weight": 0.5677
+    },
+    {
+      "ticker": "FCX",
+      "name": "FCX",
+      "weight": 0.5612
+    },
+    {
+      "ticker": "MS",
+      "name": "MS",
+      "weight": 0.56
+    },
+    {
+      "ticker": "SF",
+      "name": "SF",
+      "weight": 0.5508
+    },
+    {
+      "ticker": "HPQ",
+      "name": "HPQ",
+      "weight": 0.5486
+    },
+    {
+      "ticker": "FFIV",
+      "name": "FFIV",
+      "weight": 0.5479
+    },
+    {
+      "ticker": "SMCI",
+      "name": "SMCI",
+      "weight": 0.5346
+    }
+  ],
+  "strategic_changes": [
+    {
+      "ticker": "LITE",
+      "name": "LITE",
+      "prev_weight": 0.0,
+      "curr_weight": 2.4419,
+      "delta": 2.4419,
+      "direction": "▲ AUMENTO"
+    },
+    {
+      "ticker": "THC",
+      "name": "THC",
+      "prev_weight": 0.0,
+      "curr_weight": 1.732,
+      "delta": 1.732,
+      "direction": "▲ AUMENTO"
+    },
+    {
+      "ticker": "NTRA",
+      "name": "NTRA",
+      "prev_weight": 0.0,
+      "curr_weight": 1.686,
+      "delta": 1.686,
+      "direction": "▲ AUMENTO"
+    }
+  ]
+}
