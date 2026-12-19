@@ -148,7 +148,7 @@ def fetch_invesco(ticker):
     except Exception as e:print(f"{ticker} Invesco CSV unavailable: {e}")
     return None
 
-IWMO_CSV = "https://www.ishares.com/uk/professionals/en/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf/latest-holdings.csv"
+IWMO_CSV = "https://www.blackrock.com/lu/individual/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf/latest-holdings.csv"
 
 def fetch_iwmo():
     """Scarica il CSV holdings ufficiale iShares/BlackRock di IWMO."""
@@ -161,21 +161,24 @@ def fetch_iwmo():
         header_idx = None
         for i, row in enumerate(rows):
             joined = ",".join(row).strip()
-            m = re.search(r"(?:Fund\s+)?Holdings\s+as\s+of\s*[, :]?\s*([A-Za-z]{3}\s+\d{1,2},\s+\d{4})", joined, re.I)
+            m = re.search(r"(?:Fund\s+)?Holdings\s+as\s+of\s*[, :]?\s*([A-Za-z]{3}\s+\d{1,2},\s+\d{4}|\d{1,2}[- ]?[A-Za-z]{3}[- ]?\d{2,4})", joined, re.I)
             if m:
-                try:
-                    asof = datetime.datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
-                except ValueError:
-                    pass
+                token = re.sub(r"[- ]+", "-", m.group(1).strip())
+                for fmt in ("%b %d, %Y", "%d-%b-%y", "%d-%b-%Y", "%d-%b-%y"):
+                    try:
+                        asof = datetime.datetime.strptime(token, fmt).date().isoformat()
+                        break
+                    except ValueError:
+                        continue
             cells = [c.strip().lower() for c in row]
-            if any(c in ("ticker", "symbol") for c in cells) and any("weight" in c for c in cells):
+            if any(c in ("ticker", "symbol", "issuer ticker") for c in cells) and any("weight" in c for c in cells):
                 header_idx = i
                 break
         if header_idx is None:
-            print("IWMO: official CSV header not recognised")
+            print("IWMO: official BlackRock CSV header not recognised")
             return None
         header = [c.strip().lower() for c in rows[header_idx]]
-        ti = next(i for i,c in enumerate(header) if c in ("ticker", "symbol"))
+        ti = next(i for i,c in enumerate(header) if c in ("ticker", "symbol", "issuer ticker"))
         ni = next((i for i,c in enumerate(header) if c in ("name", "security name", "description")), None)
         wi = next(i for i,c in enumerate(header) if "weight" in c)
         si = next((i for i,c in enumerate(header) if c == "sector"), None)
@@ -203,8 +206,11 @@ def fetch_iwmo():
             print("IWMO: holdings date not found in official CSV; refusing undated snapshot")
             return None
         weight_sum = sum(x["weight"] for x in holdings)
+        if not 90.0 <= weight_sum <= 110.0:
+            print(f"IWMO: official BlackRock weight sum {weight_sum:.2f}% outside 90-110%; refusing snapshot")
+            return None
         print(f"IWMO: {len(holdings)} official BlackRock holdings; as-of {asof}; weight sum {weight_sum:.2f}%")
-        return {"date": asof, "source": "issuer/BlackRock-iShares official latest-holdings.csv", "source_url": IWMO_CSV, "holdings": holdings, "holdings_count": len(holdings), "weight_sum_pct": round(weight_sum, 4)}
+        return {"date": asof, "source": "issuer/BlackRock official latest-holdings.csv", "source_url": IWMO_CSV, "holdings": holdings, "holdings_count": len(holdings), "weight_sum_pct": round(weight_sum, 4)}
     except Exception as e:
         print(f"IWMO official CSV unavailable: {e}")
         return None
