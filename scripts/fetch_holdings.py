@@ -148,12 +148,12 @@ def fetch_invesco(ticker):
     except Exception as e:print(f"{ticker} Invesco CSV unavailable: {e}")
     return None
 
-IWMO_CSV = "https://www.blackrock.com/lu/individual/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf/latest-holdings.csv"
+IWMO_CSV = "https://www.blackrock.com/uk/professionals/en/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf/latest-holdings.csv"
 
 def fetch_iwmo():
     """Scarica il CSV holdings ufficiale iShares/BlackRock di IWMO."""
     try:
-        r = SESSION.get(IWMO_CSV, timeout=60, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", "Referer": "https://www.ishares.com/uk/professionals/en/products/270051/IWMO", "Accept": "text/csv,application/octet-stream,*/*"})
+        r = SESSION.get(IWMO_CSV, timeout=60, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", "Referer": "https://www.blackrock.com/uk/professionals/en/products/270051/ishares-edge-msci-world-momentum-factor-ucits-etf", "Accept": "text/csv,application/octet-stream,*/*"})
         r.raise_for_status()
         raw = r.text.lstrip("\ufeff")
         rows = list(csv.reader(io.StringIO(raw)))
