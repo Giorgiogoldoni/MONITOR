@@ -190,10 +190,24 @@ def main():
     for ticker, name in universe.items():
         prev, cur = load_snapshots(ticker)
         if not prev or not cur:
-            skipped.append({"ticker": ticker, "reason": "less than two dated snapshots"})
+            skipped.append({'ticker': ticker, 'reason': 'less than two dated snapshots'})
+            continue
+        # Use the holdings as-of date, not the workflow or file update date.
+        try:
+            current_as_of = datetime.date.fromisoformat(cur.get('date') or '')
+            age_days = (datetime.datetime.now(datetime.timezone.utc).date() - current_as_of).days
+        except (TypeError, ValueError):
+            skipped.append({'ticker': ticker, 'reason': 'missing or invalid holdings as-of date'})
+            continue
+        if age_days > 15:
+            skipped.append({'ticker': ticker, 'reason': f'stale holdings: {age_days} days old (limit 15)', 'current_date': cur.get('date'), 'age_days': age_days})
+            print(f'{ticker}: NO FRESH DATA — holdings {age_days} days old; excluded')
             continue
         try:
-            results.append(analyze(ticker, name, prev, cur))
+            item = analyze(ticker, name, prev, cur)
+            item['holdings_age_days'] = age_days
+            item['freshness_status'] = 'fresh' if age_days <= 3 else ('check' if age_days <= 7 else 'stale')
+            results.append(item)
         except Exception as exc:
             skipped.append({"ticker": ticker, "reason": str(exc)})
     payload = {"generated_at": TODAY, "method": "holdings weight change less estimated market-price drift",
