@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-19",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAG/holdings/",
+  "partial": true,
+  "holdings": [
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 9.81,
+      "price_ticker": "JAVA.L"
+    },
+    {
+      "ticker": "JREE",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active",
+      "weight": 8.14,
+      "price_ticker": "JREE.L"
+    },
+    {
+      "ticker": "JREA",
+      "name": "JPMorgan AC Asia Pacific ex Japan Research Enhanced Index Equity Active UCITS",
+      "weight": 5.88,
+      "price_ticker": "JREA.L"
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPM Japan Research Enhanced Index Equity Active UCITS ETF USD",
+      "weight": 3.92,
+      "price_ticker": "JREJ.L"
+    },
+    {
+      "ticker": "JLOC",
+      "name": "JPMorgan Emerging Markets Local Currency Bond Active UCITS ETF",
+      "weight": 0.51,
+      "price_ticker": "JLOC.L"
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+      "weight": 0.5,
+      "price_ticker": "JMBE.DE"
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "Cash and Cash Equivalent",
+      "weight": 0.21,
+      "price_ticker": null
+    }
+  ],
+  "holdings_count": 7,
+  "weight_sum_pct": 28.97,
+  "strategic_changes": []
+}

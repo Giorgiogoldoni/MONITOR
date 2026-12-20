@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:26:20.136512+00:00",
+  "generated_at": "2026-12-20T11:56:06.208229+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -7,69 +7,69 @@
   "funds_skipped": [
     {
       "ticker": "AOA",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "AOK",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "AOR",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "MAGR",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "F701",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "F703",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "RPAR",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "GMOM",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "GAL",
-      "reason": "stale holdings: 29 days old (limit 15)",
+      "reason": "stale holdings: 30 days old (limit 15)",
       "current_date": "2026-11-20",
-      "age_days": 29
+      "age_days": 30
     },
     {
       "ticker": "DWAW",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "DWUS",
-      "reason": "stale holdings: 26 days old (limit 15)",
+      "reason": "stale holdings: 27 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 26
+      "age_days": 27
     },
     {
       "ticker": "ACTEQ",
@@ -77,48 +77,61 @@
     },
     {
       "ticker": "JMAM",
-      "reason": "stale holdings: 19 days old (limit 15)",
+      "reason": "stale holdings: 20 days old (limit 15)",
       "current_date": "2026-11-30",
-      "age_days": 19
+      "age_days": 20
     }
   ],
   "funds": [
     {
       "ticker": "JMAG",
       "name": "JPMorgan Strategic Allocation Growth Active — 80/20 equity/bonds",
-      "previous_date": "2026-12-15",
-      "current_date": "2026-12-17",
+      "previous_date": "2026-12-17",
+      "current_date": "2026-12-19",
       "previous_holdings": 7,
       "current_holdings": 7,
-      "previous_weight_sum_pct": 29.17,
-      "current_weight_sum_pct": 29.02,
+      "previous_weight_sum_pct": 29.02,
+      "current_weight_sum_pct": 28.97,
       "previous_partial": true,
       "current_partial": true,
-      "price_coverage_pct": 99.3,
-      "price_symbol_coverage_pct": 85.7,
+      "price_coverage_pct": 0.0,
+      "price_symbol_coverage_pct": 0.0,
       "price_symbols_missing": [
+        "JAVA",
+        "JREE",
+        "JREA",
+        "JREJ",
+        "JLOC",
+        "JMBE",
         "CASH_EUR"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": [],
-      "holdings_age_days": 2,
+      "holdings_age_days": 1,
       "freshness_status": "fresh"
     },
     {
       "ticker": "JMAC",
       "name": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash",
-      "previous_date": "2026-12-15",
-      "current_date": "2026-12-17",
+      "previous_date": "2026-12-17",
+      "current_date": "2026-12-18",
       "previous_holdings": 8,
       "current_holdings": 8,
-      "previous_weight_sum_pct": 17.35,
-      "current_weight_sum_pct": 17.33,
+      "previous_weight_sum_pct": 17.33,
+      "current_weight_sum_pct": 17.35,
       "previous_partial": true,
       "current_partial": true,
-      "price_coverage_pct": 96.5,
-      "price_symbol_coverage_pct": 87.5,
+      "price_coverage_pct": 0.0,
+      "price_symbol_coverage_pct": 0.0,
       "price_symbols_missing": [
+        "JER5",
+        "JEST",
+        "JAVA",
+        "JREJ",
+        "JLOC",
+        "JMBE",
+        "JREE",
         "CASH_EUR"
       ],
       "drift_adjustment_available": false,
