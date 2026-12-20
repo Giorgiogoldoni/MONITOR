@@ -1,8 +1,8 @@
 # MONITOR — heartbeat
 
-- Ultimo controllo UTC: 2026-12-20T18:10:06.285094+00:00
+- Ultimo controllo UTC: 2026-12-20T21:45:03.315985+00:00
 - Stato: **STOPPED_OR_IDLE**
-- Nessun run di lavoro negli ultimi 374 minuti.
+- Nessun run di lavoro negli ultimi 589 minuti.
 - Ultimo run: [RAPTOR ETF Monitor — Weekly Fetch #153](https://github.com/Giorgiogoldoni/MONITOR/actions/runs/50621846017)
 
 > Questo controllo verifica le GitHub Actions, non garantisce un agente AI di ricerca continuo.
