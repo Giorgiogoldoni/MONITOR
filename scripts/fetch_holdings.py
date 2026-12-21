@@ -406,6 +406,8 @@ def fetch_jpm_strategic(ticker):
 
 
 def fetch_rotation_auto(ticker):
+    if ticker == "MAGR":
+        return fetch_magr_official()
     if ticker == "IWMO":
         return fetch_iwmo()
 
@@ -424,6 +426,72 @@ def fetch_rotation_auto(ticker):
     except Exception as e:print(f"{ticker} issuer feed error: {e}")
     return None
 
+
+
+# ── MAGR — iShares / BlackRock official holdings CSV ─────────────────────────
+MAGR_HOLDINGS_PAGE = "https://www.blackrock.com/uk/individual/en/products/313190/ishares-growth-portfolio-ucits-etf-magr"
+MAGR_HOLDINGS_CSV = "https://www.blackrock.com/uk/individual/en/products/313190/ishares-growth-portfolio-ucits-etf-magr/latest-holdings.csv"
+
+def fetch_magr_official():
+    """Fetch dated full holdings directly from BlackRock; reject incomplete/undated files."""
+    try:
+        r = SESSION.get(MAGR_HOLDINGS_CSV, timeout=60, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Referer": MAGR_HOLDINGS_PAGE,
+            "Accept": "text/csv,application/octet-stream,*/*",
+        })
+        r.raise_for_status()
+        rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig", errors="replace"))))
+        asof = None
+        header_idx = None
+        for i, row in enumerate(rows):
+            joined = " ".join(row)
+            m = re.search(r"(?:Fund\\s+)?Holdings\\s+as\\s+of\\s*[, :]?\\s*([A-Za-z]{3}\\s+\\d{1,2},\\s+\\d{4}|\\d{1,2}/\\d{1,2}/\\d{4}|\\d{1,2}[- ]?[A-Za-z]{3}[- ]?\\d{2,4})", joined, re.I)
+            if m:
+                token = m.group(1).strip()
+                for fmt in ("%b %d, %Y", "%B %d, %Y", "%d/%m/%Y", "%d-%b-%Y", "%d-%b-%y", "%d %b %Y"):
+                    try:
+                        asof = datetime.datetime.strptime(token, fmt).date().isoformat()
+                        break
+                    except ValueError:
+                        continue
+            low = [c.strip().lower() for c in row]
+            if any(c in ("ticker", "symbol", "issuer ticker") for c in low) and any("weight" in c for c in low):
+                header_idx = i
+                break
+        if header_idx is None or not asof:
+            print("MAGR: official BlackRock CSV missing recognised header/date; refusing snapshot")
+            return None
+        header = [c.strip().lower() for c in rows[header_idx]]
+        ti = next(i for i,c in enumerate(header) if c in ("ticker", "symbol", "issuer ticker"))
+        ni = next((i for i,c in enumerate(header) if c in ("name", "security name", "description")), None)
+        wi = next(i for i,c in enumerate(header) if "weight" in c)
+        holdings = []
+        for row in rows[header_idx+1:]:
+            if len(row) <= max(ti, wi, ni if ni is not None else ti):
+                continue
+            ticker = row[ti].strip()
+            if not ticker:
+                continue
+            try:
+                weight = float(row[wi].strip().replace("%", "").replace(",", ""))
+            except ValueError:
+                continue
+            if weight <= 0:
+                continue
+            holdings.append({"ticker": ticker, "name": row[ni].strip() if ni is not None else ticker, "weight": round(weight, 6)})
+        total = sum(x["weight"] for x in holdings)
+        if len(holdings) < 10 or not 90.0 <= total <= 110.0:
+            print(f"MAGR: rejected official CSV ({len(holdings)} rows, {total:.2f}% weight)")
+            return None
+        print(f"MAGR: {len(holdings)} official BlackRock holdings; as-of {asof}; weight sum {total:.2f}%")
+        return {"date": asof, "source": "issuer/BlackRock official latest-holdings.csv",
+                "source_url": MAGR_HOLDINGS_CSV, "holdings": holdings,
+                "holdings_count": len(holdings), "weight_sum_pct": round(total, 4),
+                "partial": total < 95.0}
+    except Exception as e:
+        print(f"MAGR official BlackRock CSV unavailable: {e}")
+        return None
 
 # ── GMOM — Cambria official full-holdings download ────────────────────────────
 GMOM_HOLDINGS_PAGE = "https://www.cambriafunds.com/gmom-holdings"
@@ -768,7 +836,7 @@ def main():
                 skip_count += 1
             continue
         # Priorita feed automatici per i fondi con feed dedicato; fallback CSV manuale.
-        if ticker in ("GXDW", "THRO", "PDP", "DWAS", "XLSR", "IWMO"):
+        if ticker in ("MAGR", "GXDW", "THRO", "PDP", "DWAS", "XLSR", "IWMO"):
             auto = fetch_rotation_auto(ticker)
             if auto and auto.get("holdings"):
                 snap_date = auto["date"]

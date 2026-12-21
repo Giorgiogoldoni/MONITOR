@@ -346,14 +346,16 @@
       "2026-12-13",
       "2026-12-14",
       "2026-12-15",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-18"
     ],
     "JMAG": [
       "2026-10-31",
       "2026-12-12",
       "2026-12-14",
       "2026-12-15",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-19"
     ],
     "JMAM": [
       "2026-08-31",
@@ -446,7 +448,8 @@
       "2026-12-14",
       "2026-12-15",
       "2026-12-16",
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-18"
     ],
     "XLSR": [
       "2026-11-28",
@@ -466,73 +469,74 @@
       "2026-12-16",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-19"
+      "2026-12-19",
+      "2026-12-20"
     ]
   },
   "freshness": {
     "ACTEQ": {
       "as_of": "2026-11-24",
-      "age_days": 25,
+      "age_days": 26,
       "status": "unusable"
     },
     "AOA": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "AOK": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "AOR": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "DBMF": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "DWAS": {
       "as_of": "2026-08-31",
-      "age_days": 110,
+      "age_days": 111,
       "status": "unusable"
     },
     "DWAW": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "DWUS": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "F701": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "F703": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "GAL": {
       "as_of": "2026-11-20",
-      "age_days": 29,
+      "age_days": 30,
       "status": "unusable"
     },
     "GMOM": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "GXDW": {
       "as_of": "2026-08-31",
-      "age_days": 110,
+      "age_days": 111,
       "status": "unusable"
     },
     "IWMO": {
@@ -541,42 +545,42 @@
       "status": "missing"
     },
     "JMAC": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 2,
       "status": "fresh"
     },
     "JMAG": {
-      "as_of": "2026-12-17",
-      "age_days": 2,
+      "as_of": "2026-12-19",
+      "age_days": 1,
       "status": "fresh"
     },
     "JMAM": {
       "as_of": "2026-11-30",
-      "age_days": 19,
+      "age_days": 20,
       "status": "unusable"
     },
     "MAGR": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "PDP": {
       "as_of": "2026-10-31",
-      "age_days": 49,
+      "age_days": 50,
       "status": "unusable"
     },
     "RPAR": {
       "as_of": "2026-11-23",
-      "age_days": 26,
+      "age_days": 27,
       "status": "unusable"
     },
     "THRO": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "age_days": 2,
       "status": "fresh"
     },
     "XLSR": {
-      "as_of": "2026-12-19",
+      "as_of": "2026-12-20",
       "age_days": 0,
       "status": "fresh"
     }
