@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:46:45.188380+00:00",
+  "generated_at": "2026-12-21T23:03:37.569349+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -94,11 +94,12 @@
       "current_weight_sum_pct": 28.97,
       "previous_partial": true,
       "current_partial": true,
-      "price_coverage_pct": 37.1,
-      "price_symbol_coverage_pct": 57.1,
+      "price_coverage_pct": 35.4,
+      "price_symbol_coverage_pct": 42.9,
       "price_symbols_missing": [
         "JAVA",
         "JREE",
+        "JMBE",
         "CASH_EUR"
       ],
       "drift_adjustment_available": false,
