@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-12-21T23:27:53.997634+00:00",
-  "state": "IDLE",
-  "alert": false,
-  "reason": "Ultimo run: RAPTOR ETF Monitor — Weekly Fetch — success, 24 minuti fa.",
+  "checked_at_utc": "2026-12-22T04:10:53.105397+00:00",
+  "state": "STOPPED_OR_IDLE",
+  "alert": true,
+  "reason": "Nessun run di lavoro negli ultimi 307 minuti.",
   "last_work_run": {
     "id": 50920880348,
     "name": "RAPTOR ETF Monitor — Weekly Fetch",
