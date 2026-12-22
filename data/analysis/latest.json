@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:03:37.569349+00:00",
+  "generated_at": "2026-12-22T14:21:26.698196+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -7,69 +7,69 @@
   "funds_skipped": [
     {
       "ticker": "AOA",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "AOK",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "AOR",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "MAGR",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "F701",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "F703",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "RPAR",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "GMOM",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "GAL",
-      "reason": "stale holdings: 31 days old (limit 15)",
+      "reason": "stale holdings: 32 days old (limit 15)",
       "current_date": "2026-11-20",
-      "age_days": 31
+      "age_days": 32
     },
     {
       "ticker": "DWAW",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "DWUS",
-      "reason": "stale holdings: 28 days old (limit 15)",
+      "reason": "stale holdings: 29 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 28
+      "age_days": 29
     },
     {
       "ticker": "ACTEQ",
@@ -77,9 +77,9 @@
     },
     {
       "ticker": "JMAM",
-      "reason": "stale holdings: 21 days old (limit 15)",
+      "reason": "stale holdings: 22 days old (limit 15)",
       "current_date": "2026-11-30",
-      "age_days": 21
+      "age_days": 22
     }
   ],
   "funds": [
@@ -94,28 +94,31 @@
       "current_weight_sum_pct": 28.97,
       "previous_partial": true,
       "current_partial": true,
-      "price_coverage_pct": 35.4,
-      "price_symbol_coverage_pct": 42.9,
+      "price_coverage_pct": 0.0,
+      "price_symbol_coverage_pct": 0.0,
       "price_symbols_missing": [
         "JAVA",
         "JREE",
+        "JREA",
+        "JREJ",
+        "JLOC",
         "JMBE",
         "CASH_EUR"
       ],
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": [],
-      "holdings_age_days": 1,
+      "holdings_age_days": 2,
       "freshness_status": "fresh"
     },
     {
       "ticker": "JMAC",
       "name": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash",
-      "previous_date": "2026-12-17",
-      "current_date": "2026-12-19",
+      "previous_date": "2026-12-19",
+      "current_date": "2026-12-20",
       "previous_holdings": 8,
       "current_holdings": 8,
-      "previous_weight_sum_pct": 17.33,
+      "previous_weight_sum_pct": 17.39,
       "current_weight_sum_pct": 17.39,
       "previous_partial": true,
       "current_partial": true,

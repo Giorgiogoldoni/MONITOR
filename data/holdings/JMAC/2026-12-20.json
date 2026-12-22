@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-20",
+  "source": "StockAnalysis/Finnhub secondary holdings table; cross-check with JPM factsheet",
+  "source_url": "https://stockanalysis.com/quote/bit/JMAC/holdings/",
+  "partial": true,
+  "holdings": [
+    {
+      "ticker": "JER5",
+      "name": "JPMorgan EUR 1-5 yr IG Corporate Bond Active UCITS ETF",
+      "weight": 5.14,
+      "price_ticker": "JER5.DE"
+    },
+    {
+      "ticker": "JEST",
+      "name": "JPMorgan EUR Ultra-Short Income Active UCITS ETF",
+      "weight": 4.47,
+      "price_ticker": "JEST.MI"
+    },
+    {
+      "ticker": "JAVA",
+      "name": "JPMorgan US Value Equity Active UCITS ETF",
+      "weight": 2.11,
+      "price_ticker": "JAVA.L"
+    },
+    {
+      "ticker": "JREJ",
+      "name": "JPM Japan Research Enhanced Index Equity Active UCITS ETF USD",
+      "weight": 1.43,
+      "price_ticker": "JREJ.L"
+    },
+    {
+      "ticker": "JLOC",
+      "name": "JPMorgan Emerging Markets Local Currency Bond Active UCITS ETF",
+      "weight": 1.27,
+      "price_ticker": "JLOC.L"
+    },
+    {
+      "ticker": "JMBE",
+      "name": "JPMorgan JPM USD Emerging Markets Bond Active UCITS ETF",
+      "weight": 1.24,
+      "price_ticker": "JMBE.DE"
+    },
+    {
+      "ticker": "JERA",
+      "name": "JPMorgan Europe Research Enhanced Index Equity Active",
+      "weight": 1.13,
+      "price_ticker": "JERA.L"
+    },
+    {
+      "ticker": "CASH_EUR",
+      "name": "Cash and Cash Equivalent",
+      "weight": 0.6,
+      "price_ticker": null
+    }
+  ],
+  "holdings_count": 8,
+  "weight_sum_pct": 17.39,
+  "strategic_changes": []
+}
