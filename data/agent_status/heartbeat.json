@@ -1,18 +1,32 @@
 {
-  "checked_at_utc": "2026-12-23T12:01:39.432467+00:00",
+  "checked_at_utc": "2026-12-23T19:07:35.760671+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 181 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 306 minuti.",
   "last_work_run": {
-    "id": 51292603145,
-    "name": "ETFIQ series availability pilot",
-    "run_number": 20,
+    "id": 51350449413,
+    "name": "RAPTOR ETF Monitor — Weekly Fetch",
+    "run_number": 158,
     "status": "completed",
     "conclusion": "success",
-    "updated_at": "2026-12-23T09:00:23Z",
-    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51292603145"
+    "updated_at": "2026-12-23T14:01:30Z",
+    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51350449413"
   },
   "recent_runs": [
+    {
+      "name": "RAPTOR ETF Monitor — Weekly Fetch",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-23T14:01:30Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51350449413"
+    },
+    {
+      "name": "Build Excel holdings history",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-23T13:50:24Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51348261231"
+    },
     {
       "name": "ETFIQ series availability pilot",
       "status": "completed",
@@ -33,20 +47,6 @@
       "conclusion": "success",
       "updated_at": "2026-12-22T14:21:34Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51080713546"
-    },
-    {
-      "name": "Build Excel holdings history",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-22T14:01:54Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51076506653"
-    },
-    {
-      "name": "ETFIQ series availability pilot",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-22T09:26:45Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51021992013"
     }
   ]
 }
