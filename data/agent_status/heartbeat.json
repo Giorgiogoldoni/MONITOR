@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-12-26T23:27:40.935822+00:00",
+  "checked_at_utc": "2026-12-27T02:49:59.633221+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 1567 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 1769 minuti.",
   "last_work_run": {
     "id": 51849701701,
     "name": "RAPTOR ETF Monitor — Weekly Fetch",
@@ -26,13 +26,6 @@
       "conclusion": "success",
       "updated_at": "2026-12-25T14:01:53Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51796393211"
-    },
-    {
-      "name": "Build Excel holdings history",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-25T13:48:42Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/51794832701"
     }
   ]
 }
