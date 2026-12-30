@@ -1,18 +1,25 @@
 {
-  "checked_at_utc": "2026-12-30T05:07:50.233670+00:00",
+  "checked_at_utc": "2026-12-30T12:56:26.841605+00:00",
   "state": "STOPPED_OR_IDLE",
   "alert": true,
-  "reason": "Nessun run di lavoro negli ultimi 413 minuti.",
+  "reason": "Nessun run di lavoro negli ultimi 190 minuti.",
   "last_work_run": {
-    "id": 52625307872,
-    "name": "RAPTOR ETF Monitor — Weekly Fetch",
-    "run_number": 167,
+    "id": 52724083853,
+    "name": "ETFIQ series availability pilot",
+    "run_number": 25,
     "status": "completed",
     "conclusion": "success",
-    "updated_at": "2026-12-29T22:14:49Z",
-    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/52625307872"
+    "updated_at": "2026-12-30T09:46:04Z",
+    "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/52724083853"
   },
   "recent_runs": [
+    {
+      "name": "ETFIQ series availability pilot",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-12-30T09:46:04Z",
+      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/52724083853"
+    },
     {
       "name": "RAPTOR ETF Monitor — Weekly Fetch",
       "status": "completed",
@@ -40,13 +47,6 @@
       "conclusion": "success",
       "updated_at": "2026-12-29T09:56:00Z",
       "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/52495720299"
-    },
-    {
-      "name": "RAPTOR ETF Monitor — Weekly Fetch",
-      "status": "completed",
-      "conclusion": "success",
-      "updated_at": "2026-12-29T00:38:58Z",
-      "url": "https://github.com/Giorgiogoldoni/MONITOR/actions/runs/52418490636"
     }
   ]
 }
