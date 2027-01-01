@@ -1,8 +1,8 @@
 # MONITOR — heartbeat
 
-- Ultimo controllo UTC: 2027-01-01T02:51:34.773164+00:00
-- Stato: **STOPPED_OR_IDLE**
-- Nessun run di lavoro negli ultimi 298 minuti.
-- Ultimo run: [RAPTOR ETF Monitor — Weekly Fetch #171](https://github.com/Giorgiogoldoni/MONITOR/actions/runs/53044209885)
+- Ultimo controllo UTC: 2027-01-01T10:44:16.260682+00:00
+- Stato: **IDLE**
+- Ultimo run: ETFIQ series availability pilot — success, 38 minuti fa.
+- Ultimo run: [ETFIQ series availability pilot #27](https://github.com/Giorgiogoldoni/MONITOR/actions/runs/53123346700)
 
 > Questo controllo verifica le GitHub Actions, non garantisce un agente AI di ricerca continuo.
