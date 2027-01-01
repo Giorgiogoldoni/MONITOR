@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:09:10.961751+00:00",
+  "generated_at": "2027-01-01T22:17:48.291372+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -119,12 +119,12 @@
     {
       "ticker": "JMAC",
       "name": "JPMorgan Strategic Allocation Conservative Active — 20/70/10 equity/bonds/cash",
-      "previous_date": "2026-12-28",
-      "current_date": "2026-12-29",
+      "previous_date": "2026-12-29",
+      "current_date": "2026-12-31",
       "previous_holdings": 8,
       "current_holdings": 8,
-      "previous_weight_sum_pct": 17.44,
-      "current_weight_sum_pct": 17.46,
+      "previous_weight_sum_pct": 17.46,
+      "current_weight_sum_pct": 17.49,
       "previous_partial": true,
       "current_partial": true,
       "price_coverage_pct": 96.6,
@@ -135,7 +135,7 @@
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": [],
-      "holdings_age_days": 3,
+      "holdings_age_days": 1,
       "freshness_status": "fresh"
     }
   ]
