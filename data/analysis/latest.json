@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:53:10.144500+00:00",
+  "generated_at": "2027-01-01T15:09:10.961751+00:00",
   "method": "holdings weight change less estimated market-price drift",
   "interpretation": "active_delta_pp is an estimate of allocation activity, not proof of an executed trade",
   "price_source": "Yahoo Finance chart adjusted close",
@@ -7,69 +7,69 @@
   "funds_skipped": [
     {
       "ticker": "AOA",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "AOK",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "AOR",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "MAGR",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "F701",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "F703",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "RPAR",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "GMOM",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "GAL",
-      "reason": "stale holdings: 41 days old (limit 15)",
+      "reason": "stale holdings: 42 days old (limit 15)",
       "current_date": "2026-11-20",
-      "age_days": 41
+      "age_days": 42
     },
     {
       "ticker": "DWAW",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "DWUS",
-      "reason": "stale holdings: 38 days old (limit 15)",
+      "reason": "stale holdings: 39 days old (limit 15)",
       "current_date": "2026-11-23",
-      "age_days": 38
+      "age_days": 39
     },
     {
       "ticker": "ACTEQ",
@@ -77,9 +77,9 @@
     },
     {
       "ticker": "JMAM",
-      "reason": "stale holdings: 31 days old (limit 15)",
+      "reason": "stale holdings: 32 days old (limit 15)",
       "current_date": "2026-11-30",
-      "age_days": 31
+      "age_days": 32
     }
   ],
   "funds": [
@@ -113,7 +113,7 @@
           "classification": "raw_only"
         }
       ],
-      "holdings_age_days": 1,
+      "holdings_age_days": 2,
       "freshness_status": "fresh"
     },
     {
@@ -135,7 +135,7 @@
       "drift_adjustment_available": false,
       "estimated_portfolio_return_pct": null,
       "changes": [],
-      "holdings_age_days": 2,
+      "holdings_age_days": 3,
       "freshness_status": "fresh"
     }
   ]
